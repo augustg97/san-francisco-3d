@@ -14,17 +14,8 @@ def art(t,w,h,c,st):
 CL=re.compile(r'\b(MD|DDS|PhD|Esq|Attorney)\b|leas(e|ing)\b|^rent$|for (rent|sale)|available|vacant|\bSF\b|^sf-|full building|^(space|cbre|newmark|go|gar|h|l|y|n\. clark.*)$|realty|real estate|^\W*(\+?1 )?\(?\d{3}\)?[- ]\d{3}',re.I)
 def words(t): t=re.sub(r'\s+',' ',str(t or '')).strip(); return '' if CL.search(t) or len(t)>44 else t
 ONE=set('column ornament lamp ac pipe flag blade'.split())
-def settle(a,L):   # a photo placed too far left or right: everything moves with the building's own ends
-    e=a.get('edge')
-    if not(isinstance(e,list) and len(e)==2): return a
-    l,r=[v if num(v) else None for v in e]; k=1.
-    if l is None and r is None: return a
-    if l is not None and r is not None:
-        if L<29.5 and .8<(r-l)/L<1.25: k=L/(r-l)
-        elif abs(r-L)<abs(l): l=None   # only one end can be right
-    x0=l if l is not None else r-L
-    if abs(x0)<.12 and abs(k-1)<.02 or abs(x0)>6: return a
-    X=lambda v:(v-x0)*k if num(v) else v; a=json.loads(json.dumps(a))
+def shift(a,f):   # every position along the wall goes through f
+    X=lambda v:f(v) if num(v) else v; a=json.loads(json.dumps(a))
     for q in(a.get('W') or [])+(a.get('bays') or []):
         if isinstance(q,list) and len(q)>1: q[0],q[1]=X(q[0]),X(q[1])
     for q in a.get('S') or []:
@@ -36,6 +27,23 @@ def settle(a,L):   # a photo placed too far left or right: everything moves with
             q[1]=X(q[1])
             if q[0] not in ONE: q[2]=X(q[2])
     return a
+def ongrid(a):   # Astra stretched some answers of part 1 to the wall's length; "at" names parts as [place in the answer, place on the photo's grid]
+    P=sorted([p for p in a.get('at') or [] if isinstance(p,list) and len(p)==2 and num(*p)])
+    if not P: return a
+    (r0,g0),(r1,g1)=P[0],P[-1]; k=(g1-g0)/(r1-r0) if r1-r0>2.5 else 1.
+    if not .7<k<1.45: k=1.; r0,g0=(r0+r1)/2,(g0+g1)/2
+    return a if abs(g0-r0)<.25 and abs(g1-r1)<.25 else shift(a,lambda v:g0+(v-r0)*k)
+def settle(a,L):   # a photo placed too far left or right: everything moves with the building's own ends
+    e=a.get('edge')
+    if not(isinstance(e,list) and len(e)==2): return a
+    l,r=[v if num(v) else None for v in e]; k=1.
+    if l is None and r is None: return a
+    if l is not None and r is not None:
+        if L<29.5 and .8<(r-l)/L<1.25: k=L/(r-l)
+        elif abs(r-L)<abs(l): l=None   # only one end can be right
+    x0=l if l is not None else r-L
+    if abs(x0)<.12 and abs(k-1)<.02 or abs(x0)>6: return a
+    return shift(a,lambda v:(v-x0)*k)
 def lift(a,dz):   # the sheets count from the sidewalk at the front's start, the page from the lowest point of its sidewalk
     if abs(dz)<.02: return a
     a=json.loads(json.dumps(a)); Z=lambda v:v+dz if num(v) else v
@@ -62,9 +70,11 @@ def raised(f):   # a front ends where the laser sees its parapet end; its cornic
     d=r2(p[1]); f=json.loads(json.dumps(f)); H=f['top']; f['top']=r2(H+d); f['_u']=d
     for x in f.get('x') or []:
         if x[0]=='crown' and abs(x[3]-H)<.4: x[3]=r2(x[3]+d)
+    for c in f.get('co') or []:
+        if c[2]=='b' and c[3].get('rt'): c[3]['z1']=r2(c[3]['z1']+d)   # a bay under the cornice grows up to it
     return f
 def build(f,a):
-    g=G[int(f['k'])]; L=g['l']; a=lift(settle(a,L),g['g0']-f['z0']); H=f['top']; H0=H-f.get('_u',0); A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=f['z0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
+    g=G[int(f['k'])]; L=g['l']; a=lift(settle(ongrid(a),L),g['g0']-f['z0']); H=f['top']; H0=H-f.get('_u',0); A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=f['z0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
     W_=a.get('wall') or ['stucco','#b8b0a2']; q=dict(k=f['k'],b=f['b'],a=f['a'],e=f['e'],d=f['d'],z0=f['z0'],top=f['top'],m=[MAT.get(W_[0],1),hx(W_[1])],t=hx(a.get('trim'),'#d8d2c4'),sc=hx(a.get('sash'),'#3a3a38')); q['m'][1]=tame(q['m'][1])
     w=a.get('win') or {}; q['w']={'st':int(w.get('frame',1)) if w.get('frame',1) in range(6) else 1,'k':w.get('kind') if w.get('kind') in('dh','fx','sl','tr','grid') else 'dh','r':.13}
     big=L>31; rep=lambda X,i,j:X
@@ -99,7 +109,7 @@ def build(f,a):
         if r-l<1. or t_-b<1.5 or not F or b<2.2 or any(l<x[1]-.03 and r>x[0]+.03 for x in co): continue
         bt=[x for x in SB if x[0]<r and x[1]>l]; b=max(b,min([b]+[x[3]+.1 for x in bt if x[3]>b-.0])) if 0 else max([b]+[x[3]+.08 for x in bt if x[3]<b+1.2]); F=[x for x in F if x[0]>b+.1]
         if not F: continue
-        m=int(np.clip(m or 3,1,5)); ch=float(np.clip(ch,0,(r-l)*.34)); co.append([r2(l),r2(r),'b',dict(z0=r2(b),z1=r2(t_),d=r2(np.clip(d or .8,.3,1.3)),ch=r2(ch),n=m,F=F,**({'rt':1} if t_>H-.5 else {}),**({'bm':[tame(hx(o[0])),9]} if o and hx(o[0],'') and hx(o[0])!=q['m'][1] else {}))])
+        m=int(np.clip(m or 3,1,5)); ch=float(np.clip(ch,0,(r-l)*.34)); co.append([r2(l),r2(r),'b',dict(z0=r2(b),z1=r2(t_+(f.get('_u',0) if t_>H0-.5 else 0)),d=r2(np.clip(d or .8,.3,1.3)),ch=r2(ch),n=m,F=F,**({'rt':1} if t_>H0-.5 else {}),**({'bm':[tame(hx(o[0])),9]} if o and hx(o[0],'') and hx(o[0])!=q['m'][1] else {}))])
     CB=[(c[0],c[1],c[3]['z0'],c[3]['z1']) for c in co]; W=[]
     for w_ in a.get('W') or []:
         if not(isinstance(w_,list) and len(w_)>3 and num(*w_[:4])): continue
