@@ -78,8 +78,12 @@ float el(vec3 P,vec3 D,vec3 C,vec3 r,inout float T){vec3 p=(P-C)/r,d=D/r;float t
        float tn=vLp.x>B+.08&&suv>.5?.3:.78;in_*=vec3(.9,.97,.95)*tn;}
       diffuseColor.rgb=vec3(0.);gEm+=in_*(1.-F_)+envAt(reflect(v_,q_),1.)*F_*sg_*(1.-uNight*.8);` });
   function traffic() {
-    const paint = o => RS.inject(new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .1, roughness: .5, clearcoat: .55, clearcoatRoughness: .12, ...o }), { k: 'car', fc: 'gSky=max(.22,svf(vWp,1.5)*.85);diffuseColor.rgb*=mix(.55,1.,smoothstep(-.3,.6,normalize(vNw).y));vec3 v_=normalize(vWp-cameraPosition),q_=normalize(vNw);gEm+=envAt(reflect(v_,q_),1.5)*(.03+.42*pow(1.-clamp(abs(dot(v_,q_)),0.,1.),4.))*gSky*(1.-uNight);' }), gl = Q.carGlass(0), mkT = on => RS.inject(std('#fff', { vertexColors: true, roughness: .55 }), { k: 'ct' + on, fc: 'gSky=svf(vWp,1.5);' + (on ? 'if(vColor.b>.655&&vColor.b<.665)gEm+=vec3(1.,.95,.85)*uNight*1.6;if(vColor.r>.3&&vColor.g<.05)gEm+=vec3(1.,.05,.02)*(.09+uNight*.8);' : '') }), tm = mkT(0), tmOn = mkT(1);
-    App.life.cars({ geos: new Proxy({}, { get: (o, k) => o[k] || (o[k] = App.carGeo(+k)) }), paint: paint(), gl, glD: Q.carGlass(1), tm, tmOn });
+    const paint = o => RS.inject(new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: .1, roughness: .5, clearcoat: .55, clearcoatRoughness: .12, ...o }), { k: 'car', fc: 'gSky=max(.22,svf(vWp,1.5)*.85);diffuseColor.rgb*=mix(.55,1.,smoothstep(-.3,.6,normalize(vNw).y));vec3 v_=normalize(vWp-cameraPosition),q_=normalize(vNw);gEm+=envAt(reflect(v_,q_),1.5)*(.03+.42*pow(1.-clamp(abs(dot(v_,q_)),0.,1.),4.))*gSky*(1.-uNight);' }), gl = Q.carGlass(0), mkT = on => RS.inject(std('#fff', { vertexColors: true, roughness: .55 }), { k: 'ct' + on, vh: 'attribute vec2 aW;', vb: `if(aW.y>0.){vec2 w_=transformed.xy-aW;if(dot(w_,w_)<.53*aW.y*aW.y){mat4 m_=modelMatrix;
+#ifdef USE_INSTANCING
+m_=modelMatrix*instanceMatrix;
+#endif
+float a_=-dot(m_[3].xyz,normalize(m_[0].xyz))/aW.y,C_=cos(a_),S_=sin(a_);transformed.xy=aW+vec2(w_.x*C_-w_.y*S_,w_.x*S_+w_.y*C_);}}`, fc: 'gSky=svf(vWp,1.5);' + (on ? 'if(vColor.b>.655&&vColor.b<.665)gEm+=vec3(1.,.95,.85)*uNight*1.6;if(vColor.r>.3&&vColor.g<.05)gEm+=vec3(1.,.05,.02)*(.09+uNight*.8);' : '') }), tm = mkT(0), tmOn = mkT(1);
+    gl.userData.bare = tm.userData.bare = 1; App.life.cars({ geos: new Proxy({}, { get: (o, k) => o[k] || (o[k] = App.carGeo(+k)) }), paint: paint(), gl, glD: Q.carGlass(1), tm, tmOn });
     const COL = ['#9da1a4', '#121416', '#55595d', '#c4c4c1', '#2c3238', '#4c1210', '#182a44', '#74787b', '#1b2621', '#17191b', '#b9bab8'];
     const gs = App.life.geos;
     // cars under way
