@@ -46,52 +46,38 @@
    "set_back": -0.3,
    "sidewalk_level": 25.94,
    "height": 11.26,
-   "wall": {"material": "stucco", "color": "#c6bca7"},
-   "trim_color": "#6e6f6d",
-   "window_frame_color": "#5b6567",
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#757477", "kind": "dh", "recess": 0.13},
-   "windows": [],
-   "bays": [
-    {
-     "left": 0.349,
-     "right": 2.793,
-     "bottom": 3.093,
-     "top": 10.103,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 2,
-     "floors": [[5.426, 6.862], [8.139, 9.64]],
-     "reaches_roof": 1,
-     "cap": 0
-    },
-    {
-     "left": 3.586,
-     "right": 6.21,
-     "bottom": 2.074,
-     "top": 10.103,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 2,
-     "floors": [[2.546, 3.982], [5.426, 6.862], [8.139, 9.64]],
-     "reaches_roof": 1,
-     "cap": 0
-    }
-   ],
+   "wall": {"material": "stucco", "color": "#c1aa85"},
+   "trim_color": "#d5c5a2",
+   "window_frame_color": "#30383c",
+   "ground_floor": {"up_to": 4.5, "material": "tile", "color": "#175344"},
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 3.45, "right": 5.45, "bottom": 4.6, "top": 10.85, "across": 2}],
+   "bays": [],
    "street_level": [
+    {"type": "door", "left": 0.12, "right": 0.42, "bottom": 0.057, "top": 2.45, "kind": "p", "color": "#27292b"},
     {
      "type": "shop",
-     "left": 0.127,
-     "right": 3.068,
-     "bottom": 0.05,
-     "top": 3.16,
-     "base": [0.68, "#8f8f8b"],
-     "frame_color": "#a19893",
-     "goods": "generic"
+     "left": 0.43,
+     "right": 5.4,
+     "bottom": -0.072,
+     "top": 1.95,
+     "base": [0.618, "#17483e"],
+     "frame_color": "#343b39",
+     "goods": "paper"
     }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 6.276, "at": 11.371, "style": "cl", "size": 0.98}],
-   "wall_ends": {"left": 0, "right": 6.276, "joins_left": 0, "joins_right": 1},
-   "guessed": true
+   "features": [
+    {
+     "type": "molding",
+     "at": 4.53,
+     "left": 0.43,
+     "right": 5.45,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#c0ad8b"
+    },
+    {"type": "cornice", "left": 0, "right": 6.58, "at": 11.31, "style": "cap", "size": 1}
+   ],
+   "wall_ends": {"left": 0, "right": 6.276, "joins_left": 0, "joins_right": 1}
   }
  ]
 }

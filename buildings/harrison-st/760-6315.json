@@ -41,24 +41,45 @@
    "set_back": -0.4,
    "sidewalk_level": 5.65,
    "height": 8.45,
-   "wall": {"material": "stucco", "color": "#b7b6b4"},
-   "trim_color": "#c1c0be",
-   "window_frame_color": "#52554b",
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [
-    {"left": 0.09, "right": 1.07, "bottom": 3.0, "top": 4.76, "across": 2},
-    {"left": 2.94, "right": 6.05, "bottom": 5.53, "top": 7.54, "across": 5},
-    {"left": 13.51, "right": 16.88, "bottom": 5.53, "top": 7.54, "across": 3},
-    {"left": 17.65, "right": 22.25, "bottom": 5.53, "top": 7.54, "across": 4}
-   ],
+   "wall": {"material": "concrete", "color": "#d9deda"},
+   "trim_color": "#bfcacb",
+   "window_frame_color": "#303e43",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 2.3, "right": 15.1, "bottom": 5.0, "top": 7.6, "across": 9}],
    "bays": [],
    "street_level": [
-    {"type": "entry", "left": 5.195, "right": 7.144, "bottom": 0.164, "top": 2.694, "arched": 0, "recess": 1.1, "trim_width": 0, "trim_material": 9},
-    {"type": "garage", "left": 19.068, "right": 21.054, "bottom": 0.265, "top": 2.905, "color": "#404447", "kind": "roll"},
-    {"type": "garage", "left": 12.311, "right": 16.875, "bottom": 0.292, "top": 4.342, "color": "#272727", "kind": "roll"}
+    {
+     "type": "shop",
+     "left": 2.3,
+     "right": 15.1,
+     "bottom": 0.135,
+     "top": 3.4,
+     "base": [0.561, "#60777d"],
+     "frame_color": "#293b40",
+     "door": [13.1, 14.7, 0.7, "g"],
+     "transom_height": 0.7,
+     "goods": "office"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 22.56, "at": 8.499, "style": "cap", "size": 1}],
-   "guessed": true
+   "features": [
+    {
+     "type": "molding",
+     "at": 3.45,
+     "left": 0.0,
+     "right": 19.9,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#3d5055"
+    },
+    {
+     "type": "molding",
+     "at": 5.0,
+     "left": 0.0,
+     "right": 19.9,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#75868a"
+    },
+    {"type": "cornice", "left": 0, "right": 22.56, "at": 8.5, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

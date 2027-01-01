@@ -241,55 +241,38 @@
    "set_back": -0.3,
    "sidewalk_level": 5.23,
    "height": 10.67,
-   "wall": {"material": "stucco", "color": "#b9a172"},
-   "trim_color": "#7c2e3d",
-   "window_frame_color": "#516a6d",
-   "ground_floor": {"up_to": 3.981, "material": "stucco", "color": "#5c4431"},
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#272732", "kind": "dh", "recess": 0.2},
-   "windows": [
-    {"left": 0.15, "right": 0.85, "bottom": 4.78, "top": 6.2, "across": 1},
-    {"left": 1.12, "right": 1.89, "bottom": 4.78, "top": 6.2, "across": 1},
-    {"left": 0.15, "right": 0.85, "bottom": 7.48, "top": 8.94, "across": 1},
-    {"left": 1.12, "right": 1.89, "bottom": 7.48, "top": 8.94, "across": 1}
-   ],
+   "wall": {"material": "stone", "color": "#b9ad96"},
+   "trim_color": "#d1c5ad",
+   "window_frame_color": "#393832",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 1.05, "right": 1.85, "bottom": 6.9, "top": 8.65, "across": 1}],
    "bays": [],
    "street_level": [
     {
-     "type": "entry",
-     "left": 0.258,
-     "right": 1.835,
-     "bottom": 0.084,
-     "top": 3.434,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 2
+     "type": "shop",
+     "left": 0.35,
+     "right": 3.65,
+     "bottom": 0.046,
+     "top": 5.15,
+     "base": [0.58, "#736552"],
+     "frame_color": "#37332c",
+     "door": [1.25, 2.25, 0.5, "g"],
+     "transom_height": 1.2,
+     "goods": "cafe"
     }
    ],
    "features": [
-    {
-     "type": "awning",
-     "left": 2.413,
-     "right": 3.787,
-     "bottom": 2.342,
-     "top": 3.166,
-     "depth": 0.83,
-     "color": "#1d1d1d",
-     "text": "",
-     "options": {"c": "#2a292c"}
-    },
+    {"type": "cornice", "left": 0, "right": 3.97, "at": 10.72, "style": "cl", "size": 0.65, "color": "#c8bda5"},
     {
      "type": "molding",
-     "at": 4.122,
-     "left": 0.106,
-     "right": 3.827,
-     "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]
-    },
-    {"type": "cornice", "left": 0.106, "right": 3.827, "at": 10.782, "style": "cl", "size": 0.79}
+     "at": 5.55,
+     "left": 0.0,
+     "right": 3.97,
+     "profile": [[0, 0], [0.05, 0.036], [0.07, 0.15], [0.12, 0.198], [0.14, 0.285], [0, 0.3]],
+     "color": "#b8ab92"
+    }
    ],
-   "wall_ends": {"left": 0.106, "right": 3.827, "joins_left": 1, "joins_right": 1},
-   "guessed": true
+   "wall_ends": {"left": 0.106, "right": 3.827, "joins_left": 1, "joins_right": 1}
   }
  ]
 }

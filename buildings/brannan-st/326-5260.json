@@ -13,47 +13,49 @@
    "set_back": -0.3,
    "sidewalk_level": 11.7,
    "height": 5.8,
-   "wall": {"material": "stucco", "color": "#272c35"},
-   "trim_color": "#5e6355",
-   "window_frame_color": "#2f332a",
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [
-    {"left": 0.78, "right": 1.88, "bottom": 3.67, "top": 5.47, "across": 1},
-    {"left": 2.08, "right": 3.15, "bottom": 3.67, "top": 5.47, "across": 1},
-    {"left": 3.37, "right": 4.43, "bottom": 3.67, "top": 5.47, "across": 1},
-    {"left": 4.65, "right": 5.73, "bottom": 3.67, "top": 5.47, "across": 1},
-    {"left": 5.89, "right": 7.0, "bottom": 3.67, "top": 5.47, "across": 1}
-   ],
+   "wall": {"material": "paint", "color": "#303636"},
+   "trim_color": "#7e8584",
+   "window_frame_color": "#e1e3de",
+   "ground_floor": {"up_to": 2.65, "material": "paint", "color": "#22232e"},
+   "window_style": {"frame": 0, "kind": "grid", "recess": 0.13},
+   "windows": [{"left": 1.45, "right": 4.3, "bottom": 2.8, "top": 3.75, "across": 3}],
    "bays": [],
-   "street_level": [
+   "street_level": [],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 7.14, "at": 5.85, "style": "cap", "size": 0.3, "color": "#737d7b"},
     {
-     "type": "entry",
-     "left": 0.868,
-     "right": 3.282,
-     "bottom": 0.086,
-     "top": 3.226,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0,
-     "trim_material": 9,
-     "steps": 3
+     "type": "molding",
+     "at": 2.7,
+     "left": 0.0,
+     "right": 7.14,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#8c9490"
     },
     {
-     "type": "entry",
-     "left": 5.999,
-     "right": 6.923,
-     "bottom": 0.085,
-     "top": 3.205,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0,
-     "trim_material": 9,
-     "steps": 3
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 0.03,
+     "right": 0.85,
+     "bottom": 1.7,
+     "top": 2.25,
+     "color": "#303636",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
     },
-    {"type": "garage", "left": 3.716, "right": 5.716, "bottom": 0.082, "top": 3.252, "color": "#383d39", "kind": "roll"}
-   ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.14, "at": 5.845, "style": "cap", "size": 1}],
-   "guessed": true
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 4.65,
+     "right": 5.65,
+     "bottom": 1.45,
+     "top": 2.05,
+     "color": "#303636",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   },
   {
    "front": "12961",

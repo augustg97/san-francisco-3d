@@ -33,26 +33,51 @@
    "set_back": -0.2,
    "sidewalk_level": 89.91,
    "height": 11.99,
-   "wall": {"material": "stucco", "color": "#907d68"},
-   "trim_color": "#7b9098",
-   "window_frame_color": "#d0d6dc",
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [],
-   "bays": [
+   "wall": {"material": "wood_siding", "color": "#ae9478"},
+   "trim_color": "#302f2c",
+   "window_frame_color": "#24272a",
+   "ground_floor": {"up_to": 3.55, "material": "paint", "color": "#323131"},
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
+   "windows": [
+    {"left": 1.85, "right": 3.96, "bottom": 5.83, "top": 7.66, "across": 1},
+    {"left": 1.85, "right": 3.96, "bottom": 9.03, "top": 10.84, "across": 1},
+    {"left": 1.86, "right": 3.96, "bottom": 11.23, "top": 11.81, "across": 1}
+   ],
+   "bays": [],
+   "street_level": [
+    {"type": "garage", "left": 0.12, "right": 3.98, "bottom": -0.866, "top": 1.94, "color": "#55514a"},
     {
-     "left": 1.292,
-     "right": 5.448,
-     "bottom": 2.862,
-     "top": 11.895,
-     "depth": 0.85,
-     "slant": 0.45,
-     "windows_across": 2,
-     "floors": [[3.528, 5.192], [6.342, 8.006], [8.767, 10.459]]
+     "type": "entry",
+     "left": 4.16,
+     "right": 5.35,
+     "bottom": -0.07,
+     "top": 2.36,
+     "arched": 0,
+     "recess": 0.38,
+     "trim_width": 0.16,
+     "door_color": "#564d41",
+     "door_kind": "w"
     }
    ],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 5.47, "at": 12.038, "style": "cap", "size": 1}],
-   "guessed": true
+   "features": [
+    {
+     "type": "molding",
+     "at": 3.55,
+     "left": 0.0,
+     "right": 5.47,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#252629"
+    },
+    {
+     "type": "molding",
+     "at": 1.52,
+     "left": 0.0,
+     "right": 3.98,
+     "profile": [[0, 0], [0.05, 0.056], [0.07, 0.235], [0.12, 0.31], [0.14, 0.446], [0, 0.47]],
+     "color": "#b69770"
+    },
+    {"type": "cornice", "left": 0, "right": 5.47, "at": 12.04, "style": "cap", "size": 1}
+   ]
   },
   {
    "front": "11795",

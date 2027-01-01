@@ -248,29 +248,47 @@
    "set_back": -0.3,
    "sidewalk_level": 4.6,
    "height": 12.9,
-   "wall": {"material": "stucco", "color": "#b2b0b8"},
-   "trim_color": "#899cc2",
-   "window_frame_color": "#6c8bb8",
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#aecaed", "kind": "dh", "recess": 0.13},
-   "windows": [],
-   "bays": [
+   "wall": {"material": "brick", "color": "#995f46"},
+   "trim_color": "#bba995",
+   "window_frame_color": "#e1ded4",
+   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 0.08, "right": 1.02, "bottom": 5.06, "top": 6.25, "across": 1}, {"left": 1.88, "right": 2.78, "bottom": 5.08, "top": 6.31, "across": 1}],
+   "bays": [],
+   "street_level": [
     {
-     "left": 0.517,
-     "right": 3.661,
-     "bottom": 2.238,
-     "top": 11.711,
-     "depth": 0.85,
-     "slant": 0.67,
-     "windows_across": 1,
-     "floors": [[2.779, 4.574], [5.493, 7.461], [9.051, 11.17]],
-     "reaches_roof": 1,
-     "cap": 0
-    }
+     "type": "entry",
+     "left": 0.36,
+     "right": 1.38,
+     "bottom": 0.054,
+     "top": 2.96,
+     "arched": 1,
+     "recess": 0.15,
+     "trim_width": 0.16,
+     "door_color": "#513c32",
+     "door_kind": "gp"
+    },
+    {"type": "door", "left": 2.48, "right": 3.58, "bottom": 1.05, "top": 2.5, "kind": "p", "color": "#9d8b75"}
    ],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": -1.002, "right": 3.701, "at": 13.03, "style": "cl", "size": 0.87}],
-   "wall_ends": {"left": -1.002, "right": 3.701, "joins_left": 1, "joins_right": 0},
-   "guessed": true
+   "features": [
+    {
+     "type": "molding",
+     "at": 3.36,
+     "left": 0.0,
+     "right": 3.7,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#bcae9c"
+    },
+    {
+     "type": "molding",
+     "at": 1.05,
+     "left": 1.38,
+     "right": 3.7,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#b69a83"
+    },
+    {"type": "cornice", "left": 0, "right": 3.7, "at": 12.95, "style": "cap", "size": 1}
+   ],
+   "wall_ends": {"left": -1.002, "right": 3.701, "joins_left": 1, "joins_right": 0}
   }
  ]
 }

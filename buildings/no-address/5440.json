@@ -16,40 +16,55 @@
    "set_back": -0.3,
    "sidewalk_level": 79.67,
    "height": 12.73,
-   "wall": {"material": "wood_siding", "color": "#c3c8c9"},
-   "trim_color": "#b2b3b8",
-   "window_frame_color": "#7f828a",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 2.05, "right": 4.75, "bottom": 0.25, "top": 1.96, "across": 5},
-    {"left": 2.19, "right": 3.07, "bottom": 2.9, "top": 4.66, "across": 1},
-    {"left": 3.23, "right": 4.15, "bottom": 2.9, "top": 4.66, "across": 1}
-   ],
+   "wall": {"material": "stucco", "color": "#777d7e"},
+   "trim_color": "#deddd2",
+   "window_frame_color": "#343638",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 3.7, "right": 5.75, "bottom": 2.45, "top": 3.85, "across": 3}],
    "bays": [
     {
-     "left": 1.11,
-     "right": 4.832,
-     "bottom": 4.797,
-     "top": 12.625,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[5.727, 7.598], [8.643, 10.347]]
+     "left": 1.15,
+     "right": 3.45,
+     "bottom": 4.45,
+     "top": 8.85,
+     "depth": 0.75,
+     "slant": 0.35,
+     "windows_across": 3,
+     "floors": [[5.45, 7.15]],
+     "wall": ["#858989", 9]
     },
     {
-     "left": 4.997,
-     "right": 6.919,
-     "bottom": 5.027,
-     "top": 12.625,
-     "depth": 0.85,
+     "left": 4.05,
+     "right": 6.45,
+     "bottom": 4.45,
+     "top": 8.95,
+     "depth": 0.75,
      "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[5.989, 7.818], [9.072, 10.838]]
+     "windows_across": 3,
+     "floors": [[5.45, 7.25]],
+     "wall": ["#858989", 9]
     }
    ],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 6.94, "at": 12.782, "style": "cap", "size": 1}],
-   "guessed": true
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 1.3,
+     "right": 3.1,
+     "bottom": 0.423,
+     "top": 3.8,
+     "arched": 0,
+     "recess": 1.2,
+     "trim_width": 0.16,
+     "steps": 5,
+     "door_color": "#373c39",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 4.25, "right": 6.25, "bottom": 0.077, "top": 2.066, "color": "#494d4c"}
+   ],
+   "features": [
+    {"type": "cornice", "left": 0.85, "right": 3.55, "at": 9.25, "style": "cl", "size": 0.65, "color": "#b8b8af"},
+    {"type": "cornice", "left": 3.95, "right": 6.94, "at": 9.45, "style": "cl", "size": 0.65, "color": "#b8b8af"}
+   ]
   }
  ]
 }

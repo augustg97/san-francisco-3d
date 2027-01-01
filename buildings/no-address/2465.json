@@ -16,30 +16,54 @@
    "set_back": -0.3,
    "sidewalk_level": 59.17,
    "height": 14.23,
-   "wall": {"material": "stucco", "color": "#818489"},
-   "trim_color": "#cbc1b2",
-   "window_frame_color": "#b1b6be",
-   "ground_floor": {"up_to": 3.378, "material": "paint", "color": "#212f55"},
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
-   "windows": [{"left": 0.1, "right": 1.07, "bottom": 4.35, "top": 5.99, "across": 2}, {"left": 0.1, "right": 1.07, "bottom": 8.26, "top": 9.74, "across": 2}],
+   "wall": {"material": "stucco", "color": "#e3e2da"},
+   "trim_color": "#f6f4e9",
+   "window_frame_color": "#343b3c",
+   "ground_floor": {"up_to": 4.9, "material": "stucco", "color": "#c8beb0"},
+   "window_style": {"frame": 0, "kind": "tr", "recess": 0.13},
+   "windows": [],
    "bays": [
     {
-     "left": 1.784,
-     "right": 5.579,
-     "bottom": 3.447,
-     "top": 10.715,
+     "left": 0.45,
+     "right": 4.05,
+     "bottom": 4.9,
+     "top": 13.65,
      "depth": 0.85,
-     "slant": 0.75,
+     "slant": 0.85,
+     "windows_across": 3,
+     "floors": [[6.15, 8.05], [9.35, 11.65]],
+     "wall": ["#e4e4dd", 9]
+    },
+    {
+     "left": 5.0,
+     "right": 6.46,
+     "bottom": 4.9,
+     "top": 14.23,
+     "depth": 0.85,
+     "slant": 0.496,
      "windows_across": 2,
-     "floors": [[4.243, 6.086], [7.883, 9.851]]
+     "floors": [[5.95, 8.0], [9.15, 11.15]],
+     "reaches_roof": 1,
+     "wall": ["#f1f0e9", 9]
     }
    ],
    "street_level": [
-    {"type": "entry", "left": 0.119, "right": 1.754, "bottom": 0.307, "top": 2.357, "arched": 0, "recess": 1.1, "trim_width": 0, "trim_material": 9},
-    {"type": "garage", "left": 2.606, "right": 5.519, "bottom": 0.154, "top": 2.414, "color": "#84827d"}
+    {"type": "door", "left": 0.12, "right": 5.45, "bottom": 1.15, "top": 3.5, "kind": "p", "color": "#473b36"},
+    {
+     "type": "entry",
+     "left": 5.95,
+     "right": 6.38,
+     "bottom": 0.041,
+     "top": 4.5,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#365568",
+     "door_kind": "gp"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 6.5, "at": 14.366, "style": "cl", "size": 0.75}],
-   "guessed": true
+   "features": [{"type": "cornice", "left": 0, "right": 6.5, "at": 14.28, "style": "cap", "size": 1}]
   },
   {
    "front": "11928",

@@ -1,7 +1,7 @@
 # The ground tiles, drawn: asphalt and concrete for every street from the city's street lines and curbs. No picture is used.
 # Each stretch of road keeps only its measured average grey (raw/st_tone.json, one number per 20 m). -> raw/st_c/c_<i>_<j>.jpg, then st_pack.py packs them.
 #   st_make.py tone   measure the greys once      st_make.py i j   one tile      st_make.py all [k n]   every n-th tile
-import sys,json,os,glob,re,zlib,cv2,numpy as np
+import sys,json,os,glob,re,zlib,cv2,numpy as np; sys.path.insert(0,'/home/user/sf/tools')
 cv2.setNumThreads(1); B='/home/user/sf/'; R=B+'raw/st/'; O=B+'raw/st_c/'; TN=B+'raw/st_tone.json'; PX=.08; PAD=8; T=200; X0,Y0=-1400,-1050; N=2700
 S=[(a,w,np.array(p,float).reshape(-1,2)/10) for a,_,w,p,*_ in json.load(open(B+'site/data/meta.json'))['streets']]; LN=json.load(open(B+'raw/st_lanes.json'))
 rng0=np.random.default_rng(7); TB=rng0.random((8,512,512)).astype(np.float32)*2-1
@@ -68,12 +68,15 @@ def one(i,j,full=False):
     gt=np.clip((.46-dc)/.06,0,1)*rd; L=L*(1-gt)+gt*(.2+.05*vn(X/2.3,Y/2.3,4)+grain)-.1*g(dc-.47,.05)*rd; L-=.07*np.exp(-dc/.9)*rd*(1-gt)      # concrete gutter and the dirt beside it
     base=np.float32([153,155,154]); road=base*np.exp(L*.95)[...,None]*np.float32([1,1,1]); warm=(.012*fb(X,Y,7,6))[...,None]*np.float32([-1,0,1]); road*=np.exp(warm)
     M=np.zeros((N,N),np.uint8)
-    for q in LN: cv2.fillPoly(M,[px(q['p'])],255,cv2.LINE_8,4)
-    if M.any():                                                                   # red lanes, worn where wheels run
-        m=cv2.GaussianBlur(M,(0,0),1.2).astype(np.float32)/255; wr=np.clip(1.02-.28*rub-.9*np.clip(fb(X,Y,.9,0)-.42,0,1)-.5*np.clip(-L-.16,0,1),0,1)*m; rc=np.float32([84,88,206])*np.exp(.75*L)[...,None]; road=road*(1-wr[...,None])+rc*wr[...,None]
+    GR=M.copy()
+    for q in LN: cv2.fillPoly(GR if q['g'] else M,[px(q['p'])],255,cv2.LINE_8,4)
+    for M,pc in((M,(84,88,206)),(GR,(74,152,98))):
+      if M.any():                                                                   # red lanes, worn where wheels run
+        m=cv2.GaussianBlur(M,(0,0),1.2).astype(np.float32)/255; wr=np.clip(1.02-.28*rub-.9*np.clip(fb(X,Y,.9,0)-.42,0,1)-.5*np.clip(-L-.16,0,1),0,1)*m; rc=np.float32(pc)*np.exp(.75*L)[...,None]; road=road*(1-wr[...,None])+rc*wr[...,None]
     dw=cv2.distanceTransform((~rd).astype(np.uint8),cv2.DIST_L2,5)*PX; W=.045*WV+.05*fb(X,Y,9,2)+.035*fb(X,Y,1.3,4)+.5*grain-.1*np.clip(vn(X/.8,Y/.8,6)-.72,0,1)/.28-.05*np.exp(-dw/.7); dt=vn(X/.16,Y/.16,7); W-=.14*(dt>.93)*(vn(X/5,Y/5,5)>.1)
     walk=np.float32([161,166,168])*np.exp(W)[...,None]
     c=np.where(rd[...,None],road,walk)
+    import yd_draw; c=yd_draw.draw(i,j,c,X,Y,vn,fb)                                # lots, yards and courts
     if full: return c[100:2600,100:2600]
     c=c[80:2620,80:2620]; c=cv2.resize(np.clip(c,0,255).astype(np.uint8),(1600,1600),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{O}c_{i}_{j}.jpg',c,[cv2.IMWRITE_JPEG_QUALITY,82,cv2.IMWRITE_JPEG_OPTIMIZE,1]); print(i,j,os.path.getsize(f'{O}c_{i}_{j}.jpg')//1000,'KB',flush=True)
 if __name__=='__main__':

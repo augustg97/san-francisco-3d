@@ -16,55 +16,94 @@
    "set_back": -0.3,
    "sidewalk_level": 97.99,
    "height": 10.81,
-   "wall": {"material": "wood_siding", "color": "#a19b94"},
-   "trim_color": "#7f7972",
-   "window_frame_color": "#7d8176",
-   "ground_floor": {"up_to": 3.982, "material": "wood_siding", "color": "#756b5f"},
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 3.76, "right": 4.27, "bottom": 1.79, "top": 3.5, "across": 1},
-    {"left": 4.27, "right": 5.28, "bottom": 1.79, "top": 3.5, "across": 1},
-    {"left": 5.48, "right": 6.07, "bottom": 1.79, "top": 3.5, "across": 1},
-    {"left": 2.99, "right": 3.71, "bottom": 4.41, "top": 6.77, "across": 1},
-    {"left": 3.76, "right": 4.27, "bottom": 5.03, "top": 6.77, "across": 1},
-    {"left": 4.62, "right": 5.77, "bottom": 5.03, "top": 6.77, "across": 1},
-    {"left": 2.99, "right": 3.71, "bottom": 8.28, "top": 9.64, "across": 1},
-    {"left": 3.76, "right": 4.27, "bottom": 8.28, "top": 9.92, "across": 1},
-    {"left": 4.62, "right": 5.77, "bottom": 8.68, "top": 10.3, "across": 1}
-   ],
+   "wall": {"material": "wood_siding", "color": "#aaa59d"},
+   "trim_color": "#eee6d7",
+   "window_frame_color": "#e7e2d7",
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 6.05, "right": 6.55, "bottom": 5.55, "top": 6.75, "across": 1}, {"left": 6.65, "right": 6.92, "bottom": 5.55, "top": 6.75, "across": 1}],
    "bays": [
     {
-     "left": 0.019,
-     "right": 2.138,
-     "bottom": 4.031,
-     "top": 10.422,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[4.858, 6.47], [7.874, 9.576]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.04,
+     "right": 2.35,
+     "bottom": 3.13,
+     "top": 8.95,
+     "depth": 0.55,
+     "slant": 0.48,
+     "windows_across": 3,
+     "floors": [[3.75, 5.15], [6.45, 8.1]],
+     "wall": ["#d4c5bb", 9]
+    },
+    {
+     "left": 3.25,
+     "right": 6.0,
+     "bottom": 2.75,
+     "top": 9.45,
+     "depth": 0.65,
+     "slant": 0.0,
+     "windows_across": 4,
+     "floors": [[3.35, 4.75], [6.0, 7.45]],
+     "wall": ["#b4afa7", 9]
     }
    ],
    "street_level": [
     {
      "type": "entry",
-     "left": 0.115,
-     "right": 1.736,
-     "bottom": 0.05,
-     "top": 2.91,
+     "left": 0.12,
+     "right": 1.95,
+     "bottom": 1.4,
+     "top": 3.05,
+     "arched": 0,
+     "recess": 0.3,
+     "trim_width": 0.16,
+     "steps": 8,
+     "door_color": "#8d312b",
+     "door_kind": "p"
+    },
+    {
+     "type": "entry",
+     "left": 2.8,
+     "right": 3.42,
+     "bottom": 1.12,
+     "top": 2.5,
      "arched": 0,
      "recess": 0.35,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 3,
-     "door_color": "#595d60",
-     "door_frame_color": "#4f5357"
+     "trim_width": 0.16,
+     "steps": 6,
+     "door_color": "#393532",
+     "door_kind": "w"
     },
-    {"type": "entry", "left": 2.052, "right": 2.925, "bottom": 0.05, "top": 2.92, "arched": 1, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}
+    {
+     "type": "entry",
+     "left": 3.92,
+     "right": 4.9,
+     "bottom": 1.15,
+     "top": 2.5,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "steps": 6,
+     "door_color": "#63574a",
+     "door_kind": "gp"
+    },
+    {
+     "type": "entry",
+     "left": 6.3,
+     "right": 6.88,
+     "bottom": 2.8,
+     "top": 4.45,
+     "arched": 0,
+     "recess": 0.75,
+     "trim_width": 0.16,
+     "steps": 12,
+     "door_color": "#51473d",
+     "door_kind": "p"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.0, "at": 10.929, "style": "cl", "size": 0.4}],
-   "guessed": true
+   "features": [
+    {"type": "cornice", "left": 0, "right": 2.55, "at": 10.86, "style": "cl", "size": 0.65, "color": "#8b3436"},
+    {"type": "cornice", "left": 2.55, "right": 7.0, "at": 10.86, "style": "cl", "size": 0.85, "color": "#eee5d5"},
+    {"type": "cornice", "left": 3.2, "right": 6.05, "at": 9.3, "style": "cl", "size": 0.48, "color": "#e5dbca"}
+   ]
   }
  ]
 }

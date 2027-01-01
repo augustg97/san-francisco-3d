@@ -30,20 +30,52 @@
    "set_back": -0.3,
    "sidewalk_level": 58.1,
    "height": 10.2,
-   "wall": {"material": "wood_siding", "color": "#aaa89f"},
-   "trim_color": "#b3b0a7",
-   "window_frame_color": "#767372",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#b94f41"},
+   "trim_color": "#ecd9c5",
+   "window_frame_color": "#e5ded0",
+   "ground_floor": {"up_to": 2.05, "material": "brick", "color": "#78483b"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 2.0, "right": 4.69, "bottom": 0.23, "top": 4.46, "across": 2},
-    {"left": 0.53, "right": 2.56, "bottom": 4.56, "top": 5.73, "across": 2},
-    {"left": 3.54, "right": 4.69, "bottom": 6.2, "top": 7.66, "across": 1},
-    {"left": 0.53, "right": 2.56, "bottom": 6.9, "top": 8.75, "across": 4}
+    {"left": 1.2, "right": 2.25, "bottom": 6.65, "top": 8.3, "across": 1},
+    {"left": 2.85, "right": 4.65, "bottom": 6.65, "top": 8.3, "across": 2},
+    {"left": 2.85, "right": 4.65, "bottom": 2.95, "top": 4.7, "across": 2}
    ],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 4.8, "at": 10.25, "style": "cap", "size": 1}],
-   "guessed": true
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 0.85,
+     "right": 2.0,
+     "bottom": 2.15,
+     "top": 4.65,
+     "arched": 0,
+     "recess": 0.85,
+     "trim_width": 0.16,
+     "steps": 6,
+     "door_color": "#652f27",
+     "door_kind": "p"
+    },
+    {"type": "garage", "left": 2.9, "right": 4.68, "bottom": 0.012, "top": 2.063, "color": "#746d63"}
+   ],
+   "features": [
+    {"type": "cornice", "left": 0.65, "right": 4.8, "at": 10.25, "style": "sm", "size": 0.35, "color": "#dc8a77"},
+    {
+     "type": "molding",
+     "at": 6.45,
+     "left": 0.7,
+     "right": 4.8,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#ead6c2"
+    },
+    {
+     "type": "molding",
+     "at": 2.1,
+     "left": 0.75,
+     "right": 4.8,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#d98b72"
+    }
+   ]
   }
  ]
 }

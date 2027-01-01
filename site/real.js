@@ -67,7 +67,7 @@
     RS.marks({ face, lin });
     const N = Math.ceil(rows.length / 4) * 4, dt = new Float32Array(N * 28); rows.forEach((r, i) => r && dt.set(r, i * 28)); const T = new THREE.DataTexture(dt, 28, N / 4, THREE.RGBAFormat, THREE.FloatType); T.needsUpdate = true; U.uB.value = T; { const h = new THREE.DataTexture(new Float32Array(128 * Math.ceil(N / 128 + 1)), 128, Math.ceil(N / 128 + 1), THREE.RedFormat, THREE.FloatType); h.needsUpdate = true; U.uHide = { value: h }; }
     R.facM = RS.facade(); R.city = add(geo(o), R.facM); { const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); d.onBeforeCompile = s => { s.uniforms.uHide = U.uHide; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aI;attribute vec4 aW;uniform highp sampler2D uHide;').replace('#include <begin_vertex>', '#include <begin_vertex>\n{int r_=int(aI+.5);float hh=texelFetch(uHide,ivec2(r_%128,r_/128),0).r;if(hh>900.)transformed=vec3(0.,-900.,0.);else if(hh>0.)transformed.y=max(transformed.y,hh);}'); }; R.city.customDepthMaterial = d; }
-    if (R.rf?.ok) R.roofM = R.rf.mesh();
+    if (R.rf?.ok) { R.yards?.build(); R.roofM = R.rf.mesh(); }
     R.roofs = add(geo(roof), RS.inject(new THREE.MeshStandardMaterial({ map: TX.roof, roughness: .95 }), { k: 'roof', fc: 'gSky=svf(vWp,6.);diffuseColor.rgb*=.62;{vec3 t_=mt(vWp.xz/4.,4.);float nr_=1.-smoothstep(40.,160.,length(vWp-cameraPosition));diffuseColor.rgb*=mix(1.,t_.r/.55,nr_*.6);}' }));
   }
   // walls of stair and lift houses on a roof carry no windows

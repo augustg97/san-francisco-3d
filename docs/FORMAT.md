@@ -68,7 +68,7 @@ The fields of each type have an order. You may leave fields out only from the en
 
 Material numbers: 0 brick, 1 stucco, 2 stone, 3 concrete, 5 granite, 6 tile, 7 solid brick, 8 wood siding, 9 paint, 10 metal, 11 roll shutter, 12 fabric.
 
-A traced file is a list of pieces of art. Each is a list of `[color, [outline, …]]`, first one at the back. An outline is `[x, y, dx, dy, dx, dy, …]` in steps of 4 mm from the lower left corner of the sign. `["t", text, x, y, height, width, color]` is a line of set type. To replace traced lettering that came out badly, change the type to `sign` or `awning` and write the text.
+A traced file is a list of pieces of art. Each is a list of `[color, [outline, …]]`, first one at the back. An outline is `[x, y, dx, dy, dx, dy, …]` in steps of 4 mm from the lower left corner of the sign. `["t", text, x, y, height, width, color, typeface, italic, stacked]` is a line of set type: `x y` is its middle, `height` from the lowest to the highest point of the letters, `width` the length of the line, all in the same 4 mm steps. `italic` and `stacked` (letters under each other) are 0 or 1. Typefaces by number: 0-7 plain from very narrow to wide, each in regular and bold (0 narrowest regular, 1 narrowest bold, ... 7 widest bold), 8 9 slab regular and bold, 10 11 serif regular and bold, 12 round, 13 high-contrast serif, 14 15 brush scripts, 16 formal script, 17 art deco, 18 blackletter, 19 Chinese plain, 20 Chinese serif, 21 Chinese brush, 99 the system's own. A letter that the page's cut-down typefaces lack is drawn in the system's typeface. To replace traced lettering that came out badly, change the type to `sign` or `awning` and write the text.
 
 ## `facts`
 

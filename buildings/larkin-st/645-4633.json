@@ -49,34 +49,41 @@
    "set_back": -0.3,
    "sidewalk_level": 29.08,
    "height": 6.62,
-   "wall": {"material": "stucco", "color": "#a3b5c0"},
-   "trim_color": "#ae8981",
-   "window_frame_color": "#828f93",
-   "ground_floor": {"up_to": 3.345, "material": "paint", "color": "#647487"},
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 0.31, "right": 1.49, "bottom": 3.91, "top": 5.78, "across": 1},
-    {"left": 1.76, "right": 2.95, "bottom": 3.91, "top": 5.78, "across": 1},
-    {"left": 3.23, "right": 4.42, "bottom": 3.91, "top": 5.78, "across": 1},
-    {"left": 4.68, "right": 5.83, "bottom": 3.91, "top": 5.78, "across": 1},
-    {"left": 6.21, "right": 7.22, "bottom": 3.91, "top": 5.78, "across": 1}
-   ],
+   "wall": {"material": "stucco", "color": "#278eb0"},
+   "trim_color": "#e9e5d8",
+   "window_frame_color": "#232c30",
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 0.65, "right": 6.75, "bottom": 2.85, "top": 5.15, "across": 3, "arched": 1}],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.393,
-     "right": 6.236,
-     "bottom": 0.084,
-     "top": 3.034,
-     "base": [0.23, "#1d1d1f"],
-     "frame_color": "#1d1d1f",
-     "goods": "herbs"
-    },
-    {"type": "door", "left": 6.389, "right": 7.462, "bottom": 0.114, "top": 2.984, "kind": "gp", "color": "#33281f"}
+     "left": 0.65,
+     "right": 6.75,
+     "bottom": 0.034,
+     "top": 2.8,
+     "base": [0.903, "#777773"],
+     "frame_color": "#252a2a",
+     "door": [4.6, 5.65, 0.25, "g"],
+     "transom_height": 0.35,
+     "goods": "dine"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.74, "at": 6.66, "style": "sm", "size": 0.89}],
-   "guessed": true
+   "features": [
+    {"type": "cornice", "left": 0, "right": 7.74, "at": 6.67, "style": "cap", "size": 0.3, "color": "#ede8da"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.65,
+     "right": 6.75,
+     "bottom": 2.8,
+     "top": 3.35,
+     "color": "#174b97",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   }
  ]
 }

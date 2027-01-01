@@ -17,19 +17,63 @@
    "set_back": -0.3,
    "sidewalk_level": 69.14,
    "height": 9.06,
-   "wall": {"material": "wood_siding", "color": "#3d3b3e"},
-   "trim_color": "#413e41",
-   "window_frame_color": "#5c696c",
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#45535d", "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 0.22, "right": 2.88, "bottom": 2.86, "top": 7.41, "across": 3},
-    {"left": 3.69, "right": 4.85, "bottom": 4.64, "top": 6.94, "across": 1},
-    {"left": 5.02, "right": 6.19, "bottom": 4.64, "top": 6.94, "across": 1}
+   "wall": {"material": "wood_siding", "color": "#e1d4bd"},
+   "trim_color": "#f0ece1",
+   "window_frame_color": "#e8e5db",
+   "ground_floor": {"up_to": 3.7, "material": "paint", "color": "#716b61"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 0.4, "right": 1.35, "bottom": 5.4, "top": 7.35, "across": 1}],
+   "bays": [
+    {
+     "left": 1.85,
+     "right": 5.0,
+     "bottom": 4.55,
+     "top": 8.7,
+     "depth": 0.65,
+     "slant": 0.65,
+     "windows_across": 2,
+     "floors": [[5.4, 7.4]],
+     "reaches_roof": 1
+    }
    ],
-   "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 6.28, "at": 9.108, "style": "cap", "size": 1}],
-   "guessed": true
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.4,
+     "right": 4.65,
+     "bottom": 0.281,
+     "top": 4.35,
+     "base": [0.817, "#756e60"],
+     "frame_color": "#eee9dd",
+     "door": [2.95, 4.05, 0.7, "g"],
+     "transom_height": 0.7,
+     "goods": "empty"
+    },
+    {
+     "type": "entry",
+     "left": 4.85,
+     "right": 6.15,
+     "bottom": 0.601,
+     "top": 3.5,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#51483d",
+     "door_kind": "gp"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 6.28, "at": 9.11, "style": "cl", "size": 0.5, "color": "#f0ece1"},
+    {
+     "type": "molding",
+     "at": 3.65,
+     "left": 0.0,
+     "right": 6.28,
+     "profile": [[0, 0], [0.05, 0.017], [0.07, 0.07], [0.12, 0.092], [0.14, 0.133], [0, 0.14]],
+     "color": "#eee9dc"
+    }
+   ]
   }
  ]
 }

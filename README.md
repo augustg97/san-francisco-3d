@@ -38,6 +38,7 @@ Every change merged into `main` goes online by itself a few minutes later (`.git
 - People: MakeHuman's own body, clothes and hair files, CC0
 - Leaves and bark: [EZ-Tree](https://github.com/dgreenheck/ez-tree), MIT ([license](licenses/ez-tree.txt))
 - Sky reflections: [San Giuseppe Bridge](https://polyhaven.com/a/san_giuseppe_bridge), Poly Haven, CC0
+- Typefaces of the signs: thirteen open typefaces and Noto CJK, cut down to the letters in use, SIL Open Font License and Apache License 2.0 ([list and license](licenses/fonts.txt))
 - three.js: MIT
 
 Google Street View images may not be copied, traced or used to build anything here.

@@ -66,49 +66,26 @@
    "set_back": -0.2,
    "sidewalk_level": 12.7,
    "height": 11.6,
-   "wall": {"material": "stucco", "color": "#a88b59"},
-   "trim_color": "#9e513f",
-   "window_frame_color": "#8c8979",
-   "ground_floor": {"up_to": 2.451, "material": "wood_siding", "color": "#8c745e"},
+   "wall": {"material": "stucco", "color": "#c3b39a"},
+   "trim_color": "#d3c6ad",
+   "window_frame_color": "#393832",
+   "ground_floor": {"up_to": 4.1, "material": "paint", "color": "#827568"},
    "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 0.1, "right": 0.85, "bottom": 3.88, "top": 5.32, "across": 1},
-    {"left": 3.82, "right": 4.3, "bottom": 3.88, "top": 5.32, "across": 1},
-    {"left": 3.82, "right": 4.3, "bottom": 6.99, "top": 8.5, "across": 1},
-    {"left": 3.82, "right": 4.3, "bottom": 8.51, "top": 10.25, "across": 1}
-   ],
-   "bays": [
-    {"left": 0.04, "right": 1.312, "bottom": 5.472, "top": 8.879, "depth": 0.85, "slant": 0.5, "windows_across": 1, "floors": [[6.273, 7.682]]},
+   "windows": [{"left": 2.65, "right": 3.65, "bottom": 1.75, "top": 2.8, "across": 2}, {"left": 4.1, "right": 5.1, "bottom": 1.75, "top": 2.8, "across": 2}],
+   "bays": [],
+   "street_level": [],
+   "features": [
     {
-     "left": 1.658,
-     "right": 3.542,
-     "bottom": 2.5,
-     "top": 10.548,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[4.179, 5.52], [6.572, 7.942], [8.753, 10.432]],
-     "reaches_roof": 1,
-     "cap": 0
-    }
+     "type": "molding",
+     "at": 4.05,
+     "left": 0.0,
+     "right": 5.18,
+     "profile": [[0, 0], [0.05, 0.026], [0.07, 0.11], [0.12, 0.145], [0.14, 0.209], [0, 0.22]],
+     "color": "#ad9e87"
+    },
+    {"type": "cornice", "left": 0, "right": 5.18, "at": 11.65, "style": "cap", "size": 1}
    ],
-   "street_level": [
-    {
-     "type": "entry",
-     "left": 1.993,
-     "right": 3.601,
-     "bottom": 0.05,
-     "top": 2.95,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 3
-    }
-   ],
-   "features": [{"type": "cornice", "left": 0, "right": 4.882, "at": 11.716, "style": "cl", "size": 0.86}],
-   "wall_ends": {"left": 0, "right": 4.882, "joins_left": 0, "joins_right": 1},
-   "guessed": true
+   "wall_ends": {"left": 0, "right": 4.882, "joins_left": 0, "joins_right": 1}
   }
  ]
 }
