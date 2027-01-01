@@ -1,6 +1,6 @@
 # fronts described by a picture model (raw/cards2/ans.jsonl) -> site/data/fronts.json in place of the looks borrowed from a neighbor; the rest gets a look of its own (vary)
 # base copy: raw/ss/fronts_typed.json (written by sg_put.py); a second run starts from it again
-import json,gzip,base64,math,os,sys,re,random,collections,shutil
+import json,gzip,base64,math,os,sys,re,random,collections,shutil,glob
 R='/home/user/sf/raw/'; P='/home/user/sf/site/data/fronts.json'; BK=R+'ss/fronts_typed.json'; sys.path.insert(0,'/home/user/sf/tools')
 if not os.path.exists(BK): shutil.copy(P,BK)
 import numpy as np; from pano import ground
@@ -13,8 +13,50 @@ def art(t,w,h,c,st):
     return [['t',t,round(w*125),round(h*125),round(H*250),round(W*250),c,f,0,0]]
 CL=re.compile(r'\b(MD|DDS|PhD|Esq|Attorney)\b|leas(e|ing)\b|^rent$|for (rent|sale)|available|vacant|\bSF\b|^sf-|full building|^(space|cbre|newmark|go|gar|h|l|y|n\. clark.*)$|realty|real estate|^\W*(\+?1 )?\(?\d{3}\)?[- ]\d{3}',re.I)
 def words(t): t=re.sub(r'\s+',' ',str(t or '')).strip(); return '' if CL.search(t) or len(t)>44 else t
+ONE=set('column ornament lamp ac pipe flag blade'.split())
+def settle(a,L):   # a photo placed too far left or right: everything moves with the building's own ends
+    e=a.get('edge')
+    if not(isinstance(e,list) and len(e)==2): return a
+    l,r=[v if num(v) else None for v in e]; k=1.
+    if l is None and r is None: return a
+    if l is not None and r is not None:
+        if L<29.5 and .8<(r-l)/L<1.25: k=L/(r-l)
+        elif abs(r-L)<abs(l): l=None   # only one end can be right
+    x0=l if l is not None else r-L
+    if abs(x0)<.12 and abs(k-1)<.02 or abs(x0)>6: return a
+    X=lambda v:(v-x0)*k if num(v) else v; a=json.loads(json.dumps(a))
+    for q in(a.get('W') or [])+(a.get('bays') or []):
+        if isinstance(q,list) and len(q)>1: q[0],q[1]=X(q[0]),X(q[1])
+    for q in a.get('S') or []:
+        if isinstance(q,dict):
+            for h in 'lr': q[h]=X(q.get(h))
+            if isinstance(q.get('door'),list) and len(q['door'])>1: q['door'][:2]=[X(v) for v in q['door'][:2]]
+    for q in a.get('F') or []:
+        if isinstance(q,list) and len(q)>2 and q[0]!='quoins':
+            q[1]=X(q[1])
+            if q[0] not in ONE: q[2]=X(q[2])
+    return a
+def lift(a,dz):   # the sheets count from the sidewalk at the front's start, the page from the lowest point of its sidewalk
+    if abs(dz)<.02: return a
+    a=json.loads(json.dumps(a)); Z=lambda v:v+dz if num(v) else v
+    for q in(a.get('W') or [])+(a.get('bays') or []):
+        if isinstance(q,list) and len(q)>3: q[2],q[3]=Z(q[2]),Z(q[3])
+    for q in a.get('bays') or []:
+        if isinstance(q,list) and len(q)>7 and isinstance(q[7],list): q[7]=[[Z(v) for v in x] if isinstance(x,list) else x for x in q[7]]
+    for q in a.get('S') or []:
+        if isinstance(q,dict): q['b'],q['t']=Z(q.get('b') or 0),Z(q.get('t'))
+    for k in('ground','up'):
+        if isinstance(a.get(k),list) and a[k]: a[k][0]=Z(a[k][0])
+    TWO={'awning':(3,4),'sign':(3,4),'column':(2,3),'quoins':(2,3),'pipe':(2,3),'blade':(2,3),'ornament':(2,),'lamp':(2,),'ac':(2,),'flag':(2,),'cornice':(3,),'band':(3,),'balcony':(3,),'canopy':(3,)}
+    for q in a.get('F') or []:
+        if isinstance(q,list) and q:
+            if q[0]=='fire_escape' and len(q)>3 and isinstance(q[3],list): q[3]=[Z(v) for v in q[3]]
+            else:
+                for i in TWO.get(q[0],(3,4)):
+                    if len(q)>i: q[i]=Z(q[i])
+    return a
 def build(f,a):
-    g=G[int(f['k'])]; L=g['l']; H=g['top']-g['g0']; A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=g['g0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
+    g=G[int(f['k'])]; L=g['l']; a=lift(settle(a,L),g['g0']-f['z0']); H=f['top']; A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=f['z0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
     W_=a.get('wall') or ['stucco','#b8b0a2']; q=dict(k=f['k'],b=f['b'],a=f['a'],e=f['e'],d=f['d'],z0=f['z0'],top=f['top'],m=[MAT.get(W_[0],1),hx(W_[1])],t=hx(a.get('trim'),'#d8d2c4'),sc=hx(a.get('sash'),'#3a3a38')); q['m'][1]=tame(q['m'][1])
     w=a.get('win') or {}; q['w']={'st':int(w.get('frame',1)) if w.get('frame',1) in range(6) else 1,'k':w.get('kind') if w.get('kind') in('dh','fx','sl','tr','grid') else 'dh','r':.13}
     big=L>31; rep=lambda X,i,j:X
@@ -58,6 +100,15 @@ def build(f,a):
         l,r=p
         if hit(l,r,b,t_,SB) or hit(l,r,b,t_,CB) or hit(l,r,b,t_,[(x[0]/100,x[1]/100,x[2]/100,x[3]/100) for x in W]): continue
         W.append([round(l*100),round(r*100),round(b*100),round(t_*100),int(np.clip(w_[4] if len(w_)>4 and num(w_[4]) else 1,1,14)),1 if len(w_)>5 and w_[5] else 0])
+    up=a.get('up'); W0=max((w[3] for w in W),default=0)/100
+    if isinstance(up,list) and len(up)>2 and num(*up[:3]) and 2.4<up[1]<6 and .6<up[2]<up[1] and W:
+        rows=collections.defaultdict(list); [rows[round(w[2]/40)].append(w) for w in W if w[2]>250]; top_=rows[max(rows,key=lambda k:(len(rows[k])>=max(map(len,rows.values()))*.6,k))] if rows else []; z=up[0]
+        while z<W0-.3: z+=up[1]
+        while top_ and z+up[2]<H-.5 and len(W)<900:
+            W+=[[w[0],w[1],round(z*100),round((z+up[2])*100),w[4],0] for w in top_ if not hit(w[0]/100,w[1]/100,z,z+up[2],CB)]; z+=up[1]
+    elif W and not co and len({round(w[2]/60) for w in W if w[2]>250})>3:
+        f_=[x for x in a.get('F') or [] if isinstance(x,list) and x and x[0] not in('cornice','fire_escape')]; hi=[w[2] for w in W if w[2]>250]; z0=min(hi)/100; pitch=(max(hi)/100-z0)/max(1,len({round(v/60) for v in hi})-1); gap=H-W0
+        if gap>max(2.6,pitch*.85) and gap<pitch*1.5: k_=min(1.08,(H-1.9-z0)/(W0-z0)); W[:]=[w if w[2]<250 else [w[0],w[1],round((z0+(w[2]/100-z0)*k_)*100),round((z0+(w[2]/100-z0)*k_)*100)+w[3]-w[2],*w[4:]] for w in W]
     for x in a.get('F') or []:
         try:
             k=x[0]
@@ -79,15 +130,79 @@ def build(f,a):
                 p=span(x[1],x[2],.03); b,t_=x[3],min(x[4],H+.4); w=words(x[6])
                 if not p or t_-b<.12 or b<.3 or not w: continue
                 bg=hx(x[5],''); kind='box' if bg else 'let'; c=hx(x[7],'#f0ece2'); X.append(['sg',kind,r2(p[0]),r2(p[1]),r2(b),r2(t_),bg or q['m'][1],art(w,p[1]-p[0],t_-b,c,x[8] if len(x)>8 else ''),.1,.08])
+            elif k in NEW: more(X,x,L,H,q,W,S,co,gu)
         except Exception as ex: BAD[repr(ex)[:60]]+=1
     if not any(x[0]=='crown' for x in X) and H>5: X.append(['crown',0,r2(L),r2(H+.05),'cap',1])
     if big: X=[x for x in X if x[0]!='crown']+[[*x[:2],r2(L),*x[3:]] if x[0]=='crown' else x for x in X if x[0]=='crown']
     q['W']=W; q['co']=co; q['g']=sorted(S,key=lambda x:x[1]); q['x']=X
-    if 'tr' in f: q['tr']=f['tr']
+    for k_ in ('tr','cut'):
+        if k_ in f: q[k_]=f[k_]
     return q
 def tame(c):   # daylight paint: no wall is darker than soot
     r=[int(c[k:k+2],16) for k in(1,3,5)]; m=max(r); return c if m>=46 else '#%02x%02x%02x'%tuple(int(v*46/max(m,1)) for v in r)
 BAD=collections.Counter()
+NEW=set('column pilaster lines quoins panel patch gable pent balcony canopy ornament lamp ac pipe flag mural blade'.split())
+def more(X,x,L,H,q,W,S,co,gu):   # the parts that the second brief (raw/cards3) asks for
+    k=x[0]; C=lambda i:[hx(x[i])] if len(x)>i and hx(x[i],'') else []; lim=lambda l,r:(r2(max(0,l)),r2(min(L,r))); O=[(w[0]/100,w[1]/100,w[2]/100,w[3]/100) for w in W]+[(s[1],s[2],s[3],s[4]) for s in S]+[(c[0],c[1],c[3]['z0'],c[3]['z1']) for c in co]
+    def free(l,r,b,t):   # the widest strip of it that no opening crosses
+        cut=sorted((o[0]-.06,o[1]+.06) for o in O if o[0]<r-.03 and o[1]>l+.03 and o[2]<t-.1 and o[3]>b+.1); u=l; best=(0,0)
+        for a,e in [*cut,(r,r)]:
+            if a-u>best[1]-best[0]: best=(u,min(a,r))
+            u=max(u,e)
+        return best
+    if k=='column':
+        u,b,t,d=x[1:5]; d=float(np.clip(d,.12,1.1)); b=max(b,gu(u)) if b<.6 else b; t=min(t,H)
+        if 0<u<L and t-b>1.2 and not any(o[0]<u-d*.2 and o[1]>u+d*.2 and o[2]<t-.3 and o[3]>b+.3 for o in O): X.append(['col',r2(u),r2(b),r2(t),r2(d),*C(5)])
+    elif k=='pilaster':
+        l,r=lim(x[1],x[2]); b,t=x[3],min(x[4],H-.05); b=gu((l+r)/2)-.1 if b<.5 else b; l,r=free(l,r,b,t)
+        if .14<r-l<2.5 and t-b>.8: X.append(['pil',r2(l),r2(r),r2(b),r2(t),*C(5)])
+    elif k=='lines':
+        l,r=lim(x[1],x[2]); b,t=max(0,x[3]),min(x[4],H-.1)
+        if r-l>.4 and t-b>.4: X.append(['lines',l,r,r2(b),r2(t),r2(np.clip(x[5],.2,1.6)),'hv' if x[6]=='hv' else 'h'])
+    elif k=='quoins':
+        b,t=max(0,x[2]),min(x[3],H-.3)
+        if t-b>1:
+            for s in x[1]: X.append(['quo',0 if s=='l' else r2(L),1 if s=='l' else -1,r2(b),r2(t),*C(4)])
+    elif k=='panel':
+        l,r=lim(x[1],x[2]); b,t=x[3],min(x[4],H-.05)
+        if r-l>.25 and t-b>.15 and not any(o[0]<r-.05 and o[1]>l+.05 and o[2]<t-.05 and o[3]>b+.05 for o in O): X.append(['pan',l,r,r2(b),r2(t),*C(5)])
+    elif k=='patch':
+        l,r=lim(x[1],x[2]); b,t=max(-.4,x[3] if x[3]>.3 else -.4),min(x[4],H)
+        if r-l>.1 and t-b>.1 and hx(x[6],''): X.insert(0,['pat',l,r,r2(b),r2(t),tame(hx(x[6])),MAT.get(x[5],q['m'][0])])
+    elif k=='gable':
+        l,r=lim(x[1],x[2]); t=min(x[4],H+3.5); b=H-.02
+        if r-l>1 and t-H>.35: X.append(['gab',l,r,r2(b),r2(t),x[5] if x[5] in('step','round') else 'point',*C(6)])
+    elif k=='pent':
+        l,r=lim(x[1],x[2])
+        if r-l>.6 and x[4]-x[3]>.15 and x[3]>2: X.append(['pent',l,r,r2(x[3]),r2(min(x[4],H)),r2(np.clip(x[5],.2,1.6)),x[6] if x[6] in('shingle','metal') else 'tile',*C(7)])
+    elif k=='balcony':
+        l,r=lim(x[1],x[2])
+        if r-l>.7 and 2.2<x[3]<H-1: X.append(['bal',l,r,r2(x[3]),r2(np.clip(x[4],.3,2)),x[5] if x[5] in('solid','glass') else 'bars',*C(6)])
+    elif k=='canopy':
+        l,r=lim(x[1],x[2])
+        if r-l>.6 and x[3]>2.1: X.append(['can',l,r,r2(min(x[3],H-.3)),r2(np.clip(x[4],.06,.8)),r2(np.clip(x[5],.3,2.6)),*C(6)])
+    elif k=='ornament':
+        if 0<x[1]<L and x[2]<H+2: X.append(['orn',r2(x[1]),r2(x[2]),r2(np.clip(x[3],.15,1.8)),x[4] if x[4] in('shield','swag','keystone') else 'round',*C(5)])
+    elif k=='lamp':
+        if 0<x[1]<L and 1.5<x[2]<H: X.append(['lamp',r2(x[1]),r2(x[2]),*C(3)])
+    elif k=='ac':
+        if .3<x[1]<L-.3 and 1.8<x[2]<H: X.append(['ac',r2(x[1]),r2(x[2])])
+    elif k=='pipe':
+        b,t=max(0,x[2]),min(x[3],H)
+        if .05<x[1]<L-.05 and t-b>.8 and not any(o[0]<x[1]<o[1] and o[2]<t-.1 and o[3]>b+.1 for o in O): X.append(['pipe',r2(x[1]),r2(b),r2(t),*C(4)])
+    elif k=='flag':
+        c=[hx(v) for v in x[3:6] if hx(v,'')]
+        if 0<x[1]<L and 2.2<x[2]<H and c: X.append(['flag',r2(x[1]),r2(x[2]),*c])
+    elif k=='mural':
+        l,r=lim(x[1],x[2]); c=[hx(v) for v in x[5:9] if hx(v,'')]
+        if r-l>.8 and x[4]-x[3]>.8 and len(c)>1: X.insert(0,['mural',l,r,r2(max(0,x[3])),r2(min(x[4],H)),*c])
+    elif k=='blade':
+        w=words(x[6]); b,t=x[2],min(x[3],H+2); d=float(np.clip(x[4],.3,2.4))
+        if w and 0<x[1]<L and b>2 and t-b>.25:
+            up=(t-b)/d>2.4 and len(w)>3; col_=hx(x[7],'#f0ece2'); f=FACE.get(x[8] if len(x)>8 else '',5); f={11:1,9:4,14:5}.get(f,0); T=w.split(' ')
+            if up: n=len(w.replace(' ','')); T=list(w.replace(' ','')) if n*.9*d*.62<(t-b) else T
+            h=min(.86/len(T)*1.0,.9*d/(t-b)*1.25/max(1,max(map(len,T))*.62)) if T else .3
+            X.append(['blade',r2(x[1]),r2(b),r2(t),r2(d),hx(x[5],'#2a2c2e'),[[v,.5,r2((i+.5)/len(T)),r2(h),col_,f] for i,v in enumerate(T)]])
 def mirror(f):
     L=math.dist(f['a'],f['e']); u=lambda v:r2(L-v); q=json.loads(json.dumps(f)); q['W']=[[round(L*100)-w[1],round(L*100)-w[0],*w[2:]] for w in q['W']]
     for c in q['co']: c[0],c[1]=u(c[1]),u(c[0])
@@ -110,14 +225,41 @@ def vary(f,pool):   # still no photo: same kind of building, its own order of pa
         for c in q['co']: c[3].pop('bm',None)
         if 'gm' in q and p[6]: q['gm']=p[6]
     return q
+HAND={'1305s','2136','2136L','2136R','2487','2469'}   # fronts modelled by hand
+SG={'sg','cl','let','sign','blade','aw'}; at_=lambda x:(x[2],x[3],x[4],x[5]) if x[0]=='sg' else (x[1]-.3,x[1]+.3,x[2],x[3]) if x[0]=='blade' else (x[1],x[2],x[3],x[4])
+def signs(f,q):   # signs already set in type from sharp photo pieces stay; the new reading adds those that were missed
+    X=[x for x in q['x'] if x[0] not in SG]; old=[x for x in f['x'] if x[0] in SG]; new=[x for x in q['x'] if x[0] in SG]; L=math.dist(f['a'],f['e']); S=q['g']; keep=[]
+    for x in old:
+        l,r,b,t=at_(x); lit=x[0]!='sg' or x[1] in('box','let')
+        if not lit:   # lettering on glass needs the glass
+            if not any(g[0] in 'sn' and g[1]<l+.1 and g[2]>r-.1 and g[3]<b+.1 and g[4]>t-.1 for g in S): continue
+        keep.append(x)
+    for x in new:
+        l,r,b,t=at_(x)
+        if not any(o[0]<r+.1 and o[1]>l-.1 and o[2]<t+.6 and o[3]>b-.6 and (x[0]!='blade' or y[0]=='blade') for y in keep for o in[at_(y)]): keep.append(x)
+    q['x']=X+keep; return q
+def good(f,a,q):   # is the new reading at least as full as what stands there?
+    n=len(q['W'])+3*len(q['co'])+len(q['g']); o=len(f['W'])+3*len(f['co'])+len(f['g']); c=a.get('conf') or 0
+    return c>=.45 and (n>=o*.5 or c>=.75) and (n>0 or c>=.7)
 if __name__=='__main__':
-    A={}
+    A={}; N3={}
+    for p in sorted(glob.glob(R+'cards3/ans/*.jsonl')):
+        for l in open(p):
+            try: a=json.loads(l); N3.setdefault(str(a['id']),{}).update(a)
+            except Exception: BAD['line']+=1
     p=R+'cards2/ans.jsonl'
     for l in open(p) if os.path.exists(p) else []:
         try: a=json.loads(l); A[str(a['id'])]=a
         except Exception: BAD['line']+=1
     out=[]; c=collections.Counter(); own={}
     for f in FR:
+        a=N3.get(str(f['k']))
+        if a and a.get('v')=='ok' and f['k'] not in HAND:
+            try: q=build(f,a)
+            except Exception as ex: BAD['build '+repr(ex)[:50]]+=1; q=None
+            if q and f.get('est') and (a.get('conf') or 0)>=.3: out.append(q); c['read new']+=1; continue
+            if q and not f.get('est') and good(f,a,q): out.append(signs(f,q)); c['read again']+=1; continue
+            c['kept']+=1
         a=A.get(str(f['k'])) if f.get('est') else None
         if a and a.get('v')=='ok' and (a.get('conf') or 0)>=.3:
             q=build(f,a); empt=not q['W'] and not q['co'] and not q['g'] and G[int(f['k'])]['main'] and a.get('conf',0)<.6

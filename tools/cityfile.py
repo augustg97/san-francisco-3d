@@ -29,6 +29,22 @@ XK={'cornice':('crown',['left','right','at','style','size','color','end_left','e
     'disc':('disc',['at','height','radius','stands_out','color','material']),
     'arch':('arc',['at','springs_at','radius','width','stands_out','color','material']),
     'gate':('gate',BOX+['stands_out','color']),
+    'patch':('pat',BOX+['color','material']),
+    'grooves':('lines',BOX+['spacing','kind']),
+    'column':('col',['at','bottom','top','thickness','color']),
+    'pilaster':('pil',BOX+['color']),
+    'corner_blocks':('quo',['at','direction','bottom','top','color']),
+    'panel':('pan',BOX+['color']),
+    'gable':('gab',BOX+['kind','color']),
+    'pent_roof':('pent',BOX+['depth','kind','color']),
+    'balcony':('bal',['left','right','floor','depth','kind','color']),
+    'canopy':('can',['left','right','height','thickness','depth','color']),
+    'ornament':('orn',['at','height','size','kind','color']),
+    'wall_lamp':('lamp',['at','height','color']),
+    'air_conditioner':('ac',['at','height']),
+    'pipe':('pipe',['at','bottom','top','color']),
+    'flag':('flag',['at','height','stripe_1','stripe_2','stripe_3']),
+    'mural':('mural',BOX+['color_1','color_2','color_3','color_4']),
     'street_goods':('out',['kind','at','width','extra'])}
 XS={v[0]:(k,v[1]) for k,v in XK.items()}
 isn=lambda v:isinstance(v,(int,float)) and not isinstance(v,bool)

@@ -64,6 +64,20 @@ The fields of each type have an order. You may leave fields out only from the en
 | `shape` | `points stands_out color material number`: any flat outline |
 | `disc`, `arch` | Round ornament; ring segment over a window |
 | `gate` | `left right bottom top stands_out color`: iron bars |
+| `patch` | `left right bottom top color material number`: part of the wall in another paint or material. Windows and doors stay open |
+| `grooves` | `left right bottom top spacing kind`: joints cut in the wall. `h` courses, `hv` blocks |
+| `column`, `pilaster` | `at bottom top thickness color`; `left right bottom top color` |
+| `corner_blocks` | `at direction bottom top color`: quoins. `direction` 1 runs to the right of `at`, -1 to the left |
+| `panel` | `left right bottom top color`: a framed field |
+| `gable` | `left right bottom top kind color`: a parapet above the rest. `point`, `step` or `round` |
+| `pent_roof` | `left right bottom top depth kind color`: small sloping roof. `tile`, `shingle` or `metal` |
+| `balcony` | `left right floor depth kind color`. `bars`, `solid` or `glass` |
+| `canopy` | `left right height thickness depth color`: flat roof over an entrance |
+| `ornament` | `at height size kind color`. `round`, `shield`, `swag` or `keystone` |
+| `wall_lamp`, `air_conditioner` | `at height color`; `at height` |
+| `pipe` | `at bottom top color` |
+| `flag` | `at height stripe_1 stripe_2 stripe_3`: on a slanted pole, with its stripes' colors |
+| `mural` | `left right bottom top color_1 color_2 color_3 color_4`: a painted wall, by its main colors |
 | `street_goods` | `kind at width extra`: what stands outside: `produce flowers garden planter pots bench tables aboard news heater cart boxes` |
 
 Material numbers: 0 brick, 1 stucco, 2 stone, 3 concrete, 5 granite, 6 tile, 7 solid brick, 8 wood siding, 9 paint, 10 metal, 11 roll shutter, 12 fabric.

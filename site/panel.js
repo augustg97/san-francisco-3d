@@ -120,9 +120,10 @@
   $('#play').onclick = () => App.play(!App.playing);
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => App.setView(b.dataset.v)); $('#night').onclick = () => App.setNight(!App.night);
   const row = $('#layers'); row.innerHTML = Object.entries(App.LENS).map(([k, l]) => `<button data-l="${k}" aria-pressed="${k === 'all'}">${l.n}</button>`).join(''); row.onclick = e => { const b = e.target.closest('button'); if (b) App.setLens(b.dataset.l); };
-  const touch = matchMedia('(pointer:coarse)').matches; let hintT; const hint = t => { const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 5200); }; let hinted = {}, lastSky = -1;
+  const touch = matchMedia('(pointer:coarse)').matches; let hintT; let kept = ''; const hint = t => { if (App.cover) { kept = t; return; } const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 5200); }; let hinted = {}, lastSky = -1;
   App.listeners.push(k => {
     if (!App.M) return; if (k === 'names' && open) draw(true);
+    if (k === 'uncover' && kept) { hint(kept); kept = ''; }
     if (k === 'realfail') hint('The photoreal layer could not start on this device.');
     if (k === 'move' || k === 'jump') { prof(); const i = blockAt(App.d); if (tab === 'here' && !open && i !== blk) { blk = i; draw(); } else if (App.playing && open && i !== blk) { close(); blk = i; draw(); } const q = Math.round(App.d / 10); if (tab === 'sky' && !open && q !== lastSky) { lastSky = q; draw(true); } }
     if (k === 'view') { document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === App.view)); const v = App.view; if (!hinted[v]) { hinted[v] = 1; hint(v === 'street' ? touch ? 'Drag to look. Pinch to walk.' : 'Drag to look. Arrow keys or scroll to walk.' : touch ? 'Drag to move. Pinch and twist to zoom and turn. Tap a building to open it.' : 'Drag to move. Turn with the compass or a right-drag. Scroll to zoom. Double-click a street to stand on it.'); } if (tab === 'sky' && !open) draw(true); }

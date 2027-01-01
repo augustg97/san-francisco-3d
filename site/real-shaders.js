@@ -96,12 +96,14 @@ RS.facadeFrag = `
  // pools of street light after dark
  gEm+=col*vec3(1.,.7,.4)*(.05+.42*(1.-smoothstep(1.,15.,vW.y)))*uNight;
  diffuseColor.rgb=col;`;
+// how much lamp light falls after dark on the things that stand in the street
+RS.LAMP = { car: .42, cg: .1, ct0: .4, ct1: .4, prop: .36, gate: .34, leaf2: .14, bark: .24, kerb: .5, solid: .34, folk: .5, cablecar: .36, bus: .36, bladerim: .3, wbrick: .32, track: .4 };
 RS.inject = (m, o) => { // shared lighting changes: traced shadow term and baked sky visibility
   const B = THREE.ShaderChunk;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, RS.U, o.u || {});
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec3 vNw;' + (o.vh || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vb || '')).replace('#include <fog_vertex>', '#include <fog_vertex>\n{vec4 q_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq_=instanceMatrix*q_;\n#endif\nvWp=(modelMatrix*q_).xyz;}vec3 on_=objectNormal;\n#ifdef USE_INSTANCING\non_=mat3(instanceMatrix)*on_;\n#endif\nvNw=normalize(mat3(modelMatrix)*on_);' + (o.ve || ''));
     let f = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec3 vNw;' + RS.common + (o.fh || ''));
-    f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.fc || 'gSky=svf(vWp+normalize(vNw)*1.5,1.5+max(0.,vWp.y-0.)*0.);'));
+    f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.fc || 'gSky=svf(vWp+normalize(vNw)*1.5,1.5+max(0.,vWp.y-0.)*0.);') + (RS.LAMP[o.k] ? `\n{vec3 ln_=normalize(vNw);gEm+=diffuseColor.rgb*vec3(1.,.74,.46)*${RS.LAMP[o.k]}*uNight*(.5+.5*clamp(ln_.y+.25,0.,1.));${o.k === 'car' ? 'gEm+=vec3(1.,.74,.46)*.05*uNight*smoothstep(.5,.95,reflect(normalize(vWp-cameraPosition),ln_).y);' : ''}}` : ''));
     f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.fr || ''));
     if (o.fm) f = f.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + o.fm);
     f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.fn || ''));
