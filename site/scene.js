@@ -72,11 +72,11 @@ const scaleP = (P, c, k) => P.map(p => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] -
 
 // walls, roof levels and sloping roofs measured by the 2023 laser scan, per building row
 App.shapes = async j => { const u = Uint8Array.from(atob(j.z), c => c.charCodeAt(0)), raw = new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = j.n, a = new Int16Array(n); for (let i = 0; i < n; i++) a[i] = raw[i] | raw[n + i] << 8;
-  const S = new Map(); let i = 0; const D = () => a[i++] / 10;
-  while (i < n) { const o = { w: [], r: [], t: [] }; S.set(a[i++], o);
+  const S = new Map(), flat = new Set(j.flat || []); let i = 0; const D = () => a[i++] / 10;
+  while (i < n) { const o = { w: [], r: [], t: [] }, row = a[i++]; S.set(row, o);
     for (let k = a[i++]; k--;) o.w.push([D(), D(), D(), D(), D(), D(), a[i++]]);
-    for (let k = a[i++]; k--;) { const y = D(), m = a[i++], V = [], R = []; for (let r = 0; r < m; r++) { const c = a[i++], q = []; for (let v = 0; v < c; v++) { const p = new THREE.Vector2(D(), D()); q.push(p); V.push(p.x, p.y); } R.push(q); } o.r.push([y, V, THREE.ShapeUtils.triangulateShape(R[0].slice(), R.slice(1).map(r => r.slice())).flat()]); }
-    for (let k = a[i++]; k--;) { const y0 = D(), V = []; for (let v = a[i++]; v--;) V.push([D(), D(), D()]); const F = a.subarray(i + 1, i + 1 + a[i] * 3); i += 1 + a[i] * 3; const E = a.subarray(i + 1, i + 1 + a[i] * 2); i += 1 + a[i] * 2; o.t.push({ y0, V, F, E }); } }
+    for (let k = a[i++]; k--;) { const y = D(), m = a[i++], V = [], R = []; for (let r = 0; r < m; r++) { const c = a[i++], q = []; for (let v = 0; v < c; v++) { const p = new THREE.Vector2(D(), D()); q.push(p); V.push(p.x, p.y); } R.push(q); } o.r.push([y, V, THREE.ShapeUtils.triangulateShape(R[0].slice(), R.slice(1).map(r => r.slice())).flat(), R.map(r => r.length)]); }
+    for (let k = a[i++]; k--;) { const y0 = D(), V = []; for (let v = a[i++]; v--;) V.push([D(), D(), D()]); const F = a.subarray(i + 1, i + 1 + a[i] * 3); i += 1 + a[i] * 3; const E = a.subarray(i + 1, i + 1 + a[i] * 2); i += 1 + a[i] * 2; o.t.push({ y0, V, F, E, flat: flat.has(row * 10 + o.t.length) }); } }
   // the Ferry Building's clock tower is modelled by hand
   { const f = S.get(1835), c = [1177.3, 660.5], in_ = (x, y) => Math.hypot(x - c[0], y - c[1]) < 12; if (f) { f.w = f.w.filter(w => w[4] < 9 && !(w[5] > 30 && in_((w[0] + w[2]) / 2, (w[1] + w[3]) / 2))); f.r = [];
       // its roof is five long gables, taken from the scan's average cross-section
@@ -85,7 +85,7 @@ App.shapes = async j => { const u = Uint8Array.from(atob(j.z), c => c.charCodeAt
 // hand each face of a sloping roof to f, and each strip of wall under its edge to e
 function slope(m, f, e) { const W = v => [v[0], v[2], -v[1]], n = m.F.length, FN = [], at = new Map(); for (let k = 0; k < n; k += 3) { const A = [m.V[m.F[k]], m.V[m.F[k + 1]], m.V[m.F[k + 2]]].map(W), u = [0, 1, 2].map(i => A[1][i] - A[0][i]), v = [0, 1, 2].map(i => A[2][i] - A[0][i]), q = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...q) || 1, s = q[1] < 0 ? -1 : 1; FN.push([q.map(x => x * s / l), l, s, A]); for (let c = 0; c < 3; c++) { const i = m.F[k + c]; (at.get(i) || at.set(i, []).get(i)).push(k / 3); } }
   // faces that nearly line up share one smooth normal, so scan noise does not show as facets
-  FN.forEach(([q, , s, A], t) => { const N = [0, 1, 2].map(c => { const o = [0, 0, 0]; at.get(m.F[t * 3 + c]).forEach(j => { const [r, l] = FN[j]; if (r[0] * q[0] + r[1] * q[1] + r[2] * q[2] > .72) for (let i = 0; i < 3; i++) o[i] += r[i] * l; }); const l = Math.hypot(...o) || 1; return o.map(x => x / l); }); f(s < 0 ? [A[0], A[2], A[1]] : A, q, s < 0 ? [N[0], N[2], N[1]] : N); });
+  FN.forEach(([q, , s, A], t) => { const N = [0, 1, 2].map(c => { const o = [0, 0, 0]; at.get(m.F[t * 3 + c]).forEach(j => { const [r, l] = FN[j]; if (r[0] * q[0] + r[1] * q[1] + r[2] * q[2] > (m.flat ? .985 : .72)) for (let i = 0; i < 3; i++) o[i] += r[i] * l; }); const l = Math.hypot(...o) || 1; return o.map(x => x / l); }); f(s < 0 ? [A[0], A[2], A[1]] : A, q, s < 0 ? [N[0], N[2], N[1]] : N); });
   for (let k = 0; k < m.E.length; k += 2) { const a = m.V[m.E[k]], b = m.V[m.E[k + 1]]; if (Math.max(a[2], b[2]) > m.y0 + .15) e(a, b); } }
 App.slope = slope;
 function buildCity() {

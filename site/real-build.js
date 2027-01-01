@@ -238,7 +238,8 @@
       else if(l_<10.5){gR=.32;gMe=.75;c_*=.9+.2*vn(vWp.xz*4.+vWp.y*3.);}
       else if(l_<11.5){float f=fract(p.y/.09);float k=1.-smoothstep(.02,.06,px);nT.y=k*cos(f*6.283)*.7;c_*=mix(.86,.72+.4*sin(f*3.14),k)*(.9+.2*vn(p*vec2(.7,2.)));gR=.5;gMe=.35;}
       else if(l_<12.5){float n_=1.-smoothstep(.003,.012,px);c_*=.92+.13*vn(vWp.xz*2.3+vWp.y*2.)+n_*.1*(vn(p*260.)-.5);gR=.95;}
-      else{c_*=.75+.5*vn(vWp.xz*23.+vWp.y*19.);gR=.6;gEm+=c_*.05*gSky*(1.-uNight);}
+      else if(l_<13.5){c_*=.75+.5*vn(vWp.xz*23.+vWp.y*19.);gR=.6;gEm+=c_*.05*gSky*(1.-uNight);}
+      else{vec3 V_=normalize(vWp-cameraPosition);float F_=.06+.85*pow(1.-max(0.,-dot(V_,N_)),4.5);if(l_>14.5){vec2 f=abs(fract(p/vec2(.1717,.1717))-.5);float k=1.-smoothstep(.01,.05,px);float g=max(smoothstep(.455,.475,f.x),smoothstep(.455,.475,f.y));c_=mix(c_,vec3(.05,.055,.075),g*k);c_=mix(c_,vec3(.06,.065,.08),.5*k*(1.-smoothstep(.02,.05,abs(fract(p.x/.0572)-.5))));F_*=.8;}else{c_*=.8+.4*vn(vWp.xz*.8);gEm+=vec3(1.,.8,.52)*.22*uNight;}gEm+=envAt(reflect(V_,N_),1.5)*F_*(1.-uNight);gR=.12;}
       if(l_<3.5||l_>6.5&&l_<9.5){float hg=p.y;float st=vn(vec2(p.x*6.3,p.y*.22+3.))*.45+vn(vec2(p.x*1.1,p.y*.5))*.2+vn(p*.31)*.35;float w1=vn(vec2(p.x*11.,p.y*.35+8.)),w2=vn(p*vec2(.9,1.3)+20.);c_*=1.-.17*smoothstep(.42,.9,st);c_*=mix(vec3(1.),vec3(.8,.785,.76),smoothstep(.62,.95,w1)*smoothstep(.35,.8,w2)*.75);if(l_<6.5)c_*=1.-.3*(1.-smoothstep(0.,.35+.7*vn(vec2(p.x*2.3,4.)),hg+.15))*step(-1.3,hg);c_*=.97+.06*vn(p*.75+3.);}
       
       float ao=vT.w;c_*=mix(.45,1.,ao);gSky*=mix(.35,1.,ao);gEm+=c_*vec3(1.,.72,.44)*.12*uNight;gN=normalize(N_+T_*nT.x+B_*nT.y*(abs(N_.y)>.9?1.:1.));diffuseColor.rgb=c_;`, fr: 'roughnessFactor=gR;', fn: 'normal=normalize((viewMatrix*vec4(gN,0.)).xyz);' }),
@@ -251,9 +252,10 @@
   const attr = (g, o, L) => { L.forEach(([k, s, n]) => g.setAttribute(k, new THREE.BufferAttribute(nums(o[s]), n))); g.computeBoundingSphere(); return g; };
   // all modelled fronts of one tile, as a few meshes
   // work is cut into slices so that walking stays smooth: start a job, step it, get a group of a few meshes
-  let J = null; BD.busy = () => !!J; BD.start = (L, lo) => { J = { L, i: 0, lo, W: mk(), G: mg(), T: ms(), S: ms(), A: { x: 0, y: 0, h: 0 } }; x.clearRect(0, 0, AW, AH); };
+  BD.kit = { box, cyl, ball, rod, run, mat, quad, mul3, L: BD.L };
+  let J = null; BD.busy = () => !!J; BD.start = (L, lo, rf) => { J = { L, i: 0, lo, rf, W: mk(), G: mg(), T: ms(), S: ms(), A: { x: 0, y: 0, h: 0 } }; x.clearRect(0, 0, AW, AH); };
   const use = j => { W = j.W; G = j.G; T = j.T; S = j.S; A = j.A; LO = j.lo ? 1 : 0; };
-  BD.step = ms_ => { const j = J, t0 = performance.now(); use(j); while (j.i < j.L.length) { try { front(j.L[j.i]); } catch (e) { if (BD.err) BD.err(e, j.L[j.i]); } j.i++; if (performance.now() - t0 > ms_ && j.i < j.L.length) { LO = 0; return null; } } const g = new THREE.Group(); finish(g); J = null; LO = 0; return g; };
+  BD.step = ms_ => { const j = J, t0 = performance.now(); use(j); while (j.i < j.L.length) { try { j.rf ? R.rf.model(j.L[j.i], BD.kit) : front(j.L[j.i]); } catch (e) { if (BD.err) BD.err(e, j.L[j.i]); } j.i++; if (performance.now() - t0 > ms_ && j.i < j.L.length) { LO = 0; return null; } } const g = new THREE.Group(); finish(g); J = null; LO = 0; return g; };
   BD.tile = (L, grp, lo) => { if (!L.length) return; BD.start(L, lo); const g = BD.step(1e9); grp.add(...g.children); };
   function finish(grp) { const m = mats(); const add = (g, mt, c, r = 1) => { const k = new THREE.Mesh(g, mt); k.castShadow = c; k.receiveShadow = !!r; grp.add(k); return k; }; [m.W, m.G, m.T].forEach(q => q.envMapIntensity = R.solidM.envMapIntensity);
     add(attr(new THREE.BufferGeometry(), W, [['position', 'p', 3], ['normal', 'n', 3], ['color', 'c', 3], ['aT', 't', 4]]), m.W, true); if (G.p.length) add(attr(new THREE.BufferGeometry(), G, [['position', 'p', 3], ['normal', 'n', 3], ['aW', 'w', 4], ['aG', 'g', 4], ['aR', 'r', 1]]), m.G, false); if (T.p.length) add(attr(new THREE.BufferGeometry(), T, [['position', 'p', 3], ['normal', 'n', 3], ['uv', 'uv', 2]]), m.T, false).renderOrder = 3;

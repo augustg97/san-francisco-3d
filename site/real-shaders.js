@@ -103,6 +103,7 @@ RS.inject = (m, o) => { // shared lighting changes: traced shadow term and baked
     let f = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec3 vNw;' + RS.common + (o.fh || ''));
     f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.fc || 'gSky=svf(vWp+normalize(vNw)*1.5,1.5+max(0.,vWp.y-0.)*0.);'));
     f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.fr || ''));
+    if (o.fm) f = f.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + o.fm);
     f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.fn || ''));
     f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gEm;');
     f = f.replace('#include <lights_fragment_begin>', B.lights_fragment_begin.replace(/getShadow\( directionalShadowMap/g, 'gSun*getShadow( directionalShadowMap'));

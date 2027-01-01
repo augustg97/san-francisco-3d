@@ -34,7 +34,7 @@ Every change merged into `main` goes online by itself a few minutes later (`.git
 - Buildings, businesses, curbs, trees, signals: City and County of San Francisco, [data.sf.gov](https://data.sf.gov)
 - Parks, paths and newer building outlines: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, through Overture Maps (ODbL)
 - Heights: USGS 3DEP laser scan, public domain
-- Aerial pictures of roofs, parks and the far shore: USDA NAIP, public domain. The city's own aerial pictures state no license, so none of them are here. They were only used to measure where paint and parked cars are.
+- Aerial pictures of parks and the far shore: USDA NAIP, public domain. The city's own aerial pictures state no license, so none of them are here. They were only used to measure where paint, parked cars and rooftop equipment are, and the colors of roofs.
 - People: MakeHuman's own body, clothes and hair files, CC0
 - Leaves and bark: [EZ-Tree](https://github.com/dgreenheck/ez-tree), MIT ([license](licenses/ez-tree.txt))
 - Sky reflections: [San Giuseppe Bridge](https://polyhaven.com/a/san_giuseppe_bridge), Poly Haven, CC0
