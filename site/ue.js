@@ -12,12 +12,14 @@ if (App.ui) (() => {
 
   // the building at a spot on a wall: step in from the face, then look around it
   const find = (x, y, z, nx, ny) => { const ok = L => L.filter(b => b.g + b.h + 9 > z).sort((a, b) => a.h - b.h)[0] || L[0]; for (const d of [.3, 1, 2, 3.2]) { const L = App.at(x - nx * d, y - ny * d); if (L.length) return ok(L); } if (Math.hypot(nx, ny) < .3) return null; for (const d of [1.2, 2.6]) for (let k = 0; k < 8; k++) { const L = App.at(x + Math.cos(k * .785) * d, y + Math.sin(k * .785) * d); if (L.length) return ok(L); } return null; };
-  const at = (X, Y, Z, nx = 0, ny = 0) => { const [x, y] = toP(X, Y); return find(x, y, Z / 100, nx, -ny); }, nm = b => b.pl?.name || b.n || b.hn || b.a || 'Building';
+  // a fence, a tree or a car in front of a building counts as the building behind it: on along the line of sight, up to 45 m, until well under the ground
+  let ez = null; const beyond = (x, y, z) => { if (ez == null) return null; const dx = x - C.x, dy = y - C.y, l = Math.hypot(dx, dy) || 1, k = .5 / l, dz = (z - ez) * k; for (let i = 1; i < 90; i++) { const X = x + dx * k * i, Y = y + dy * k * i, Z = z + dz * i; if (Z < gz(X, Y) - 3) return null; const b = App.at(X, Y).filter(b => b.g + b.h + 2 > Z)[0]; if (b) return b; } return null; };
+  const at = (X, Y, Z, nx = 0, ny = 0) => { const [x, y] = toP(X, Y); return find(x, y, Z / 100, nx, -ny) || (Math.hypot(nx, ny) < .3 ? null : beyond(x, y, Z / 100)); }, nm = b => b.pl?.name || b.n || b.hn || b.a || 'Building';
   let quiet = false, ready = false, want = null, goT = 0, seen = null;
   const go = (x, y, h, pitch = .1) => { if (quiet) return; if (!inA(x, y)) { tell('That part of the city is not built in Unreal yet.'); return; } C.x = x; C.y = y; C.h = h; C.yaw = 0; clearTimeout(goT); goT = setTimeout(() => { say({ go: toU(x, y, gz(x, y)), yaw: yaw(h), pitch: r1(pitch * 180 / Math.PI) }); App.emit('stroll'); }, 30); };
   window.sf = {
     // the eye, many times a second: place in cm, yaw in degrees
-    cam(X, Y, Z, w) { const [x, y] = toP(X, Y), far = Math.hypot(x - C.x, y - C.y) > 8; C.x = x; C.y = y; C.h = -w * Math.PI / 180; C.yaw = 0; if (!ready) return; App.compass(); if (far || !seen) { seen = [x, y]; App.emit('stroll'); } },
+    cam(X, Y, Z, w) { const [x, y] = toP(X, Y), far = Math.hypot(x - C.x, y - C.y) > 8; C.x = x; C.y = y; C.h = -w * Math.PI / 180; C.yaw = 0; ez = Z / 100; if (!ready) return; App.compass(); if (far || !seen) { seen = [x, y]; App.emit('stroll'); } },
     // what the middle of the view rests on; no numbers when it is the sky or the street
     look(X, Y, Z, nx, ny) { const b = ready && X != null ? at(X, Y, Z, nx, ny) : null, t = b ? nm(b) : ''; if (txt.textContent !== t && t) txt.textContent = t; tag.classList.toggle('on', !!t); },
     hit(X, Y, Z, nx, ny) { if (!ready) { want = [X, Y, Z, nx, ny]; return; } const b = at(X, Y, Z, nx, ny); if (!b) return null; quiet = true; App.openB(b); quiet = false; return nm(b); },
