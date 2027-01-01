@@ -1,8 +1,9 @@
 # Arrays from export.js -> .glb files for Unreal. usage: pack.py <in> <out>
+# or, for one piece of a larger area (city.js): pack.py <in> <out> <piece>
 # Axes: glTF x east, y up, z south, metres, origin at the corner itself. Every surface keeps its name as material slot; uv0 metres (or sheet), uv1 = r,g, uv2 = b,d0, uv3 = d1,d2.
 import sys, os, json, struct, io, numpy as np
 from PIL import Image
-I, O = sys.argv[1], sys.argv[2]; os.makedirs(O, exist_ok=True); P = json.load(open(f'{I}/places.json'))
+I, O, TAG = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else ''); Image.MAX_IMAGE_PIXELS = None; os.makedirs(O, exist_ok=True); P = json.load(open(f'{I}/places.json'))
 def read(f):
     b = open(f'{I}/{f}.bin', 'rb').read(); n, m = struct.unpack_from('<2I', b); o = 8; r = []
     for k in (3, 3, 2, 3, 3): r.append(np.frombuffer(b, '<f4', n * k, o).reshape(-1, k)); o += n * k * 4
@@ -62,16 +63,22 @@ def tiles(fname, names, size, lo=0, hi=1e9, pre='t'):
         G.mesh(f'{pre}_{q}'.replace('-', 'm'), pr)
     if C: G.save(f'{O}/{fname}.glb')
 N = list(S); pick = lambda *a: [k for k in N if k.startswith(a)]
-tiles('ground', pick('E_ROAD', 'E_WALK', 'E_LOT', 'E_KERB', 'E_PAINT', 'E_TRACK'), 64, pre='gr')
-tiles('fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 24, pre='fr')
-tiles('street', pick('P_'), 24, pre='st')
-tiles('walls', pick('B_', 'R_'), 24, hi=230, pre='wl')
-tiles('far', pick('B_', 'R_'), 150, lo=230, pre='fa')
+if not TAG:
+    tiles('ground', pick('E_ROAD', 'E_WALK', 'E_LOT', 'E_KERB', 'E_PAINT', 'E_TRACK'), 64, pre='gr')
+    tiles('fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 24, pre='fr')
+    tiles('street', pick('P_'), 24, pre='st')
+    tiles('walls', pick('B_', 'R_'), 24, hi=230, pre='wl')
+    tiles('far', pick('B_', 'R_'), 150, lo=230, pre='fa')
+elif TAG == 'far': tiles('far', list(N), 250, pre='fa')
+elif TAG.endswith('_l'): tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG[:-2]}')
+elif TAG != 'life':
+    tiles(f'{TAG}_ground', pick('E_'), 50, pre=f'gr_{TAG}'); tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG}'); tiles(f'{TAG}_street', pick('P_'), 50, pre=f'st_{TAG}'); tiles(f'{TAG}_walls', pick('B_', 'R_'), 50, pre=f'wl_{TAG}')
+if TAG and TAG != 'life': sys.exit()
 G = Glb()
 for k, parts in P['kinds'].items():
     pr = []
     for nm, kk, col, tx in parts:
-        r = read(nm); m = G.mat({'car': 'C_BODY', 'cg': 'C_GLASS', 'ct0': 'C_TRIM', 'ct1': 'C_TRIM'}.get(kk, 'T_' + kk.upper() + ('_' + tx if tx else '')), G.tex(tx, png(tx)) if tx else None, mask=kk in ('leaf2', 'palm')); pr.append(G.prim(*r, m))
+        r = read(nm); m = G.mat('S_' + tx if kk.startswith('psign') else {'car': 'C_BODY', 'cg': 'C_GLASS', 'ct0': 'C_TRIM', 'ct1': 'C_TRIM', 'cablecar': 'P_CABLECAR', 'cablepane': 'G_CLEAR'}.get(kk, 'T_' + kk.upper() + ('_' + tx if tx else '')), G.tex(tx, png(tx)) if tx else None, mask=kk in ('leaf2', 'palm')); pr.append(G.prim(*r, m))
     G.mesh('k_' + k, pr)
 G.save(f'{O}/kinds.glb')
 json.dump(dict(origin=[P['x'], P['y']], kinds={k: [[p[1], p[2]] for p in v] for k, v in P['kinds'].items()}, places=P['places']), open(f'{O}/places.json', 'w'))
