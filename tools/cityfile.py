@@ -143,6 +143,7 @@ def even(f):
 def packed(P=None): j=json.load(open(P or ROOT+FR)); return json.loads(gzip.decompress(base64.b64decode(j['z']))) if 'z' in j else j
 def pack(F,P): 
     Z=json.dumps(F,separators=(',',':'),ensure_ascii=False).encode(); json.dump({'z':base64.b64encode(gzip.compress(Z,9,mtime=0)).decode()},open(P,'w'))
+    if os.path.abspath(P)==ROOT+FR: from fr_split import split; split(F)
 key=lambda f:(f['b'],int(re.match(r'\d+',f['k'])[0]),f['k'])
 def records(D=None): return {os.path.basename(p)[:-5]:json.load(open(p)) for p in sorted(glob.glob((D or ROOT+'site/data/r')+'/*.json'))}
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')

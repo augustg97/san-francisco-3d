@@ -114,6 +114,6 @@ RS.inject = (m, o) => { // shared lighting changes: traced shadow term and baked
 };
 RS.facade = () => RS.inject(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide }), { k: 'fac',
   vh: 'attribute vec4 aW;attribute float aI;varying vec4 vW;flat varying vec2 vD;flat varying vec4 vB0,vB1,vB2,vB3,vB4,vB5,vB6;uniform highp sampler2D uB;uniform highp sampler2D uHide;',
-  vb: 'vW=aW;vD=aW.zw;int r_=int(aI+.5);\n#define TB(k) texelFetch(uB,ivec2(k+7*(r_%4),r_/4),0)\nvB0=TB(0);vB1=TB(1);vB2=TB(2);vB3=TB(3);vB4=TB(4);vB5=TB(5);vB6=TB(6);float hh=texelFetch(uHide,ivec2(r_%128,r_/128),0).r;if(hh>900.)transformed=vec3(0.,-900.,0.);else if(hh>0.){float dz=max(0.,hh-transformed.y);transformed.y+=dz;vW.y+=dz;}',
+  vb: 'vW=aW;vD=aW.zw;int r_=int(aI+.5);\n#define TB(k) texelFetch(uB,ivec2(k+7*(r_%4),r_/4),0)\nvB0=TB(0);vB1=TB(1);vB2=TB(2);vB3=TB(3);vB4=TB(4);vB5=TB(5);vB6=TB(6);float hh=texelFetch(uHide,ivec2(r_%128,r_/128),0).r;if(hh>900.)transformed=vec3(0.,-900.,0.);else if(hh>0.){float dz=max(0.,hh-transformed.y);transformed.y+=dz;vW.y+=dz;}else if(hh<-.5)transformed-=normal*.6;',
   fh: 'varying vec4 vW;flat varying vec2 vD;flat varying vec4 vB0,vB1,vB2,vB3,vB4,vB5,vB6;vec3 b4_glass(vec3 c){return c*.5;}float gR=.86;vec3 gN;' + RS.glass,
   fc: RS.facadeFrag + 'gR=rough;gN=normalize(nW+(gl?0.:1.)*(T*nT.x+vec3(0.,nT.y,0.))*.75);', fr: 'roughnessFactor=gR;', fn: 'normal=normalize((viewMatrix*vec4(gN,0.)).xyz);' });

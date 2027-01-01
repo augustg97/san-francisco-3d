@@ -52,7 +52,7 @@ function step(dt) { // on foot: W and S or the arrows walk, A and D turn; walls 
 }
 App.stride = m => { const a = C.h + C.yaw, t = [[a, 1], [a + .7, .7], [a - .7, .7], [a + 1.35, .3], [a - 1.35, .3]]; for (const [q, k] of t) { const x = C.x + Math.cos(q) * m * k, y = C.y + Math.sin(q) * m * k, s = Math.sign(m) * .9; if (!App.at(x + Math.cos(q) * s, y + Math.sin(q) * s).length && !inBay(x, y)) { [C.x, C.y] = keep([x, y]); break; } } if (performance.now() - sayT > 300) { sayT = performance.now(); App.emit('stroll'); } };
 function frame(t) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || App.away) return; step(dt);
+  requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || App.away || App.real?.hold) return; step(dt);
   if (App.playing) { App.setD(App.d + dt * (App.view === 'street' ? 13 : 24), true); if (t - C.lastDrag > 2500) { C.yaw *= 1 - dt * 1.4; C.pitch = lerp(C.pitch, .1, dt * 1.2); } if (App.d >= App.M.len - 1) App.play(false); }
   const st = App.view === 'street', g = camGoal(), k = calm || !C.pos ? 1 : 1 - Math.exp(-dt * (st ? 9 : 5)); if (!C.pos) { C.pos = g.pos.clone(); C.look = g.look.clone(); } else { C.pos.lerp(g.pos, k); C.look.lerp(g.look, k); }
   cam.position.copy(C.pos); cam.lookAt(C.look); cam.fov = lerp(cam.fov, g.fov, k); cam.near = st ? .3 : clamp(C.r * .01, .5, 12); cam.updateProjectionMatrix(); { const f = App.real?.on ? st ? [150, 11000] : [1200 + C.r * .5, 19000 + C.r] : st ? [500, 3300] : [900 + C.r * .6, 3300 + C.r * .6]; scene.fog.near = lerp(scene.fog.near, f[0], k); scene.fog.far = lerp(scene.fog.far, f[1], k); } sky.position.copy(cam.position); focus.set(C.look.x, 20, C.look.z); if (st) focus.copy(C.pos); shadows(focus);
@@ -63,7 +63,7 @@ function frame(t) {
   if (!App.real?.on) bus.forEach(b => { const p = routeAt(b.d), q = dirAt(b.d), x = p[0] - q[1] * 2.9, y = p[1] + q[0] * 2.9; b.g.position.set(x, gz(x, y) + .1, -y); b.g.rotation.y = Math.atan2(q[1], q[0]); b.g.visible = !hit(b); });
   if (!App.real?.on) cable.forEach(c => { const dx = c.b[0] - c.a[0], dy = c.b[1] - c.a[1], l = Math.hypot(dx, dy), x = c.a[0] + dx * c.t - dy / l * c.o, y = c.a[1] + dy * c.t + dx / l * c.o, h = gz(x, y), h2 = gz(x + dx / l * 4, y + dy / l * 4); c.g.position.set(x, h + .1, -y); c.g.rotation.set(0, Math.atan2(dy, dx), Math.atan2(h2 - h, 4), 'YXZ'); c.g.visible = !hit(c); });
   cam.updateMatrixWorld(); placeLabels(); App.compass?.();
-  if (App.real?.on) { App.real.update(dt, t); App.real.render(); } else ren.render(scene, cam);
+  if (App.real?.on) { App.real.update(dt, t); App.real.render(); } else if (!App.cover) ren.render(scene, cam);
 }
 const mix = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t);
 App.relight = () => { shKey = ''; light(U.uNight.value); };
@@ -86,9 +86,12 @@ App.standBy = b => { const c = b.C || cen(b.P), vp = VP[b.id]; if (vp) return [.
 App.stand = (x, y, h) => { App.setWalk(false); [C.x, C.y] = keep([x, y]); C.h = h; C.yaw = 0; C.pitch = .1; if (App.view !== 'street') { App.view = 'street'; App.emit('view'); } App.emit('stroll'); };
 let realP;
 App.setLens = l => { App.lens = l; paint(); App.emit('lens'); if (l === 'all' && !App.real?.ready && !App.plain) return loadReal(); if (App.real?.ready) App.real.set(l === 'all'); };
-function loadReal() { const box = $('#rl'); box.hidden = false; const tick = f => { $('#rlb').style.width = Math.round(f * 100) + '%'; };
-  realP = realP || ['real-shaders.js', 'real-facades.js', 'real-marks.js', 'real.js', 'real-life.js', 'real-cars.js', 'real-green.js', 'real-fronts.js', 'real-build.js', 'real-roofs.js', 'real-yards.js', 'real-signs.js', 'real-pilot.js', 'real-city.js', 'real-move.js', 'real-street.js'].reduce((p, u) => p.then(() => new Promise((k, x) => { const s = document.createElement('script'); s.src = u; s.onload = k; s.onerror = () => x(Error(u)); document.body.append(s); })), Promise.resolve()).then(() => App.real.load(tick));
-  return realP.then(() => { box.hidden = true; if (App.lens === 'all') App.real.set(true); }).catch(e => { console.error(e); App.plain = true; box.hidden = true; App.emit('realfail'); }); }
+const PARTS = ['real-shaders.js', 'real-facades.js', 'real-marks.js', 'real.js', 'real-life.js', 'real-cars.js', 'real-green.js', 'real-fronts.js', 'real-build.js', 'real-roofs.js', 'real-yards.js', 'real-signs.js', 'real-pilot.js', 'real-city.js', 'real-move.js', 'real-street.js'];
+// the still picture of the opening view stays until the city behind it is complete
+function uncover() { const c = $('#cover'), l = $('#load'); App.cover = 0; if (c) { c.classList.add('go'); setTimeout(() => c.remove(), 900); } l?.remove(); $('#rl').hidden = true; }
+function loadReal() { const box = $('#rl'); if (!App.cover) box.hidden = false; const tick = f => { const w = Math.round(f * 100) + '%'; $('#rlb').style.width = w; const b = $('#loadb'); if (b) b.style.width = 50 + f * 50 + '%'; };
+  realP = realP || Promise.all(PARTS.map(u => new Promise((k, x) => { const s = document.createElement('script'); s.async = false; s.src = u; s.onload = k; s.onerror = () => x(Error(u)); document.body.append(s); }))).then(() => App.real.load(tick));
+  return realP.then(async () => { if (App.lens === 'all') await App.real.open(); requestAnimationFrame(() => requestAnimationFrame(uncover)); setTimeout(() => App.real.more().catch(e => console.error(e)), 250); }).catch(e => { console.error(e); App.plain = true; uncover(); App.emit('realfail'); }); }
 App.setNight = n => { App.night = n; App.emit('night'); };
 App.play = p => { if (p === App.playing) return; App.playing = p; if (p) { App.setWalk(true); if (App.view !== 'street') App.setView('street'); if (App.d > App.M.len - 5) App.setD(0); } App.emit('play'); };
 App.select = b => { App.sel = b || null; paint(); if (App.real?.mark) App.real.mark(b || null); };

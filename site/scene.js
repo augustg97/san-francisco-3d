@@ -2,7 +2,6 @@
 const App = { d: 0, view: 'city', walk: false, lens: 'all', night: false, playing: false, B: [], M: null, places: [], listeners: [],
   emit(k) { this.listeners.forEach(f => f(k)); } };
 const $ = s => document.querySelector(s);
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- lenses: colours for buildings ---------- */
@@ -28,14 +27,11 @@ const STY = { '0288027': 2, '0290011': 2, '0289005': 1 };
 const BRICK = ['#c9a98a', '#d8c6ab', '#b98f74', '#e2d6c2', '#a9674c', '#cdb99e', '#dcd5c8', '#c3937a', '#e6ddcd', '#b7a893', '#d6b79c'];
 const POST = ['#cfcac1', '#bfc3c2', '#d8d5cd', '#a9adac', '#b8a999'];
 const GLASS = ['#7c98a3', '#8ea9ae', '#6b8795', '#97adb0'];
-const hash = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
 /* ---------- terrain ---------- */
 let G; // the bay lies east of a line that runs down the waterfront from north to south
 const inBay = (x, y) => { const S = App.M.shore; if (y >= S[0][1]) return x > S[0][0]; for (let i = 1; i < S.length; i++) if (y >= S[i][1]) { const a = S[i - 1], b = S[i]; return x > a[0] + (b[0] - a[0]) * (a[1] - y) / (a[1] - b[1]); } return x > S[S.length - 1][0]; };
 // a list of numbers that grows in place; plain arrays run out of room at this size
-class Grow { constructor(T = Float32Array, n = 4096) { this.a = new T(n); this.length = 0; } push(...v) { const n = this.length + v.length; if (n > this.a.length) { const b = new this.a.constructor(Math.max(n, this.a.length * 2)); b.set(this.a.subarray(0, this.length)); this.a = b; } this.a.set(v, this.length); this.length = n; } done() { return this.a.slice(0, this.length); } }
-const nums = v => v instanceof Grow ? v.done() : v.length === undefined || Array.isArray(v) ? Float32Array.from(v) : v;
 function gz(x, y) {
   if (App.green && App.green.gz) { const h = App.green.gz(x, y); if (h !== null) return h; }
   const fx = clamp((x - G.x0) / G.s, 0, G.nx - 1.001), fy = clamp((y - G.y0) / G.s, 0, G.ny - 1.001), i = fx | 0, j = fy | 0, u = fx - i, v = fy - j;
@@ -254,7 +250,7 @@ App.recOf = b => { if (!b || !b.p) return null; const a = App.R[b.p], c = typeof
 
 /* ---------- boot ---------- */
 async function boot() {
-  const bar = $('#loadb'), get = async (u, total, from, share) => { const r = await fetch(u); if (!r.ok) throw Error(u + ' ' + r.status); const rd = r.body.getReader(), parts = []; let n = 0; for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; bar.style.width = Math.min(98, from + n / total * share) + '%'; } return JSON.parse(await new Blob(parts).text()); };
+  const bar = $('#loadb'), get = async (u, total, from, share) => { const r = await pre(u); if (!r.ok) throw Error(u + ' ' + r.status); const rd = r.body.getReader(), parts = []; let n = 0; for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; bar.style.width = Math.min(50, (from + n / total * share) / 2) + '%'; } return JSON.parse(await new Blob(parts).text()); };
   const [M, B, SHJ] = await Promise.all([get('data/meta.json', 430000, 5, 10), get('data/buildings.json', 1760000, 12, 34), get('real/shape.json', 2860000, 46, 48)]); await App.shapes(SHJ);
   App.M = M; G = M.grid; M.streets = M.streets.map(([n, w, rw, p, a, b, ow, ped]) => ({ n, w: ped ? 0 : w, rw, P: pairs(p), a, b, ow, ped })); { let d = 0; RT = M.route.map((p, i) => { const x = p[0] / 10, y = p[1] / 10; if (i) { const q = M.route[i - 1]; d += Math.hypot(x - q[0] / 10, y - q[1] / 10); } return { x, y, d }; }); M.len = d; }
   // rows whose surveyed height belongs to a tower, gable or pagoda that is modelled on its own
@@ -267,5 +263,5 @@ async function boot() {
   await new Promise(r => setTimeout(r, 30)); buildScene(); App.places.find(p => p.id === 'sft').b = App.B.find(b => b.n === 'Salesforce Tower'); App.B.find(b => b.n === 'Salesforce Tower').pl = App.places.find(p => p.id === 'sft');
   App.places.forEach((p, i) => { if (p.off) { const s = App.nearStreet(...p.c), D = Math.hypot(p.c[0] - s[0], p.c[1] - s[1]), k = Math.min(9, D) / (D || 1), x = s[0] + (p.c[0] - s[0]) * k, y = s[1] + (p.c[1] - s[1]) * k; p.eye = V(x, y, gz(x, y) + 8 + (i % 3) * 2); p.top = V(p.c[0], p.c[1], gz(...p.c) + Math.max(p.hh, 8) + 4); if (p.b) p.b.pl = p; return; } const r = routeAt(p.d), t = dirAt(p.d), s = p.side === 'L' ? 1 : -1, o = p.d > 1437 ? 15 : 9.5, x = r[0] - t[1] * s * o, y = r[1] + t[0] * s * o; p.eye = V(x, y, gz(x, y) + 7 + (i % 3) * 2.6); if (p.id === 'transit') p.eye = V(...routeAt(1868), 19); p.top = V(p.c[0], p.c[1], gz(...p.c) + Math.max(p.hh, 8) + 4); if (p.b && p.id !== 'sft') p.b.pl = p; });
   light(0); makeLabels(); controls(); App.night = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
-  $('#load').remove(); home(); App.emit('ready'); App.emit('view'); App.emit('night'); requestAnimationFrame(frame); App.setLens('all');
+  App.cover = !!$('#cover'); if (!App.cover) $('#load').remove(); home(); App.emit('ready'); App.emit('view'); App.emit('night'); requestAnimationFrame(frame); App.setLens('all');
 }

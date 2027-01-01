@@ -2,7 +2,7 @@
 // Fences, sheds, decks and porches join the roofs' one big mesh, since they are made of the same things; small boxes join the roofs' equipment, parked cars the street's.
 (() => {
   const R = App.real, Q = R.parts, RF = R.rf, Y = R.yards = { D: null };
-  Y.load = async () => { Y.D = await fetch('data/yards.json').then(r => r.ok ? r.json() : null).catch(() => null); };
+  Y.load = async () => { Y.D = await pre('data/yards.json').then(r => r.ok ? r.json() : null).catch(() => null); };
   const Z = (x, y) => gz(x, y) - .12;
   Y.cars = () => { const o = [], c = Y.D?.c || []; for (let i = 0; i < c.length; i += 4) { const h = hash(i * 3.7 + 1) < .5 ? Math.PI : 0; o.push([c[i] / 10, c[i + 1] / 10, c[i + 2] / 100 + h, c[i + 3], -1, 1]); } return o; };
   Y.build = () => {

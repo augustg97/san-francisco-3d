@@ -1,8 +1,8 @@
 // Photoreal layer, part 2: the city itself. Loaded only when the layer is chosen.
 (() => {
   const R = App.real = { on: false, ready: false }, S = new THREE.Group(), U = RS.U = { uSvf: { value: null }, uEnv: { value: null }, uMat: { value: null }, uB: { value: null }, uSvfB: { value: new THREE.Vector4() }, uSun: { value: new THREE.Vector3() }, uNight: { value: 0 }, uT: { value: 0 }, uFar: { value: .5 } };
-  const lin = c => { const k = new THREE.Color(c); return [k.r, k.g, k.b]; }, fetchB = async u => { const r = await fetch('real/' + u); if (!r.ok) throw Error(u); return r; };
-  const img = u => new Promise((k, x) => { const i = new Image(); i.onload = () => k(i); i.onerror = () => x(Error(u)); i.src = 'real/' + u; });
+  const lin = c => { const k = new THREE.Color(c); return [k.r, k.g, k.b]; }, fetchB = async u => { const r = await pre('real/' + u); if (!r.ok) throw Error(u); return r; };
+  const img = u => { const P = globalThis.PRE, q = P && P['real/' + u]; if (q) { delete P['real/' + u]; return q; } return new Promise((k, x) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => k(i)); i.onerror = () => x(Error(u)); i.src = 'real/' + u; }); };
   const tex = (i, srgb, o = {}) => { const t = new THREE.Texture(i); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; Object.assign(t, o); t.needsUpdate = true; return t; };
   const wrap = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
   const SUN = new THREE.Vector3(.5, .74, .52).normalize();
@@ -41,12 +41,12 @@
   // solid pieces with a plain colour: cornices, sills, awnings, ironwork
   const solid = mksol(); let sol = solid;
   function face(a, b, c, d, col, uv) { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; const N = n.map(x => x / l);[a, b, c, a, c, d].forEach(q => { sol.p.push(...q); sol.n.push(...N); sol.c.push(...col); sol.uv.push(q[0] * .3 + q[2] * .3, q[1] * .3); }); }
-  // a frame along a facade: u along the wall, y up, o out from the wall
-  const frame3 = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), t = [dx / l, dy / l], n = [dy / l, -dx / l]; return { l, t, n, a, P: (u, y, o) => [a[0] + t[0] * u + n[0] * o, y, -(a[1] + t[1] * u + n[1] * o)] }; };
+  const frame3 = frame3_;
   function slab(F, u0, u1, y0, y1, o0, o1, col) { const P = F.P; face(P(u0, y0, o1), P(u1, y0, o1), P(u1, y1, o1), P(u0, y1, o1), col); face(P(u0, y1, o1), P(u1, y1, o1), P(u1, y1, o0), P(u0, y1, o0), col); face(P(u0, y0, o0), P(u1, y0, o0), P(u1, y0, o1), P(u0, y0, o1), col); face(P(u0, y0, o0), P(u0, y0, o1), P(u0, y1, o1), P(u0, y1, o0), col); face(P(u1, y0, o1), P(u1, y0, o0), P(u1, y1, o0), P(u1, y1, o1), col); }
   function mold(F, y, prof, col, e = .02) { for (let k = 0; k < prof.length - 1; k++) { const [o0, h0] = prof[k], [o1, h1] = prof[k + 1]; face(F.P(-o0 * e * 40, y + h0, o0), F.P(F.l + o0 * e * 40, y + h0, o0), F.P(F.l + o1 * e * 40, y + h1, o1), F.P(-o1 * e * 40, y + h1, o1), col); } }
 
-  function city() {
+  // in short stretches, so that the page answers meanwhile
+  async function city() {
     const M = App.M, ang = App.soma, [X0, Y0, XW, YH] = M.box;
     const o = mkbuf(), roof = { p: new Grow, n: new Grow, uv: new Grow }, K = 30, cells = new Map();
     App.B.forEach(b => { if (!b.P.length) return; { const c = cen(b.P), k = Math.floor((c[0] - X0) / TS) + ',' + Math.floor((c[1] - Y0) / TS); (tiles.get(k) || tiles.set(k, { k, x: (Math.floor((c[0] - X0) / TS) + .5) * TS + X0, y: (Math.floor((c[1] - Y0) / TS) + .5) * TS + Y0, L: [] }).get(k)).L.push(b); } let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; b.P.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); for (let x = Math.floor(x0 / K); x <= Math.floor(x1 / K); x++) for (let y = Math.floor(y0 / K); y <= Math.floor(y1 / K); y++) { const k = x + ',' + y; (cells.get(k) || cells.set(k, []).get(k)).push(b); } });
@@ -54,13 +54,13 @@
     
     const flatR = (V, T, y, i) => { const f = META.off[i] || [0, 0]; for (let k = 0; k < T.length; k++) { const X = V[T[k] * 2], Y = V[T[k] * 2 + 1]; roof.p.push(X, y, -Y); roof.n.push(0, 1, 0); roof.uv.push((X + f[0] - X0) / XW, (Y + f[1] - Y0) / YH); } };
     App.B.forEach(b => { rows[b.i] = dress(b); });
-    App.B.forEach(b => {
+    let t0 = performance.now(); const one = b => {
       const D = rows[b.i], F = App.SH.get(b.i); if (!b.P.length || !F) return; const ro = R.rf?.by.has(b.i), par = ro ? 0 : D[0] === 1 ? 1.4 : Math.min(D[11] * .75, 1.1), low = b.h < 45, f = META.off[b.i] || [0, 0]; if (canBay(b, D)) bayRow(b);
       F.w.forEach(w => { if (w[4] > -200) return; let best = .3, m = null; for (const q of F.w) if (q !== w && q[4] < -200) { const d = Math.hypot(q[0] - w[2], q[1] - w[3]); if (d < best) { best = d; m = q; } } if (m && best > .004) { w[2] = m[0]; w[3] = m[1]; } });
       F.w.flatMap(w0 => { if (!R.fr) return [w0]; const ex = []; ex.push(R.fr.cut(b.i, w0, ex)); return ex; }).forEach(w_ => { if (!w_) return; const [x0, y0, x1, y1, z0, z1, nb] = w_; const l = Math.hypot(x1 - x0, y1 - y0), nx = (y1 - y0) / l, ny = (x0 - x1) / l, gr = z0 < -200, g = gr ? gz((x0 + x1) / 2 + nx, (y0 + y1) / 2 + ny) : b.g; if (nb && low) blankRow(b); if (w_.f) w_.f.wg = Math.max(w_.f.wg ?? -99, g); rwall(o, [x0, y0], [x1, y1], gr ? Math.min(b.g, g) - 4 : z0, z1, g, z1 - g, w_.f ? farRow(b, w_.f) : nb && low || z0 > -200 && penth(F, w_) ? (blankRow(b), b.blank) : b.i); });
       if (ro) R.rf.surf(b, F, D); else F.r.forEach(([y, V, T]) => flatR(V, T, y - par, b.i));
       F.t.forEach(m => { blankRow(b); App.slope(m, (A, n, N) => ro || A.forEach((p, i) => { roof.p.push(...p); roof.n.push(...N[i]); roof.uv.push((p[0] + f[0] - X0) / XW, (-p[2] + f[1] - Y0) / YH); }), (a, c) => rwall(o, a, c, m.y0 - par, a[2], b.g, a[2] - b.g, b.blank, null, null, 0, null, c[2])); });
-    });
+    }; for (const b of App.B) { one(b); if (performance.now() - t0 > 24) { await new Promise(r => setTimeout(r)); t0 = performance.now(); } }
     { const P = ccw(pairs(M.transit)); flatR(P.flat(), THREE.ShapeUtils.triangulateShape(P.map(p => new THREE.Vector2(...p)), []).flat(), 24.6, -1); }
     const by = n => App.B.find(b => b.n === n); App.tapA = TW.tp.a;
     TW.build({ quad, face, lin, o, by, row: k => { rows.push(rowOf(k)); return rows.length - 1; } });
@@ -73,8 +73,8 @@
   // walls of stair and lift houses on a roof carry no windows
   const penth = (F, w) => { if (w[5] - w[4] > 6) return false; if (!F.sm) { F.sm = []; F.r.forEach(([y, V, , RL]) => { if (!RL) return; let a = 0; for (let k = 0; k < RL[0]; k++) { const q = (k + 1) % RL[0]; a += V[k * 2] * V[q * 2 + 1] - V[q * 2] * V[k * 2 + 1]; } if (Math.abs(a) / 2 < 110) F.sm.push([y, V, RL[0]]); }); } return F.sm.some(([y, V, n]) => { if (Math.abs(y - w[5]) > .25) return false; const on = (a, b) => { for (let k = 0; k < n; k++) if (Math.hypot(V[k * 2] - a, V[k * 2 + 1] - b) < .4) return true; return false; }; return on(w[0], w[1]) && on(w[2], w[3]); }); };
   // the plain wall that stands for a modelled front from afar: its own row, tuned to the front, and a switch to take it away when the model is built
-  function farRow(b, f) { const gf = f.cut && Math.max(2, f.z0 + f.cut - f.wg); if (f.row) { if (gf && rows[f.row][15] > 0) rows[f.row][15] = gf; return f.row; } const r = rows[b.i].slice(); if (gf) { if (r[15] > 0) r[15] = gf; rows.push(r); return f.row = rows.length - 1; } if (f.W && !f.fl) { const F = []; [...f.W.map(w => [w[2] / 100, w[3] / 100]), ...(f.co || []).flatMap(c => c[3].F || [])].sort((p, q) => p[0] - q[0]).forEach(w => { const l = F[F.length - 1]; if (l && w[0] < l[1] - .3) l[2]++; else F.push([w[0], w[1], 1]); }); const g = F.filter(q => q[2] > 1 || F.length < 3); if (g.length) { f.fl = g; f.nc = Math.max(...g.map(q => q[2])); } } const n = f.fl ? f.fl.length : 0; r[0] = 0; r[1] = [0, 1, 2, 3][f.m[0]] ?? 1; r.splice(4, 3, ...lin(f.m[1])); r.splice(8, 3, ...lin(f.t)); if (n) { const co = f.nc || (f.co || []).length || 1, L = f.F.l, ch = n > 1 ? (f.fl[n - 1][0] - f.fl[0][0]) / (n - 1) : 3.2; r[2] = L / co; r[3] = ch; r[15] = Math.max(2.5, f.fl[0][0] - ch * .24); r[11] = Math.max(.3, f.top - f.fl[n - 1][0] - ch * .76); r[12] = Math.min(.8, .45 + .1 * ((f.w || {}).n || 1)); r[13] = Math.min(.8, (f.fl[0][1] - f.fl[0][0]) / ch); r[14] = 1; } rows.push(r); return f.row = rows.length - 1; }
-  R.hide = (f, on) => { const H = U.uHide.value; if (!f.row || !H) return; H.image.data[f.row] = on ? f.cut ? Math.max(.1, f.z0 + f.cut - .04) : 999 : 0; H.needsUpdate = true; };
+  function farRow(b, f) { const gf = f.cut && Math.max(2, f.z0 + f.cut - f.wg); if (f.row) { if (gf && rows[f.row][15] > 0) rows[f.row][15] = gf; return f.row; } const r = rows[b.i].slice(); if (gf) { if (r[15] > 0) r[15] = gf; rows.push(r); return f.row = rows.length - 1; } r[0] = 0; r[1] = [0, 1, 2, 3][f.m[0]] ?? 1; r.splice(4, 3, ...lin(f.m[1])); r.splice(8, 3, ...lin(f.t)); if (f.far) { [r[2], r[3], r[15], r[11], r[12], r[13]] = f.far; r[14] = 1; } rows.push(r); return f.row = rows.length - 1; }
+  R.hide = (f, on) => { const H = U.uHide.value; if (!f.row || !H) return; H.image.data[f.row] = on < 0 ? f.cut ? 0 : -1 : on ? f.cut ? Math.max(.1, f.z0 + f.cut - .04) : 999 : 0; H.needsUpdate = true; };
   function blankRow(b) { if (b.blank) return; const r = rows[b.i].slice(); r[0] = 4; if (r[1] === 2 || r[1] === 4) r[1] = 3; rows.push(r); b.blank = rows.length - 1; }
   const canBay = (b, D) => D[18] && D[0] === 0 && homey(b) && b.h > 9 && (b.f & 16 || !(b.f & 63) && hash(b.i + 77) > .45);
   function bayRow(b) { const D = rows[b.i], s = hash(b.i + 77), r = D.slice(); r[1] = 1; const gal = lin(pick(['#d8d2c2', '#5f6c58', '#c9c1ae', '#7a8076', '#a9a08c', '#e2ded2'], s)), t2 = lin(pick(['#e9e4d8', '#49543f', '#efeae0'], s)); r.splice(4, 3, ...gal); r.splice(8, 3, ...t2); r[12] = .72; r[13] = .56; r[15] = 0; r[11] = .5; r[2] = 1.6; r[19] = 0; r[21] = 1; rows.push(r); b.bay = rows.length - 1; }
@@ -124,8 +124,8 @@
   }
   // keep the streets around you dressed: build the nearest missing tile, one a frame, and drop the far ones
   let busy = 0, dirty = 0;
-  R.stream = (x, y, r) => { const near = [...tiles.values()].map(t => ({ t, d: Math.hypot(t.x - x, t.y - y) })).sort((a, b) => a.d - b.d); let made = 0;
-    near.forEach(({ t, d }) => { if (d < r + 70) { if (t.g || t.wait) return; if (busy < 4 && !t.ok) { t.wait = 1; busy++; Promise.all([...new Set(t.L.map(b => b.tl))].map(k => App.loadRec(k))).finally(() => { busy--; t.wait = 0; t.ok = 1; }); } else if (t.ok && !made) { made = 1; t.g = detail(t.L); S.add(t.g); dirty = 1; } } else if (t.g && d > r * 1.35 + 160) { S.remove(t.g); t.g.children.forEach(m => m.geometry.dispose()); t.g.userData.kill?.(); t.g = null; dirty = 1; } });
+  R.stream = (x, y, r) => { const near = [...tiles.values()].map(t => ({ t, d: Math.hypot(t.x - x, t.y - y) })).sort((a, b) => a.d - b.d); let made = 0; const t0 = performance.now();
+    near.forEach(({ t, d }) => { if (d < r + 70) { if (t.g || t.wait) return; if (busy < 4 && !t.ok) { t.wait = 1; busy++; Promise.all([...new Set(t.L.map(b => b.tl))].map(k => App.loadRec(k))).finally(() => { busy--; t.wait = 0; t.ok = 1; }); } else if (t.ok && performance.now() - t0 < 4) { made = 1; t.g = detail(t.L); S.add(t.g); dirty = 1; } } else if (t.g && d > r * 1.35 + 160) { S.remove(t.g); t.g.children.forEach(m => m.geometry.dispose()); t.g.userData.kill?.(); t.g = null; dirty = 1; } });
     if (dirty && !made) { dirty = 0; ren.shadowMap.needsUpdate = true; } return made; };
   R.tiles = tiles;
   const PHO = (b, f) => { const a = Math.atan2(f.b[1] - f.a[1], f.b[0] - f.a[0]) * 180 / Math.PI; return Object.values(META.fac).find(p => p.p === b.p && Math.abs(((p.a - a + 540) % 360) - 180) < 12 && f.l > p.w * .45); };
