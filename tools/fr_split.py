@@ -26,7 +26,7 @@ def split(L,D=D):
     for f in L:
         l,t,n=frame(f['a'],f['e']); x=f['a'][0]+t[0]*l/2+n[0]*3; y=f['a'][1]+t[1]*l/2+n[1]*3
         B.setdefault(f'{math.floor(x/60)//4}_{math.floor(y/60)//4}',{})[f['k']]=f
-        out.append([f['k'],f['b'],f['a'],f['e'],f.get('d'),f['z0'],f['top'],f.get('cut') or 0,f.get('m'),f.get('t'),far(f)])
+        out.append([f['k'],f['b'],f['a'],f['e'],f.get('d'),f['z0'],f['top'],f.get('cut') or 0,f.get('m'),f.get('t'),far(f),[round(v*10) for g in f.get('g') or [] if g[0]=='s' and (g[5] if len(g)>5 else {}).get('bl',0)<.7 for v in g[1:3]] or 0])
     os.makedirs(D+'f',exist_ok=True); old=set(os.listdir(D+'f'))
     for k,q in B.items(): open(D+f'f/{k}.json','w').write(js(q)); old.discard(k+'.json')
     for o in old: os.unlink(D+'f/'+o)

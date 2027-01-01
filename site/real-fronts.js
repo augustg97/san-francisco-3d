@@ -2,7 +2,7 @@
 (() => {
   const R = App.real, Q = R.parts, { S, U, add, frame3, slab, face, lin, solid } = Q, FR = R.fr = { L: [], by: {} };
   const px1 = c => { const t = new THREE.DataTexture(new Uint8Array(c.map(v => Math.round(255 * Math.pow(v, 1 / 2.2))).concat(255)), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
-  FR.load = async () => { FR.L = await pre('data/fronts0.json').then(r => r.json()).catch(() => []); FR.L = FR.L.map(([k, b, a, e, d, z0, top, cut, m, t, far]) => { const f = { k, b, a, e, d, z0, top, cut, m, t, far, F: frame3(a, e) }; (FR.by[b] = FR.by[b] || []).push(f); return f; }); };
+  FR.load = async () => { FR.L = await pre('data/fronts0.json').then(r => r.json()).catch(() => []); FR.L = FR.L.map(([k, b, a, e, d, z0, top, cut, m, t, far, sh]) => { const f = { k, b, a, e, d, z0, top, cut, m, t, far, sh, F: frame3(a, e) }; (FR.by[b] = FR.by[b] || []).push(f); return f; }); };
   const uo = (f, x, y) => { const F = f.F, dx = x - f.a[0], dy = y - f.a[1]; return [dx * F.t[0] + dy * F.t[1], dx * F.n[0] + dy * F.n[1]]; }, inn = (f, [u, o]) => u > -1.3 && u < f.F.l + 1.3 && o > f.d - (f.ph ? 1.1 : 1.9) && o < (f.ph ? 1.7 : 2.3);
   // a low front before a taller wall, with no other front above it: the wall stays from its top edge up
   const alone = (L, f) => { const m = [(f.a[0] + f.e[0]) / 2, (f.a[1] + f.e[1]) / 2]; return !L.some(g => g !== f && g.top > f.top + 1.6 && inn(g, uo(g, ...m))); };

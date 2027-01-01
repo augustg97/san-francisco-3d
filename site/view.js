@@ -86,7 +86,7 @@ App.standBy = b => { const c = b.C || cen(b.P), vp = VP[b.id]; if (vp) return [.
 App.stand = (x, y, h) => { App.setWalk(false); [C.x, C.y] = keep([x, y]); C.h = h; C.yaw = 0; C.pitch = .1; if (App.view !== 'street') { App.view = 'street'; App.emit('view'); } App.emit('stroll'); };
 let realP;
 App.setLens = l => { App.lens = l; paint(); App.emit('lens'); if (l === 'all' && !App.real?.ready && !App.plain) return loadReal(); if (App.real?.ready) App.real.set(l === 'all'); };
-const PARTS = ['real-shaders.js', 'real-facades.js', 'real-marks.js', 'real.js', 'real-life.js', 'real-cars.js', 'real-green.js', 'real-fronts.js', 'real-build.js', 'real-roofs.js', 'real-yards.js', 'real-signs.js', 'real-pilot.js', 'real-gate.js', 'real-city.js', 'real-move.js', 'real-street.js'];
+const PARTS = ['real-shaders.js', 'real-facades.js', 'real-marks.js', 'real.js', 'real-light.js', 'real-life.js', 'real-cars.js', 'real-green.js', 'real-fronts.js', 'real-build.js', 'real-roofs.js', 'real-yards.js', 'real-signs.js', 'real-pilot.js', 'real-gate.js', 'real-city.js', 'real-move.js', 'real-street.js'];
 // the still picture of the opening view stays until the city behind it is complete
 function uncover() { const c = $('#cover'), l = $('#load'); App.cover = 0; App.emit('uncover'); if (c) { c.classList.add('go'); setTimeout(() => c.remove(), 900); } l?.remove(); $('#rl').hidden = true; }
 function loadReal() { const box = $('#rl'); if (!App.cover) box.hidden = false; const tick = f => { const w = Math.round(f * 100) + '%'; $('#rlb').style.width = w; const b = $('#loadb'); if (b) b.style.width = 50 + f * 50 + '%'; };

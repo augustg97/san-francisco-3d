@@ -14,7 +14,7 @@ float lnm(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec3 envAt(vec3 d,float lod){vec2 e=vec2(atan(d.z,d.x)*.15915494+.62,asin(clamp(d.y,-1.,1.))*.31830989+.5);vec3 c=textureLod(uEnv,e,lod).rgb;c=c*c;c=c/max(vec3(.02),1.-c);c=mix(vec3(lnm(c)),c,.55);
  float dn=smoothstep(0.02,-.12,d.y);return mix(c*1.5,vec3(.17,.175,.18),dn)*mix(1.,.028,uNight);}
 vec3 skyc(vec3 d){float h=max(d.y,0.),m=max(0.,dot(d,uSun));vec3 c=mix(vec3(.5,.67,.86),vec3(.05,.155,.47),pow(smoothstep(0.,.75,h),.52));vec2 q=d.xz/(h+.3);float k=smoothstep(.42,.78,vn(q*1.7+3.)*.6+vn(q*4.1)*.4)*smoothstep(.02,.25,h);c=mix(c,vec3(1.),k*.5);c+=vec3(1.,.86,.66)*(pow(m,6.)*.14+pow(m,60.)*.5);
- vec3 n=mix(vec3(.05,.045,.06),vec3(.006,.01,.024),smoothstep(0.,.5,h));return mix(c,n,uNight);}
+ vec3 n=mix(vec3(.088,.068,.056),vec3(.011,.013,.022),pow(smoothstep(0.,.62,h),.6));return mix(c,n,uNight);}
 // what a pane mirrors: the open sky where it can see it, the street and the buildings across where it cannot
 vec3 mirror(vec3 R,vec3 w,float lod,float open_){vec3 s=skyc(vec3(R.x,abs(R.y)+.02,R.z));float hz=atan(R.z,R.x)*4.+floor(w.x*.011)*3.1+floor(w.z*.013)*1.7;float line=mix(.62,.02,open_)*(.35+.9*h1(floor(hz*2.3)));float blk=1.-smoothstep(line-.03,line+.03,R.y);vec3 city=envAt(vec3(R.x,-.04+R.y*.3,R.z),max(lod,3.))*.75+vec3(.05,.052,.055)*(1.-uNight);return mix(s,city,blk*(1.-.55*open_*step(R.y,0.)));}
 vec3 mt(vec2 uv,float l){return texture(uMat,vec3(uv,l)).rgb;}
@@ -24,19 +24,28 @@ float bx(vec2 p,vec4 r,vec2 w){vec2 a=smoothstep(r.xy-w,r.xy+w,p)*(1.-smoothstep
 RS.glass = `
 vec3 room(vec2 p,vec3 d,vec2 cell,vec2 id,float seed,float shop){
  vec3 sz=vec3(cell,shop>.5?7.:4.2);vec3 o=vec3(p,0.);vec3 inv=1./d;vec3 t=(step(vec3(0.),d)*sz-o)*inv;t.z=(sz.z)*inv.z;float m=min(t.x,min(t.y,t.z));vec3 q=o+d*m;
- float r=h2(id+seed*17.3),r2=h2(id*1.7+seed*5.1);vec3 wall=mix(vec3(.62,.58,.52),mix(vec3(.72,.7,.66),vec3(.42,.5,.55),step(.7,r2)),r);
+ float r=h2(id+seed*17.3),r2=h2(id*1.7+seed*5.1);vec3 wall=mix(vec3(.62,.58,.52),mix(vec3(.72,.7,.66),vec3(.58,.61,.62),step(.7,r2)),r);
  vec3 c;if(m==t.z){c=wall;float f=step(.25,fract(q.x*.9+r))*step(q.y,1.1+r*.6);c=mix(c,vec3(.2,.15,.12)+.2*h2(floor(q.xy*vec2(2.,3.))+id),f*.75);if(shop>.5){float sh=step(.12,fract(q.y*1.9));float a_=h2(floor(q.xy*vec2(5.,1.9))),b_=h2(floor(q.xy*vec2(5.,1.9))+3.);c=mix(c,mix(vec3(.55,.5,.43),vec3(.2,.2,.23),a_)*(.6+.7*b_)+vec3(.12,.02,-.04)*step(.86,b_),sh*.75*step(q.y,2.6));}}
  else if(m==t.y){c=d.y>0.?vec3(.8):vec3(.3,.25,.2);if(d.y>0.){float L=step(.35,fract(q.x*.55))*step(.6,fract(q.z*.45));c+=L*(shop>.5?3.5:2.2);}}else c=wall*.8;
  if(shop>.5){vec2 k=p+d.xy/max(.1,d.z)*.95;float ci=floor(k.x/.85);float a=h2(vec2(ci,id.x+seed*7.)),b=h2(vec2(ci+4.,id.x+seed*3.));vec2 e=vec2(fract(k.x/.85)-.5,k.y-.45);float body=(1.-smoothstep(-.06,.05,max(abs(e.x)-(.13+.1*a)*(1.-.35*smoothstep(.7,1.3,e.y)),e.y-(.5+b*1.))));float hd=0.;float on=max(body,hd)*step(.3,b)*step(0.,e.y);vec3 kc=mix(vec3(.08,.08,.1),mix(vec3(.5,.46,.4),mix(vec3(.24,.13,.1),vec3(.13,.16,.2),step(.5,fract(a*7.))),step(.45,fract(b*5.))),step(.3,fract(a*3.)));c=mix(c,kc,on*.8);q.z=mix(q.z,1.2,on);}
  float dep=exp(-q.z*(shop>.5?.12:.3));float lit=step(shop>.5?.12:1.-uFar,h2(id*2.3+seed*31.));
 
- vec3 day=c*(.055+.4*dep*(shop>.5?.75:.45));vec3 lamp=c*(shop>.5?vec3(1.,.9,.76):mix(vec3(1.,.7,.38),vec3(1.,.93,.78),step(.6,r)))*(shop>.5?.34:.5);
- return mix(day+lamp*lit*(shop>.5?.85:.16),c*.004+lamp*lit*(shop>.5?1.5:1.5),uNight);}
+ vec3 day=c*(.055+.4*dep*(shop>.5?.75:.45));vec3 lamp=c*(shop>.5?vec3(1.,.9,.76):mix(vec3(1.,.66,.36),vec3(1.,.84,.62),step(.6,r)))*(shop>.5?.34:.5);
+ return mix(day+lamp*lit*(shop>.5?.85:.16),c*.004+lamp*lit*(shop>.5?1.25:2.6+2.2*r2),uNight);}
 vec3 pane(vec2 p,vec2 lp,vec2 cell,vec4 w,vec2 id,float seed,vec3 V3,vec3 Rw,vec3 tint,float refl,float kind,float shop,float px){
  vec3 d=normalize(vec3(-V3.xy,max(V3.z,.05)));vec3 c=room(lp,d,cell,id,seed,shop);
- if(shop<.5){float r=h2(id+seed*3.7);vec2 f=(lp-w.xy)/(w.zw-w.xy);float bl=kind<.5?step(.42,r)*(.15+.8*h2(id+seed*9.)):step(.55,r)*(.1+.65*h2(id+seed*9.));vec3 bc=mix(vec3(.78,.76,.7),vec3(.6,.6,.58),step(.8,r))*(mix(.3,.03,uNight));float slat=kind<.5?1.:.85+.15*step(.5,fract(lp.y*14.))*step(px,.05);
-  c=mix(c,bc*slat+gEm*0.,step(1.-bl,f.y)*.92);if(kind<.5&&r<.3){float cu=step(f.x,.2)+step(.8,f.x);c=mix(c,vec3(.6,.57,.5)*(.75+.25*sin(lp.x*42.))*mix(.27,.03,uNight),min(1.,cu)*.9);}}
- float F=refl+(1.-refl)*pow(1.-clamp(V3.z,0.,1.),4.5);return c*tint*(1.-F)+mix(envAt(Rw,px>.3?4.:px>.08?2.5:shop>.5?1.5:.6),mirror(Rw,vWp,2.,smoothstep(.3,.95,gSky)),smoothstep(6.,24.,vW.y))*F*mix(vec3(1.),tint*1.25,.45);}`;
+ if(shop<.5){float r=h2(id+seed*3.7),r5=h2(id*1.3+seed*9.),r6=h2(id*2.9+seed*4.);vec2 f=(lp-w.xy)/(w.zw-w.xy);float on=step(1.-uFar,h2(id*2.3+seed*31.));
+  vec3 bc=r6<.45?vec3(.8,.78,.73):r6<.7?vec3(.74,.66,.53):r6<.85?vec3(.55,.56,.56):r6<.93?vec3(.42,.3,.2):vec3(.38,.44,.5);
+  float sunny=max(0.,dot(normalize(vNw),uSun))*smoothstep(.45,.9,gSky);vec3 lay=vec3(.24+.3*sunny)*(1.-uNight)+vec3(.02)*uNight+vec3(1.,.66,.36)*((.6+.9*r6)*on*uNight);float cov=0.,sh_=1.,fade=1.-smoothstep(.02,.07,px);
+  if(kind>.5){if(r>.5){cov=step(1.-(.1+.7*r5),f.y)*.94;sh_=1.-.16*step(.5,fract(lp.y*14.))*fade;bc=mix(bc,vec3(.74,.74,.71),.7);}}
+  else if(r<.2){cov=0.;}
+  else if(r<.46){float e=1.-(.12+.75*r5);cov=step(e,f.y)*.97;sh_=1.-.35*(1.-smoothstep(0.,.02,f.y-e));}
+  else if(r<.66){float sl=fract(lp.y*20.);cov=mix(.72,mix(.35,1.,smoothstep(.2,.45,sl)),fade);sh_=mix(.85,.62+.5*sl,fade);cov*=step(r5<.5?0.:.8*(r5-.4),f.y);}
+  else if(r<.88){float fo=sin(lp.x*46.+3.*sin(lp.x*9.+id.x))*.5+.5,op=.12+.3*r5;cov=step(min(f.x,1.-f.x),op-.03*sin(f.y*3.1+id.y))*.96;sh_=mix(.8,.55+.5*fo,fade);}
+  else{float fo=sin(lp.x*38.+2.*sin(lp.x*7.+id.x))*.5+.5;cov=.72+.16*fo*fade;sh_=.8+.25*fo*fade;bc=vec3(.82,.81,.78);}
+  c=mix(c,bc*lay*sh_,cov);
+  if(kind<.5&&r6*r5>.3&&px<.06){float k=vn(vec2(lp.x*13.,id.x))*.3+vn(vec2(lp.x*31.,id.y))*.12;float y=(lp.y-w.y)*1.;c=mix(c,(r<.4?vec3(.05,.1,.035):vec3(.12,.1,.09))*(1.-.75*uNight),step(y,k-.06+.12*r5)*(1.-cov*.6)*.9);}}
+ float F=refl+(1.-refl)*pow(1.-clamp(V3.z,0.,1.),4.5);vec3 ti=mix(vec3(max(tint.r,max(tint.g,tint.b))),tint,mix(.5,.2,uNight));return c*ti*(1.-F)+mix(envAt(Rw,px>.3?4.:px>.08?2.5:shop>.5?1.5:.6),mirror(Rw,vWp,2.,smoothstep(.3,.95,gSky)),smoothstep(6.,24.,vW.y))*F*mix(vec3(1.),tint*1.25,.45);}`;
 RS.facadeFrag = `
  float D0=vD.x,Hh=vD.y;vec4 b0=vB0,b1=vB1,b2=vB2,b3=vB3,b4=vB4,b5=vB5;float kind=b0.x,mtl=b0.y,seed=b1.w;
  vec3 Nw=normalize(vNw);vec3 T=vec3(Nw.z,0.,-Nw.x);vec3 Vw=normalize(cameraPosition-vWp);if(dot(Vw,Nw)<0.){Nw=-Nw;}
@@ -94,21 +103,21 @@ RS.facadeFrag = `
  }
  col*=mix(.72,1.,smoothstep(0.,1.6,vW.y));
  // pools of street light after dark
- gEm+=col*vec3(1.,.7,.4)*(.05+.42*(1.-smoothstep(1.,15.,vW.y)))*uNight;
+ if(uNight>.01)gEm+=col*lampAt(vWp+Nw*.6,Nw)*uNight;
  diffuseColor.rgb=col;`;
 // how much lamp light falls after dark on the things that stand in the street
-RS.LAMP = { car: .42, cg: .1, ct0: .4, ct1: .4, prop: .36, gate: .34, leaf2: .14, bark: .24, kerb: .5, solid: .34, folk: .5, cablecar: .36, bus: .36, bladerim: .3, wbrick: .32, track: .4 };
+RS.LAMP = { car: .36, cg: .1, ct0: .4, ct1: .4, prop: .28, gate: .34, leaf2: .3, bark: .24, kerb: .5, solid: .34, folk: .3, cablecar: .22, bus: .26, bladerim: .3, wbrick: .32, track: .4 };
 RS.inject = (m, o) => { // shared lighting changes: traced shadow term and baked sky visibility
   const B = THREE.ShaderChunk;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, RS.U, o.u || {});
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec3 vNw;' + (o.vh || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vb || '')).replace('#include <fog_vertex>', '#include <fog_vertex>\n{vec4 q_=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nq_=instanceMatrix*q_;\n#endif\nvWp=(modelMatrix*q_).xyz;}vec3 on_=objectNormal;\n#ifdef USE_INSTANCING\non_=mat3(instanceMatrix)*on_;\n#endif\nvNw=normalize(mat3(modelMatrix)*on_);' + (o.ve || ''));
     let f = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;varying vec3 vNw;' + RS.common + (o.fh || ''));
-    f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.fc || 'gSky=svf(vWp+normalize(vNw)*1.5,1.5+max(0.,vWp.y-0.)*0.);') + (RS.LAMP[o.k] ? `\n{vec3 ln_=normalize(vNw);gEm+=mix(vec3(lnm(diffuseColor.rgb)),diffuseColor.rgb,.8)/(1.+1.2*max(diffuseColor.r,diffuseColor.b))*1.25*vec3(1.,.74,.46)*${RS.LAMP[o.k]}*uNight*(.5+.5*clamp(ln_.y+.25,0.,1.));${o.k === 'car' ? 'gEm+=vec3(1.,.74,.46)*.09*uNight*smoothstep(.35,.95,reflect(normalize(vWp-cameraPosition),ln_).y);' : ''}}` : ''));
+    f = f.replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.fc || 'gSky=svf(vWp+normalize(vNw)*1.5,1.5+max(0.,vWp.y-0.)*0.);') + (RS.LAMP[o.k] ? `\n{vec3 ln_=normalize(vNw);gEm+=mix(vec3(lnm(diffuseColor.rgb)),diffuseColor.rgb,.8)/(1.+1.2*max(diffuseColor.r,diffuseColor.b))*lampAt(vWp,ln_)*${(RS.LAMP[o.k] * 2.2).toFixed(3)}*uNight;${o.k === 'car' ? 'gEm+=(lampAt(vWp,vec3(0.,1.,0.))+.03)*.16*uNight*smoothstep(.35,.95,reflect(normalize(vWp-cameraPosition),ln_).y);' : ''}}` : ''));
     f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.fr || ''));
     if (o.fm) f = f.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + o.fm);
     f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.fn || ''));
     f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gEm;');
-    f = f.replace('#include <lights_fragment_begin>', B.lights_fragment_begin.replace(/getShadow\( directionalShadowMap/g, 'gSun*getShadow( directionalShadowMap'));
+    f = f.replace('#include <lights_fragment_begin>', B.lights_fragment_begin.replace(/getShadow\( directionalShadowMap/g, 'gSun*movers(vWp,normalize(vNw))*getShadow( directionalShadowMap'));
     f = f.replace('#include <lights_fragment_maps>', B.lights_fragment_maps + '\n#if defined( RE_IndirectDiffuse )\n float sk_=.2+gSky*.86;vec3 sw_=sk_*mix(vec3(1.1,1.,.88),vec3(1.),gSky);irradiance*=sw_;iblIrradiance*=sw_;\n#endif\n#if defined( RE_IndirectSpecular )\n radiance*=mix(.25,1.,gSky);\n#endif\n');
     if (o.hz) f = f.replace('#include <fog_fragment>', '#include <fog_fragment>\n{vec2 e_=max(abs(vec2(vWp.x-150.,-vWp.z-65.))-vec2(1430.,995.),0.);gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(0.,300.,length(e_)));}');
     s.fragmentShader = f; m.userData.s = s; };
