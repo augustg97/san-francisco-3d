@@ -13,27 +13,33 @@
    "set_back": 0.25,
    "sidewalk_level": 54.47,
    "height": 8.63,
-   "wall": {"material": "stucco", "color": "#7e899f"},
-   "trim_color": "#7993a0",
-   "window_frame_color": "#bbd3ea",
-   "paint": [
-    {"left": -9, "right": 1.42, "bottom": -9, "top": 4.6, "color": "#6d787e"},
-    {"left": 1.42, "right": 999, "bottom": -9, "top": 2.11, "color": "#7b7771"},
-    {"left": 1.42, "right": 999, "bottom": 2.11, "top": 4.6, "color": "#677684"},
-    {"left": -9, "right": 999, "bottom": 5.62, "top": 7.43, "color": "#808085"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 5.62, "color": "#808085"},
-    {"left": -9, "right": 999, "bottom": 7.43, "top": 99, "color": "#808085"}
-   ],
-   "window_style": {"frame": 0, "kind": "sl", "recess": 0.1},
-   "windows": [
-    {"left": 0.1, "right": 1.55, "bottom": 2.97, "top": 4.33, "across": 1},
-    {"left": 2.68, "right": 3.85, "bottom": 2.97, "top": 4.33, "across": 4},
-    {"left": 0.1, "right": 1.55, "bottom": 5.38, "top": 6.8, "across": 1},
-    {"left": 2.68, "right": 3.85, "bottom": 5.38, "top": 6.8, "across": 4}
-   ],
+   "wall": {"material": "stucco", "color": "#929b9e"},
+   "trim_color": "#b6bec0",
+   "window_frame_color": "#e0e5e5",
+   "window_style": {"frame": 3, "kind": "sl", "recess": 0.13},
+   "windows": [{"left": 0.9, "right": 2.6, "bottom": 3.04, "top": 4.54, "across": 3}, {"left": 0.9, "right": 2.6, "bottom": 5.59, "top": 7.09, "across": 3}],
    "bays": [],
    "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 3.95, "at": 8.75, "style": "cl", "size": 0.46}]
+   "features": [
+    {"type": "pilaster", "left": 0.0, "right": 0.6, "bottom": 2.39, "top": 8.58, "color": "#aeb6b8"},
+    {
+     "type": "molding",
+     "at": 8.04,
+     "left": 0.6,
+     "right": 3.95,
+     "profile": [[0, 0], [0.05, 0.042], [0.07, 0.175], [0.12, 0.231], [0.14, 0.332], [0, 0.35]],
+     "color": "#aeb6b8"
+    },
+    {
+     "type": "molding",
+     "at": 2.44,
+     "left": 0.0,
+     "right": 3.95,
+     "profile": [[0, 0], [0.05, 0.038], [0.07, 0.16], [0.12, 0.211], [0.14, 0.304], [0, 0.32]],
+     "color": "#aeb6b8"
+    },
+    {"type": "cornice", "left": 0, "right": 3.95, "at": 8.68, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

@@ -18,57 +18,91 @@
    "set_back": -0.3,
    "sidewalk_level": 50.4,
    "height": 9.18,
-   "wall": {"material": "wood_siding", "color": "#a9aaa6"},
-   "trim_color": "#b6b9bf",
-   "window_frame_color": "#6a6d76",
-   "ground_floor": {"up_to": 3.3, "material": "paint", "color": "#9096a1"},
-   "paint": [
-    {"left": -9, "right": 6.59, "bottom": -9, "top": 3.3, "color": "#929292"},
-    {"left": 6.59, "right": 999, "bottom": -9, "top": 3.3, "color": "#4c4d55"},
-    {"left": 1.0, "right": 5.0, "bottom": 3.3, "top": 4.2, "color": "#a9aaa6"},
-    {"left": -9, "right": 2.7, "bottom": 4.8, "top": 99, "color": "#a9aaa6"},
-    {"left": -9, "right": 2.7, "bottom": 4.2, "top": 4.8, "color": "#a9aaa6"},
-    {"left": 6.19, "right": 999, "bottom": 4.8, "top": 99, "color": "#a9aaa6"},
-    {"left": 2.7, "right": 6.19, "bottom": 4.2, "top": 4.9, "color": "#a9aaa6"},
-    {"left": 5.0, "right": 6.19, "bottom": 3.3, "top": 4.2, "color": "#a9aaa6"},
-    {"left": 6.59, "right": 999, "bottom": 3.3, "top": 4.2, "color": "#a9aaa6"},
-    {"left": -9, "right": 1.0, "bottom": 3.3, "top": 4.2, "color": "#a9aaa6"},
-    {"left": 2.7, "right": 6.19, "bottom": 4.9, "top": 99, "color": "#a9aaa6"},
-    {"left": 6.99, "right": 999, "bottom": 4.2, "top": 4.8, "color": "#a9aaa6"},
-    {"left": 6.19, "right": 6.99, "bottom": 4.2, "top": 4.8, "color": "#a9aaa6"},
-    {"left": 6.19, "right": 6.59, "bottom": 3.3, "top": 4.2, "color": "#a9aaa6"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#e2dfd3"},
+   "trim_color": "#f0ece0",
+   "window_frame_color": "#e8e5da",
+   "ground_floor": {"up_to": 4.25, "material": "paint", "color": "#e0dbcd"},
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
    "windows": [],
    "bays": [
     {
-     "left": 3.37,
-     "right": 6.17,
-     "bottom": 4.32,
-     "top": 9.02,
-     "depth": 0.85,
-     "slant": 0.5,
-     "windows_across": 2,
-     "floors": [[5.21, 6.64]],
-     "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#aab7c3", 9]
+     "left": 0.04,
+     "right": 2.55,
+     "bottom": 4.35,
+     "top": 9.23,
+     "depth": 0.65,
+     "slant": 0.45,
+     "windows_across": 3,
+     "floors": [[5.25, 7.05]],
+     "reaches_roof": 1
+    },
+    {
+     "left": 3.25,
+     "right": 5.9,
+     "bottom": 4.35,
+     "top": 9.23,
+     "depth": 0.65,
+     "slant": 0.45,
+     "windows_across": 3,
+     "floors": [[5.25, 7.05]],
+     "reaches_roof": 1
     }
    ],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.15,
-     "right": 6.65,
-     "bottom": 0.08,
-     "top": 2.97,
-     "base": [0.51, "#7e838d"],
-     "frame_color": "#2b2d2f",
-     "door": [5.5, 6.52, 0.45, "g"],
-     "goods": "paper"
+     "left": 0.12,
+     "right": 4.75,
+     "bottom": 0.109,
+     "top": 3.75,
+     "base": [0.203, "#817e72"],
+     "frame_color": "#bbb7aa",
+     "transom_height": 0.75,
+     "goods": "empty"
+    },
+    {
+     "type": "entry",
+     "left": 4.9,
+     "right": 5.65,
+     "bottom": 1.05,
+     "top": 2.95,
+     "arched": 0,
+     "recess": 0.25,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#645b50",
+     "door_kind": "gp"
     }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.79, "at": 9.3, "style": "cl", "size": 0.95}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 2.55, "at": 9.23, "style": "cl", "size": 0.35, "color": "#e7e3d8"},
+    {"type": "cornice", "left": 3.25, "right": 5.9, "at": 9.23, "style": "cl", "size": 0.35, "color": "#e7e3d8"},
+    {
+     "type": "molding",
+     "at": 4.28,
+     "left": 0.0,
+     "right": 5.9,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#6e3637"
+    },
+    {"type": "ornament", "at": 0.95, "height": 7.75, "size": 0.65, "kind": "round", "color": "#743638"},
+    {"type": "ornament", "at": 4.5, "height": 7.75, "size": 0.65, "kind": "round", "color": "#743638"},
+    {"type": "panel", "left": 4.9, "right": 5.65, "bottom": 3.15, "top": 3.85, "color": "#e1d9c9"},
+    {"type": "ornament", "at": 5.3, "height": 3.5, "size": 0.38, "kind": "round", "color": "#733637"},
+    {"type": "pilaster", "left": 4.75, "right": 4.92, "bottom": 1.05, "top": 4.2, "color": "#eae5d9"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 1.95,
+     "right": 2.85,
+     "bottom": 3.35,
+     "top": 3.65,
+     "color": "#243653",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   }
  ]
 }

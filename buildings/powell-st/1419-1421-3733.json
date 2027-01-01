@@ -24,45 +24,65 @@
    "set_back": -0.3,
    "sidewalk_level": 36.4,
    "height": 10.0,
-   "wall": {"material": "wood_siding", "color": "#86705f"},
-   "trim_color": "#c7c9d0",
-   "window_frame_color": "#667182",
-   "paint": [
-    {"left": -9, "right": 1.69, "bottom": -9, "top": 2.0, "color": "#2e2e2e"},
-    {"left": -9, "right": 1.69, "bottom": 2.0, "top": 4.6, "color": "#8e8982"},
-    {"left": 1.69, "right": 2.68, "bottom": -9, "top": 4.6, "color": "#5f5c57"},
-    {"left": 2.68, "right": 3.68, "bottom": -9, "top": 2.3, "color": "#191915"},
-    {"left": 2.68, "right": 3.68, "bottom": 2.3, "top": 4.6, "color": "#8e8982"},
-    {"left": 3.68, "right": 4.77, "bottom": -9, "top": 2.3, "color": "#191915"},
-    {"left": 3.68, "right": 4.77, "bottom": 2.3, "top": 4.6, "color": "#5f5c57"},
-    {"left": 4.77, "right": 5.47, "bottom": -9, "top": 4.6, "color": "#424149"},
-    {"left": 5.47, "right": 999, "bottom": -9, "top": 4.6, "color": "#806a5a"},
-    {"left": 5.47, "right": 999, "bottom": 4.6, "top": 99, "color": "#86705f"},
-    {"left": 2.68, "right": 3.68, "bottom": 4.6, "top": 99, "color": "#86705f"},
-    {"left": -9, "right": 1.69, "bottom": 4.6, "top": 99, "color": "#86705f"},
-    {"left": 3.68, "right": 5.47, "bottom": 4.6, "top": 7.0, "color": "#86705f"},
-    {"left": 3.68, "right": 5.47, "bottom": 7.0, "top": 99, "color": "#86705f"},
-    {"left": 1.69, "right": 2.68, "bottom": 4.6, "top": 99, "color": "#86705f"}
+   "wall": {"material": "wood_siding", "color": "#d6e3e4"},
+   "trim_color": "#273844",
+   "window_frame_color": "#34444d",
+   "ground_floor": {"up_to": 2.45, "material": "paint", "color": "#33444e"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 0.26, "right": 2.04, "bottom": 3.65, "top": 5.85, "across": 2, "arched": 1},
+    {"left": 3.66, "right": 5.44, "bottom": 3.65, "top": 5.85, "across": 2, "arched": 1},
+    {"left": 0.26, "right": 2.04, "bottom": 6.95, "top": 9.15, "across": 2, "arched": 1},
+    {"left": 3.66, "right": 5.44, "bottom": 6.95, "top": 9.15, "across": 2, "arched": 1}
    ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#c7c9d0", "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.31, "right": 1.48, "bottom": 0.31, "top": 1.94, "across": 2}, {"left": 2.77, "right": 4.61, "bottom": 6.88, "top": 8.96, "across": 1}],
-   "bays": [
+   "bays": [],
+   "street_level": [
     {
-     "left": 0.02,
-     "right": 2.41,
-     "bottom": 2.38,
-     "top": 9.9,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[3.56, 5.29], [6.62, 8.58]],
-     "wall": ["#95908b", 9]
+     "type": "entry",
+     "left": 0.12,
+     "right": 1.879,
+     "bottom": 0.205,
+     "top": 2.35,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#29343c",
+     "door_kind": "gp"
+    },
+    {
+     "type": "shop",
+     "left": 1.987,
+     "right": 6.089,
+     "bottom": 0.049,
+     "top": 2.35,
+     "base": [0.225, "#26333d"],
+     "frame_color": "#253640",
+     "goods": "curtain"
     }
    ],
-   "street_level": [],
    "features": [
-    {"type": "fire_escape", "left": 1.19, "right": 5.09, "floors": [5.94], "color": "#c0bab7", "ladder_down": 0, "ladder_length": 0},
-    {"type": "cornice", "left": 0, "right": 6.36, "at": 10.05, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 6.36, "at": 10.05, "style": "sm", "size": 0.4, "color": "#243642"},
+    {
+     "type": "molding",
+     "at": 2.45,
+     "left": 0.0,
+     "right": 6.36,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#263942"
+    },
+    {"type": "fire_escape", "left": 1.771, "right": 5.819, "floors": [3.2, 6.85], "color": "#465055", "ladder_down": 0, "ladder_length": 0},
+    {
+     "type": "awning_traced",
+     "left": 0.03,
+     "right": 1.123,
+     "bottom": 2.05,
+     "top": 2.95,
+     "depth": 0.65,
+     "color": "#202e45",
+     "art": [],
+     "hanging_edge": 0
+    }
    ]
   }
  ]

@@ -24,41 +24,55 @@
    "set_back": -0.3,
    "sidewalk_level": 26.37,
    "height": 11.13,
-   "wall": {"material": "wood_siding", "color": "#c2b388"},
-   "trim_color": "#cab298",
-   "window_frame_color": "#b6b1c4",
-   "ground_floor": {"up_to": 4.31, "material": "paint", "color": "#a39976"},
-   "paint": [
-    {"left": -9, "right": 4.54, "bottom": -9, "top": 1.71, "color": "#404444"},
-    {"left": -9, "right": 4.54, "bottom": 1.71, "top": 4.31, "color": "#81785d"},
-    {"left": 4.54, "right": 999, "bottom": -9, "top": 3.71, "color": "#81785d"},
-    {"left": 4.54, "right": 999, "bottom": 3.71, "top": 4.31, "color": "#81785d"},
-    {"left": 1.61, "right": 4.54, "bottom": 4.31, "top": 10.03, "color": "#81785d"},
-    {"left": -9, "right": 1.61, "bottom": 4.31, "top": 7.12, "color": "#81785d"},
-    {"left": 4.54, "right": 999, "bottom": 4.41, "top": 10.03, "color": "#81785d"},
-    {"left": -9, "right": 1.21, "bottom": 7.12, "top": 8.52, "color": "#81785d"},
-    {"left": 1.61, "right": 4.64, "bottom": 10.03, "top": 99, "color": "#81785d"},
-    {"left": -9, "right": 1.61, "bottom": 8.52, "top": 99, "color": "#81785d"},
-    {"left": 4.54, "right": 999, "bottom": 4.31, "top": 4.41, "color": "#81785d"},
-    {"left": 1.21, "right": 1.61, "bottom": 7.12, "top": 8.52, "color": "#81785d"},
-    {"left": 4.64, "right": 999, "bottom": 10.03, "top": 99, "color": "#81785d"}
+   "wall": {"material": "stucco", "color": "#d6bf91"},
+   "trim_color": "#f0e8d6",
+   "window_frame_color": "#e5e1d7",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 0.93, "right": 1.99, "bottom": 5.45, "top": 7.45, "across": 2}, {"left": 0.93, "right": 1.99, "bottom": 8.85, "top": 10.85, "across": 2}],
+   "bays": [
+    {
+     "left": 2.919,
+     "right": 5.529,
+     "bottom": 4.45,
+     "top": 11.18,
+     "depth": 0.8,
+     "slant": 0.5,
+     "windows_across": 3,
+     "floors": [[5.7, 7.8]],
+     "reaches_roof": 1
+    }
    ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 2.52, "right": 3.56, "bottom": 5.16, "top": 6.84, "across": 1},
-    {"left": 4.47, "right": 4.83, "bottom": 5.16, "top": 6.84, "across": 1},
-    {"left": 5.18, "right": 5.65, "bottom": 5.16, "top": 7.17, "across": 2},
-    {"left": 0.1, "right": 0.6, "bottom": 5.45, "top": 6.84, "across": 3},
-    {"left": 2.52, "right": 3.56, "bottom": 7.96, "top": 9.66, "across": 1},
-    {"left": 4.47, "right": 4.83, "bottom": 8.56, "top": 9.88, "across": 1},
-    {"left": 5.18, "right": 5.65, "bottom": 8.56, "top": 10.43, "across": 2}
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 0.177,
+     "right": 2.035,
+     "bottom": 0.043,
+     "top": 3.5,
+     "arched": 1,
+     "recess": 1.0,
+     "trim_width": 0.16,
+     "steps": 3,
+     "door_color": "#3c4b42",
+     "door_kind": "gp"
+    },
+    {
+     "type": "shop",
+     "left": 2.079,
+     "right": 5.617,
+     "bottom": 0.142,
+     "top": 4.0,
+     "base": [0.439, "#45554a"],
+     "frame_color": "#36453f",
+     "door": [3.981, 4.954, 0.2, "g"],
+     "transom_height": 0.85,
+     "goods": "empty"
+    }
    ],
-   "bays": [],
-   "street_level": [{"type": "shop", "left": 2.58, "right": 5.63, "bottom": 0.18, "top": 2.19, "base": [0.19, "#252a23"], "frame_color": "#252a23", "goods": "dine"}],
    "features": [
-    {"type": "molding", "at": 4.46, "left": 0, "right": 5.75, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 5.75, "at": 11.25, "style": "cl", "size": 0.46},
-    {"type": "street_goods", "kind": "tables", "at": 2.58, "width": 3.05},
+    {"type": "cornice", "left": 0, "right": 5.75, "at": 11.18, "style": "sm", "size": 0.3, "color": "#b8a67e"},
+    {"type": "canopy", "left": 0.0, "right": 4.202, "height": 2.75, "thickness": 0.62, "depth": 1.65, "color": "#a6b981"},
+    {"type": "pipe", "at": 0.088, "bottom": 3.1, "top": 11.13, "color": "#8d8066"},
     {
      "type": "sign",
      "left": 2.58,
@@ -70,9 +84,7 @@
      "lines": [["North Beach Cantina", 0.5, 0.52, 0.6, "#f3efe4", 0]],
      "mount": "box",
      "thickness": 0.08
-    },
-    {"type": "street_goods", "kind": "tables", "at": 0.2, "width": 3.2},
-    {"type": "street_goods", "kind": "flowers", "at": 0.2, "width": 3.2}
+    }
    ]
   }
  ]

@@ -49,28 +49,58 @@
    "set_back": -0.3,
    "sidewalk_level": 37.7,
    "height": 5.13,
-   "wall": {"material": "stucco", "color": "#d0ccc1"},
-   "trim_color": "#dad6cb",
-   "window_frame_color": "#d0ccc1",
-   "paint": [
-    {"left": -9, "right": 7.12, "bottom": -9, "top": 1.92, "color": "#393836"},
-    {"left": 7.12, "right": 999, "bottom": -9, "top": 1.92, "color": "#4f5966"},
-    {"left": -9, "right": 2.51, "bottom": 1.92, "top": 99, "color": "#a9a49b"},
-    {"left": 10.83, "right": 999, "bottom": 1.92, "top": 99, "color": "#70777f"},
-    {"left": 7.12, "right": 10.83, "bottom": 1.92, "top": 99, "color": "#6d6d6c"},
-    {"left": 2.51, "right": 3.61, "bottom": 1.92, "top": 99, "color": "#6d6d6c"},
-    {"left": 4.21, "right": 7.12, "bottom": 1.92, "top": 99, "color": "#292832"},
-    {"left": 3.61, "right": 4.21, "bottom": 1.92, "top": 99, "color": "#923d45"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#84817d"},
+   "trim_color": "#777975",
+   "window_frame_color": "#272a29",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 2.53, "right": 5.69, "bottom": 0.16, "top": 2.85, "base": [0.51, "#bdbab1"], "frame_color": "#302f34", "goods": "dine"},
-    {"type": "shop", "left": 8.6, "right": 10.89, "bottom": 0.28, "top": 2.85, "base": [0.69, "#bdbab1"], "frame_color": "#272733", "goods": "dine"},
-    {"type": "door", "left": 11.19, "right": 11.81, "bottom": 0.29, "top": 2.63, "kind": "p", "color": "#33281f"}
+    {
+     "type": "shop",
+     "left": 0.574,
+     "right": 3.785,
+     "bottom": 0.064,
+     "top": 2.93,
+     "base": [1.124, "#55595b"],
+     "frame_color": "#292c2c",
+     "goods": "paper"
+    },
+    {
+     "type": "entry",
+     "left": 4.015,
+     "right": 5.736,
+     "bottom": 0.211,
+     "top": 2.88,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "door_color": "#252825",
+     "door_kind": "g"
+    },
+    {
+     "type": "shop",
+     "left": 5.965,
+     "right": 9.808,
+     "bottom": 0.24,
+     "top": 2.93,
+     "base": [0.963, "#5a5d5d"],
+     "frame_color": "#242929",
+     "goods": "paper"
+    },
+    {"type": "door", "left": 10.209, "right": 11.127, "bottom": 0.311, "top": 2.73, "kind": "p", "color": "#392e2b"},
+    {"type": "door", "left": 11.356, "right": 11.81, "bottom": 0.321, "top": 2.78, "kind": "p", "color": "#464e50"}
    ],
    "features": [
+    {
+     "type": "molding",
+     "at": 3.03,
+     "left": 0.0,
+     "right": 11.93,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#575958"
+    },
+    {"type": "cornice", "left": 0, "right": 11.93, "at": 5.18, "style": "cap", "size": 1},
     {
      "type": "awning",
      "left": 4.41,
@@ -82,7 +112,19 @@
      "text": "New Happy Chinese Restaurant",
      "options": {"c": "#f3f3f3"}
     },
-    {"type": "sign_traced", "mount": "box", "left": 4.54, "right": 7.17, "bottom": 3.02, "top": 3.3, "color": "#a92035", "art": "traced:0"}
+    {"type": "sign_traced", "mount": "box", "left": 4.54, "right": 7.17, "bottom": 3.02, "top": 3.3, "color": "#a92035", "art": "traced:0"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.803,
+     "right": 3.097,
+     "bottom": 3.68,
+     "top": 4.33,
+     "color": "#a33543",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
    ],
    "wall_ends": {"left": 0.3, "right": 11.932, "joins_left": 1, "joins_right": 0}
   }

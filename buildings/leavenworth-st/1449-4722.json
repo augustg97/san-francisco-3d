@@ -32,61 +32,57 @@
    "set_back": -0.3,
    "sidewalk_level": 88.81,
    "height": 13.58,
-   "wall": {"material": "wood_siding", "color": "#acaeac"},
-   "trim_color": "#9f988f",
-   "window_frame_color": "#5b5454",
-   "paint": [
-    {"left": -9, "right": 0.5, "bottom": -9, "top": 3.5, "color": "#bfb6a7"},
-    {"left": -9, "right": 0.5, "bottom": 3.5, "top": 4.6, "color": "#a2a3a0"},
-    {"left": 0.5, "right": 999, "bottom": -9, "top": 4.6, "color": "#bfb6a7"},
-    {"left": 6.08, "right": 999, "bottom": 6.39, "top": 9.29, "color": "#acaeac"},
-    {"left": 5.08, "right": 6.08, "bottom": 4.6, "top": 99, "color": "#acaeac"},
-    {"left": 6.08, "right": 999, "bottom": 4.6, "top": 6.39, "color": "#acaeac"},
-    {"left": 0.5, "right": 4.68, "bottom": 4.6, "top": 99, "color": "#acaeac"},
-    {"left": 6.08, "right": 999, "bottom": 11.59, "top": 99, "color": "#acaeac"},
-    {"left": 6.08, "right": 999, "bottom": 9.29, "top": 11.59, "color": "#acaeac"},
-    {"left": 4.68, "right": 5.08, "bottom": 4.6, "top": 99, "color": "#acaeac"},
-    {"left": -9, "right": 0.5, "bottom": 4.6, "top": 99, "color": "#acaeac"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#dad5c5", "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 7.4, "right": 8.38, "bottom": 1.0, "top": 2.16, "across": 1},
-    {"left": 10.31, "right": 11.16, "bottom": 3.46, "top": 5.21, "across": 2},
-    {"left": 10.31, "right": 11.16, "bottom": 9.58, "top": 11.27, "across": 2}
-   ],
+   "wall": {"material": "stucco", "color": "#e1d3b9"},
+   "trim_color": "#eee2ca",
+   "window_frame_color": "#51493f",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [],
    "bays": [
     {
-     "left": 0.79,
-     "right": 4.45,
-     "bottom": 3.91,
-     "top": 13.17,
-     "depth": 0.85,
+     "left": 1.329,
+     "right": 4.401,
+     "bottom": 4.7,
+     "top": 13.44,
+     "depth": 0.75,
      "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[4.9, 6.43], [7.65, 9.43], [10.71, 12.46]],
+     "windows_across": 3,
+     "floors": [[5.1, 6.65], [7.95, 9.8], [11.15, 12.85]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#c4b9a5", 9]
+     "wall": ["#e2d5bc", 9]
     },
     {
-     "left": 6.19,
-     "right": 9.48,
-     "bottom": 2.58,
-     "top": 13.17,
-     "depth": 0.85,
+     "left": 7.194,
+     "right": 10.267,
+     "bottom": 4.7,
+     "top": 13.44,
+     "depth": 0.75,
      "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[3.43, 5.1], [6.39, 8.2], [9.28, 11.25]],
+     "windows_across": 3,
+     "floors": [[5.1, 6.65], [7.95, 9.8], [11.15, 12.85]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#c4b9a5", 9]
+     "wall": ["#e2d5bc", 9]
     }
    ],
-   "street_level": [{"type": "garage", "left": 1.44, "right": 3.76, "bottom": 0.84, "top": 3.48, "color": "#d0c2b0"}],
+   "street_level": [
+    {"type": "garage", "left": 1.701, "right": 3.889, "bottom": 0.865, "top": 3.45, "color": "#d9cbb3"},
+    {
+     "type": "entry",
+     "left": 4.96,
+     "right": 6.636,
+     "bottom": 1.15,
+     "top": 3.55,
+     "arched": 1,
+     "recess": 0.5,
+     "trim_width": 0.16,
+     "door_color": "#514941",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 7.66, "right": 9.848, "bottom": 0.173, "top": 3.45, "color": "#d9cbb3"}
+   ],
    "features": [
-    {"type": "fire_escape", "left": 3.67, "right": 7.6, "floors": [4.7, 9.28], "color": "#7e705d", "ladder_down": 1, "ladder_length": 4.7},
-    {"type": "fire_escape", "left": -0.1, "right": 1.65, "floors": [4.7, 10.79], "color": "#ada69a", "ladder_down": 1, "ladder_length": 3.2},
-    {"type": "cornice", "left": 0, "right": 11.26, "at": 13.7, "style": "cl", "size": 0.32}
+    {"type": "cornice", "left": 0.538, "right": 11.26, "at": 13.63, "style": "cl", "size": 0.65, "color": "#e8dcc3"},
+    {"type": "fire_escape", "left": 3.843, "right": 7.753, "floors": [4.75, 7.45, 10.65], "color": "#e7dfcf", "ladder_down": 0, "ladder_length": 0},
+    {"type": "grooves", "left": 0.538, "right": 11.058, "bottom": 1.2, "top": 4.65, "spacing": 0.55, "kind": "h"}
    ]
   }
  ]

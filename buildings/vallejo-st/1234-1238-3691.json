@@ -13,31 +13,37 @@
    "set_back": -0.3,
    "sidewalk_level": 77.18,
    "height": 8.22,
-   "wall": {"material": "stucco", "color": "#cbcccb"},
-   "trim_color": "#d5d7d5",
-   "window_frame_color": "#b1afaa",
-   "paint": [
-    {"left": -9, "right": 1.7, "bottom": -9, "top": 4.6, "color": "#bbb8ae"},
-    {"left": 1.7, "right": 6.72, "bottom": -9, "top": 3.41, "color": "#bbb8ae"},
-    {"left": 1.7, "right": 6.72, "bottom": 3.41, "top": 4.11, "color": "#6c686b"},
-    {"left": 1.7, "right": 6.72, "bottom": 4.11, "top": 4.6, "color": "#bdbbb8"},
-    {"left": 6.72, "right": 999, "bottom": -9, "top": 4.6, "color": "#bbb8ae"},
-    {"left": -9, "right": 999, "bottom": 5.11, "top": 5.91, "color": "#584533"},
-    {"left": 0.9, "right": 999, "bottom": 4.6, "top": 5.11, "color": "#bdbbb8"},
-    {"left": -9, "right": 999, "bottom": 6.32, "top": 99, "color": "#bdbbb8"},
-    {"left": -9, "right": 999, "bottom": 5.91, "top": 6.32, "color": "#675547"},
-    {"left": -9, "right": 0.9, "bottom": 4.6, "top": 5.11, "color": "#bdbbb8"}
-   ],
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
+   "wall": {"material": "stucco", "color": "#d6bf9f"},
+   "trim_color": "#f1e9d9",
+   "window_frame_color": "#e4ded0",
+   "window_style": {"frame": 0, "kind": "sl", "recess": 0.13},
    "windows": [
-    {"left": 7.03, "right": 8.02, "bottom": 1.88, "top": 3.11, "across": 1},
-    {"left": 6.56, "right": 7.78, "bottom": 4.07, "top": 5.26, "across": 1},
-    {"left": 0.34, "right": 1.6, "bottom": 7.17, "top": 7.97, "across": 1},
-    {"left": 7.03, "right": 8.02, "bottom": 7.17, "top": 7.97, "across": 1}
+    {"left": 0.15, "right": 0.6, "bottom": 2.37, "top": 3.72, "across": 1},
+    {"left": 4.3, "right": 4.85, "bottom": 0.52, "top": 1.27, "across": 1},
+    {"left": 5.15, "right": 5.95, "bottom": 0.52, "top": 1.37, "across": 1}
    ],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 8.12, "at": 8.27, "style": "cap", "size": 1}]
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 1.45,
+     "right": 2.25,
+     "bottom": 1.07,
+     "top": 3.77,
+     "arched": 0,
+     "recess": 1.0,
+     "trim_width": 0.16,
+     "steps": 5,
+     "door_color": "#554237",
+     "door_kind": "w"
+    }
+   ],
+   "features": [
+    {"type": "balcony", "left": 4.65, "right": 8.12, "floor": 6.47, "depth": 1.4, "kind": "solid", "color": "#e2cdb1"},
+    {"type": "canopy", "left": 0.65, "right": 2.6, "height": 4.62, "thickness": 0.35, "depth": 1.05, "color": "#dfccb1"},
+    {"type": "wall_lamp", "at": 6.35, "height": 5.07, "color": "#665747"},
+    {"type": "cornice", "left": 0, "right": 8.12, "at": 8.27, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

@@ -37,39 +37,66 @@
    "set_back": -0.4,
    "sidewalk_level": 86.41,
    "height": 12.19,
-   "wall": {"material": "wood_siding", "color": "#9c9c9d"},
-   "trim_color": "#939f9e",
-   "window_frame_color": "#757c7b",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [],
+   "wall": {"material": "wood_siding", "color": "#b6b4b2"},
+   "trim_color": "#eceae6",
+   "window_frame_color": "#373d40",
+   "ground_floor": {"up_to": 1.84, "material": "stucco", "color": "#55565a"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 1.25, "right": 2.42, "bottom": 0.69, "top": 1.59, "across": 1, "arched": 1},
+    {"left": 0.55, "right": 2.85, "bottom": 2.59, "top": 4.44, "across": 2}
+   ],
    "bays": [
     {
-     "left": 0.07,
-     "right": 3.08,
-     "bottom": 5.8,
-     "top": 11.16,
-     "depth": 0.85,
-     "slant": 0.61,
-     "windows_across": 1,
-     "floors": [[6.3, 7.19], [8.2, 10.0]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.35,
+     "right": 3.25,
+     "bottom": 4.84,
+     "top": 11.09,
+     "depth": 0.7,
+     "slant": 0.62,
+     "windows_across": 3,
+     "floors": [[5.49, 7.37], [8.54, 10.39]]
     },
     {
-     "left": 3.51,
-     "right": 6.01,
-     "bottom": 5.04,
-     "top": 11.16,
-     "depth": 0.85,
-     "slant": 0.54,
-     "windows_across": 1,
-     "floors": [[5.54, 7.19], [8.2, 10.0]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 3.75,
+     "right": 6.55,
+     "bottom": 4.84,
+     "top": 11.09,
+     "depth": 0.7,
+     "slant": 0.62,
+     "windows_across": 3,
+     "floors": [[5.49, 7.37], [8.54, 10.39]]
     }
    ],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 6.97, "at": 12.31, "style": "cl", "size": 0.81}]
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 3.7,
+     "right": 6.2,
+     "bottom": 2.04,
+     "top": 4.69,
+     "arched": 0,
+     "recess": 0.95,
+     "trim_width": 0.16,
+     "steps": 7,
+     "door_color": "#40352d",
+     "door_kind": "gp"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 6.97, "at": 12.24, "style": "cl", "size": 1.15, "color": "#eeeae4"},
+    {
+     "type": "molding",
+     "at": 1.89,
+     "left": 0.0,
+     "right": 6.97,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#eae8e5"
+    },
+    {"type": "column", "at": 3.65, "bottom": 1.97, "top": 4.77, "thickness": 0.23, "color": "#eae8e5"},
+    {"type": "column", "at": 6.3, "bottom": 1.97, "top": 4.77, "thickness": 0.23, "color": "#eae8e5"},
+    {"type": "pipe", "at": 0.15, "bottom": 0.04, "top": 7.69, "color": "#898784"}
+   ]
   },
   {
    "front": "2670",

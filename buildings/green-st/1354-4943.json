@@ -18,16 +18,37 @@
    "set_back": -0.3,
    "sidewalk_level": 52.89,
    "height": 11.41,
-   "wall": {"material": "wood_siding", "color": "#646569"},
-   "trim_color": "#6c6d6f",
-   "window_frame_color": "#a4a5aa",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 1.97, "right": 4.28, "bottom": 7.51, "top": 9.79, "across": 2}, {"left": 6.25, "right": 7.6, "bottom": 7.51, "top": 9.79, "across": 1}],
+   "wall": {"material": "stucco", "color": "#878984"},
+   "trim_color": "#f1efe4",
+   "window_frame_color": "#dddeda",
+   "ground_floor": {"up_to": 3.06, "material": "paint", "color": "#817f74"},
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 0.75, "right": 3.53, "bottom": 4.06, "top": 6.21, "across": 3},
+    {"left": 1.02, "right": 3.21, "bottom": 7.41, "top": 9.51, "across": 2},
+    {"left": 5.51, "right": 6.74, "bottom": 7.41, "top": 9.51, "across": 1}
+   ],
    "bays": [],
-   "street_level": [],
+   "street_level": [{"type": "garage", "left": 3.101, "right": 7.539, "bottom": 1.446, "top": 3.486, "color": "#484841"}],
    "features": [
-    {"type": "molding", "at": 6.81, "left": 0, "right": 7.86, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 7.86, "at": 11.46, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 7.86, "at": 11.46, "style": "sm", "size": 0.45, "color": "#e4e2d9"},
+    {
+     "type": "molding",
+     "at": 3.06,
+     "left": 0.0,
+     "right": 7.86,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#aaa99b"
+    },
+    {"type": "canopy", "left": 1.176, "right": 7.86, "height": 2.96, "thickness": 0.25, "depth": 0.65, "color": "#858478"},
+    {
+     "type": "molding",
+     "at": 1.66,
+     "left": 3.048,
+     "right": 7.593,
+     "profile": [[0, 0], [0.05, 0.036], [0.07, 0.15], [0.12, 0.198], [0.14, 0.285], [0, 0.3]],
+     "color": "#d7d5c9"
+    }
    ]
   },
   {
@@ -37,29 +58,37 @@
    "set_back": -0.3,
    "sidewalk_level": 51.44,
    "height": 12.86,
-   "wall": {"material": "wood_siding", "color": "#646569"},
-   "trim_color": "#5b5f64",
-   "window_frame_color": "#4f5a69",
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#989a9f", "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 4.34, "right": 6.07, "bottom": 7.56, "top": 9.34, "across": 2}],
+   "wall": {"material": "wood_siding", "color": "#b2b3a5"},
+   "trim_color": "#eeeae0",
+   "window_frame_color": "#e6e6dc",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [],
    "bays": [
     {
-     "left": 0.02,
-     "right": 3.32,
-     "bottom": 4.04,
-     "top": 12.13,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 2,
-     "floors": [[6.96, 8.32], [9.23, 10.62]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.69,
+     "right": 3.79,
+     "bottom": 4.17,
+     "top": 11.97,
+     "depth": 0.7,
+     "slant": 0.7,
+     "windows_across": 3,
+     "floors": [[4.77, 6.22], [7.32, 8.87], [9.97, 11.57]]
+    },
+    {
+     "left": 4.19,
+     "right": 7.69,
+     "bottom": 4.17,
+     "top": 11.97,
+     "depth": 0.75,
+     "slant": 0.85,
+     "windows_across": 3,
+     "floors": [[4.77, 6.22], [7.32, 8.87], [9.97, 11.57]]
     }
    ],
-   "street_level": [],
+   "street_level": [{"type": "garage", "left": 2.09, "right": 5.09, "bottom": 0.316, "top": 2.468, "color": "#4c514c"}],
    "features": [
-    {"type": "fire_escape", "left": -0.1, "right": 0.99, "floors": [7.26], "color": "#5e6166", "ladder_down": 0, "ladder_length": 0},
-    {"type": "cornice", "left": 0, "right": 7.94, "at": 12.98, "style": "cl", "size": 0.57}
+    {"type": "cornice", "left": 0.69, "right": 7.94, "at": 12.91, "style": "cl", "size": 0.45, "color": "#e4e2d6"},
+    {"type": "fire_escape", "left": 0.94, "right": 4.09, "floors": [4.62, 7.17, 9.82], "color": "#343a36", "ladder_down": 0, "ladder_length": 0}
    ]
   }
  ]

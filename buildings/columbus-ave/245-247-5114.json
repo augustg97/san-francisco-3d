@@ -28,54 +28,122 @@
    "set_back": -0.3,
    "sidewalk_level": 18.25,
    "height": 10.37,
-   "wall": {"material": "wood_siding", "color": "#676461"},
-   "trim_color": "#8b7d67",
-   "window_frame_color": "#947d46",
-   "ground_floor": {"up_to": 3.1, "material": "paint", "color": "#b1abae"},
-   "paint": [
-    {"left": -9, "right": 3.71, "bottom": -9, "top": 3.1, "color": "#50525a"},
-    {"left": 3.71, "right": 4.61, "bottom": -9, "top": 3.1, "color": "#181517"},
-    {"left": 4.61, "right": 999, "bottom": -9, "top": 3.1, "color": "#181517"},
-    {"left": -9, "right": 3.71, "bottom": 3.1, "top": 3.42, "color": "#50525a"},
-    {"left": -9, "right": 2.7, "bottom": 5.53, "top": 6.84, "color": "#605149"},
-    {"left": -9, "right": 3.2, "bottom": 6.84, "top": 8.14, "color": "#6a4233"},
-    {"left": 3.71, "right": 4.61, "bottom": 3.1, "top": 3.42, "color": "#181517"},
-    {"left": 2.7, "right": 4.61, "bottom": 5.53, "top": 6.84, "color": "#6a4233"},
-    {"left": 3.2, "right": 999, "bottom": 6.84, "top": 8.14, "color": "#454d4d"},
-    {"left": 0.6, "right": 4.61, "bottom": 3.42, "top": 5.13, "color": "#a5927a"},
-    {"left": 0.6, "right": 4.61, "bottom": 5.13, "top": 5.53, "color": "#737975"},
-    {"left": 4.61, "right": 999, "bottom": 3.1, "top": 4.93, "color": "#a5927a"},
-    {"left": -9, "right": 999, "bottom": 8.14, "top": 99, "color": "#6a4233"},
-    {"left": 4.61, "right": 999, "bottom": 4.93, "top": 6.84, "color": "#6a4233"},
-    {"left": -9, "right": 0.6, "bottom": 3.42, "top": 4.83, "color": "#a5927a"},
-    {"left": -9, "right": 0.6, "bottom": 4.83, "top": 5.53, "color": "#737975"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#a17d4e", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#c18b63"},
+   "trim_color": "#f0d3aa",
+   "window_frame_color": "#eee1cc",
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
    "windows": [
-    {"left": 1.56, "right": 3.34, "bottom": 3.41, "top": 4.86, "across": 2},
-    {"left": 3.71, "right": 5.21, "bottom": 3.41, "top": 4.86, "across": 5},
-    {"left": 2.49, "right": 3.79, "bottom": 6.88, "top": 8.43, "across": 3}
+    {"left": 0.61, "right": 2.31, "bottom": 3.52, "top": 4.82, "across": 2},
+    {"left": 3.18, "right": 4.89, "bottom": 3.52, "top": 4.82, "across": 2},
+    {"left": 0.08, "right": 1.35, "bottom": 5.9, "top": 8.1, "across": 1},
+    {"left": 1.51, "right": 3.26, "bottom": 5.9, "top": 8.1, "across": 2},
+    {"left": 3.38, "right": 4.91, "bottom": 5.9, "top": 8.1, "across": 1}
    ],
    "bays": [],
    "street_level": [
+    {"type": "door", "left": 0.12, "right": 1.07, "bottom": 0.044, "top": 3.28, "kind": "p", "color": "#292829"},
     {
      "type": "shop",
-     "left": 0.12,
-     "right": 1.95,
-     "bottom": 0.06,
-     "top": 2.8,
-     "base": [0.16, "#1d1d1d"],
-     "frame_color": "#1d1d1d",
-     "goods": "grocery",
-     "blinds": 0.25
+     "left": 1.15,
+     "right": 4.04,
+     "bottom": 0.092,
+     "top": 3.12,
+     "base": [0.325, "#342a27"],
+     "frame_color": "#30282a",
+     "door": [2.71, 3.96, 0.65, "g"],
+     "transom_height": 0.54,
+     "goods": "rack"
+    },
+    {
+     "type": "entry",
+     "left": 4.11,
+     "right": 4.99,
+     "bottom": 0.243,
+     "top": 2.98,
+     "arched": 0,
+     "recess": 0.23,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#b51f2d",
+     "door_kind": "p"
     }
    ],
    "features": [
-    {"type": "molding", "at": 2.71, "left": 0, "right": 5.31, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 5.31, "at": 10.49, "style": "cl", "size": 0.56},
+    {"type": "patch", "left": 0.0, "right": 5.01, "bottom": 5.2, "top": 5.56, "color": "#493f37", "material": 9},
+    {"type": "patch", "left": 0.0, "right": 5.01, "bottom": 8.65, "top": 9.2, "color": "#39383a", "material": 9},
+    {"type": "cornice", "left": 0, "right": 5.31, "at": 10.42, "style": "cl", "size": 0.45, "color": "#eccda7"},
+    {
+     "type": "molding",
+     "at": 8.47,
+     "left": 0.0,
+     "right": 5.31,
+     "profile": [[0, 0], [0.05, 0.041], [0.07, 0.17], [0.12, 0.224], [0.14, 0.323], [0, 0.34]],
+     "color": "#edc18e"
+    },
+    {
+     "type": "molding",
+     "at": 5.72,
+     "left": 0.0,
+     "right": 5.31,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#f0d3ac"
+    },
+    {
+     "type": "molding",
+     "at": 5.03,
+     "left": 0.0,
+     "right": 5.31,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#e5b685"
+    },
+    {
+     "type": "molding",
+     "at": 3.34,
+     "left": 0.0,
+     "right": 5.31,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#eed3ae"
+    },
+    {"type": "panel", "left": 0.0, "right": 0.43, "bottom": 3.81, "top": 4.45, "color": "#734c36"},
+    {"type": "panel", "left": 2.45, "right": 3.03, "bottom": 3.81, "top": 4.45, "color": "#734c36"},
     {"type": "sign_traced", "mount": "box", "left": 2.39, "right": 4.71, "bottom": 1.62, "top": 2.59, "color": "#0c090b", "art": "traced:0"},
     {"type": "sign_traced", "mount": "box", "left": 2.21, "right": 5.27, "bottom": 3.45, "top": 4.12, "color": "#241b1a", "art": "traced:1"},
-    {"type": "sign_traced", "mount": "let", "left": 2.64, "right": 4.01, "bottom": 5.94, "top": 6.35, "color": "#3c1d1c", "art": "traced:2"}
+    {"type": "sign_traced", "mount": "let", "left": 2.64, "right": 4.01, "bottom": 5.94, "top": 6.35, "color": "#3c1d1c", "art": "traced:2"},
+    {
+     "type": "awning_traced",
+     "left": 0.03,
+     "right": 1.07,
+     "bottom": 2.72,
+     "top": 3.38,
+     "depth": 0.75,
+     "color": "#272628",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 0.04,
+     "right": 1.19,
+     "bottom": 7.58,
+     "top": 7.95,
+     "color": "#c18b63",
+     "art": "traced:3",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 0.04,
+     "right": 1.19,
+     "bottom": 6.46,
+     "top": 6.76,
+     "color": "#c18b63",
+     "art": "traced:4",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
    ]
   }
  ]

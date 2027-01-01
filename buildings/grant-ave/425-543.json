@@ -25,43 +25,50 @@
    "set_back": -0.3,
    "sidewalk_level": 26.29,
    "height": 6.81,
-   "wall": {"material": "wood_siding", "color": "#6e6a5b"},
-   "trim_color": "#746f60",
-   "window_frame_color": "#6e6a5b",
-   "ground_floor": {"up_to": 3.67, "material": "wood_siding", "color": "#b67c7b"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 2.8, "color": "#675d58"},
-    {"left": -9, "right": 999, "bottom": 2.8, "top": 3.67, "color": "#8d493f"},
-    {"left": -9, "right": 5.16, "bottom": 3.91, "top": 4.71, "color": "#6d6a64"},
-    {"left": 1.49, "right": 2.78, "bottom": 4.71, "top": 99, "color": "#7e5153"},
-    {"left": -9, "right": 1.09, "bottom": 4.71, "top": 99, "color": "#6d6a64"},
-    {"left": 3.57, "right": 4.57, "bottom": 4.71, "top": 99, "color": "#6d6a64"},
-    {"left": 2.78, "right": 3.57, "bottom": 4.71, "top": 99, "color": "#6d6a64"},
-    {"left": -9, "right": 999, "bottom": 3.67, "top": 3.91, "color": "#8d493f"},
-    {"left": 4.57, "right": 5.16, "bottom": 4.71, "top": 99, "color": "#6d6a64"},
-    {"left": 5.16, "right": 999, "bottom": 3.91, "top": 4.71, "color": "#6d6a64"},
-    {"left": 1.09, "right": 1.49, "bottom": 4.71, "top": 99, "color": "#6d6a64"},
-    {"left": 5.16, "right": 999, "bottom": 4.71, "top": 99, "color": "#6d6a64"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [],
+   "wall": {"material": "stucco", "color": "#ede1ce"},
+   "trim_color": "#f5ead6",
+   "window_frame_color": "#756658",
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 1.7, "right": 5.48, "bottom": 3.8, "top": 5.3, "across": 4}],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.12,
-     "right": 4.84,
+     "left": 0.4,
+     "right": 5.44,
      "bottom": 0.06,
-     "top": 3.02,
-     "base": [0.68, "#a06d6c"],
-     "door": [3.69, 4.71, 0.65, "g"],
-     "frame_color": "#1d1d1d",
-     "goods": "jewel",
-     "blinds": 0.25
+     "top": 3.45,
+     "base": [0.486, "#81715f"],
+     "frame_color": "#51443b",
+     "door": [3.9, 4.95, 0.5, "g"],
+     "transom_height": 0.55,
+     "goods": "gift"
     }
    ],
    "features": [
-    {"type": "cornice", "left": 0, "right": 5.56, "at": 6.86, "style": "cap", "size": 1},
+    {"type": "cornice", "left": 0, "right": 5.56, "at": 6.86, "style": "sm", "size": 0.3, "color": "#f4e9d7"},
+    {
+     "type": "molding",
+     "at": 5.65,
+     "left": 0.0,
+     "right": 5.56,
+     "profile": [[0, 0], [0.05, 0.016], [0.07, 0.065], [0.12, 0.086], [0.14, 0.123], [0, 0.13]],
+     "color": "#d2bea7"
+    },
+    {
+     "type": "molding",
+     "at": 3.55,
+     "left": 0.35,
+     "right": 5.56,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#d8c8b1"
+    },
+    {"type": "pilaster", "left": 0.0, "right": 0.4, "bottom": 0.6, "top": 6.76, "color": "#e8d9c4"},
+    {"type": "panel", "left": 0.65, "right": 5.56, "bottom": 5.8, "top": 6.55, "color": "#f0e4d1"},
+    {"type": "gable", "left": 1.95, "right": 5.56, "bottom": 6.79, "top": 8.05, "kind": "step", "color": "#eee0ca"},
+    {"type": "ornament", "at": 5.25, "height": 7.65, "size": 0.65, "kind": "round", "color": "#b79d80"},
+    {"type": "wall_lamp", "at": 0.55, "height": 6.15, "color": "#655347"},
+    {"type": "wall_lamp", "at": 0.55, "height": 5.15, "color": "#655347"},
     {
      "type": "awning_traced",
      "left": 0.008,
@@ -73,7 +80,28 @@
      "art": "traced:0",
      "hanging_edge": 0.096
     },
-    {"type": "sign_traced", "mount": "box", "left": 1.01, "right": 2.67, "bottom": 4.85, "top": 5.62, "color": "#68443c", "art": "traced:1"}
+    {"type": "sign_traced", "mount": "box", "left": 1.01, "right": 2.67, "bottom": 4.85, "top": 5.62, "color": "#68443c", "art": "traced:1"},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 3.65,
+     "right": 5.53,
+     "bottom": 5.9,
+     "top": 6.45,
+     "color": "#ede1ce",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "blade_sign",
+     "at": 0.1,
+     "bottom": 3.45,
+     "top": 6.8,
+     "width": 1.0,
+     "color": "#603c31",
+     "lines": [["VENEZIA", 0.5, 0.5, 0.077, "#e7c88f", 1]]
+    }
    ]
   }
  ]

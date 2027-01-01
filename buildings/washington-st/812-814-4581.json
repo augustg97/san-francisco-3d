@@ -25,24 +25,49 @@
    "set_back": -0.3,
    "sidewalk_level": 24.38,
    "height": 5.12,
-   "wall": {"material": "stucco", "color": "#968c82"},
-   "trim_color": "#9e9389",
-   "window_frame_color": "#968c82",
-   "paint": [
-    {"left": -9, "right": 5.46, "bottom": -9, "top": 3.07, "color": "#282b2e"},
-    {"left": 5.46, "right": 999, "bottom": -9, "top": 2.41, "color": "#423f3d"},
-    {"left": 5.46, "right": 999, "bottom": 2.41, "top": 3.07, "color": "#282b2e"},
-    {"left": 5.46, "right": 999, "bottom": 3.07, "top": 99, "color": "#594636"},
-    {"left": -9, "right": 5.46, "bottom": 3.07, "top": 99, "color": "#2b2424"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#b4a48d"},
+   "trim_color": "#554e45",
+   "window_frame_color": "#383737",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 0.84, "right": 4.4, "bottom": 0.23, "top": 3.35, "base": [0.71, "#807871"], "frame_color": "#1d1d1d", "goods": "grocery"}
+    {
+     "type": "entry",
+     "left": 0.12,
+     "right": 0.9,
+     "bottom": 0.559,
+     "top": 3.27,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "door_color": "#292522",
+     "door_kind": "w"
+    },
+    {"type": "garage", "left": 0.9, "right": 4.0, "bottom": 0.25, "top": 3.32, "color": "#666562", "kind": "roll"},
+    {
+     "type": "entry",
+     "left": 4.05,
+     "right": 4.95,
+     "bottom": 0.87,
+     "top": 3.32,
+     "arched": 0,
+     "recess": 1.1,
+     "trim_width": 0.16,
+     "steps": 6,
+     "door_color": "#655e51",
+     "door_kind": "w"
+    },
+    {"type": "garage", "left": 5.05, "right": 6.03, "bottom": 0.033, "top": 2.52, "color": "#7c7468", "kind": "roll"}
    ],
    "features": [
-    {"type": "fire_escape", "left": 1.13, "right": 3.82, "floors": [5.1], "color": "#9b9187", "ladder_down": 0, "ladder_length": 0},
+    {"type": "canopy", "left": 0.0, "right": 6.15, "height": 4.77, "thickness": 0.18, "depth": 1.5, "color": "#393632"},
+    {"type": "wall_lamp", "at": 0.85, "height": 4.47, "color": "#d4d1b8"},
+    {"type": "wall_lamp", "at": 1.85, "height": 4.47, "color": "#d4d1b8"},
+    {"type": "wall_lamp", "at": 2.85, "height": 4.47, "color": "#d4d1b8"},
+    {"type": "wall_lamp", "at": 3.85, "height": 4.47, "color": "#d4d1b8"},
+    {"type": "wall_lamp", "at": 4.85, "height": 4.47, "color": "#d4d1b8"},
+    {"type": "cornice", "left": 0, "right": 6.15, "at": 5.17, "style": "cap", "size": 1},
     {
      "type": "awning",
      "left": 0.006,
@@ -54,7 +79,6 @@
      "text": "Lan Lan Market",
      "options": {"c": "#e4ded8"}
     },
-    {"type": "cornice", "left": 0, "right": 6.15, "at": 5.17, "style": "cap", "size": 1},
     {
      "type": "awning_traced",
      "left": 0.308,

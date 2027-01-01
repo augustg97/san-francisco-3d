@@ -13,55 +13,68 @@
    "set_back": -0.3,
    "sidewalk_level": 23.95,
    "height": 13.85,
-   "wall": {"material": "wood_siding", "color": "#707c88"},
-   "trim_color": "#b5c2bf",
-   "window_frame_color": "#526a77",
-   "ground_floor": {"up_to": 3.35, "material": "wood_siding", "color": "#3d4c57"},
-   "paint": [
-    {"left": -9, "right": 0.6, "bottom": -9, "top": 3.35, "color": "#616364"},
-    {"left": 0.6, "right": 4.51, "bottom": -9, "top": 3.35, "color": "#4a5364"},
-    {"left": 4.51, "right": 999, "bottom": -9, "top": 3.35, "color": "#272937"},
-    {"left": 0.6, "right": 999, "bottom": 3.35, "top": 3.71, "color": "#272937"},
-    {"left": -9, "right": 0.6, "bottom": 3.35, "top": 99, "color": "#707c88"},
-    {"left": 0.6, "right": 999, "bottom": 6.52, "top": 8.93, "color": "#707c88"},
-    {"left": 0.6, "right": 999, "bottom": 6.02, "top": 6.52, "color": "#707c88"},
-    {"left": 0.6, "right": 999, "bottom": 9.74, "top": 12.04, "color": "#707c88"},
-    {"left": 0.6, "right": 5.21, "bottom": 8.93, "top": 9.74, "color": "#707c88"},
-    {"left": 0.6, "right": 999, "bottom": 12.04, "top": 99, "color": "#707c88"},
-    {"left": 0.6, "right": 999, "bottom": 3.71, "top": 6.02, "color": "#707c88"},
-    {"left": 5.21, "right": 999, "bottom": 8.93, "top": 9.74, "color": "#707c88"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#445969", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#424e59"},
+   "trim_color": "#73808a",
+   "window_frame_color": "#34414a",
+   "ground_floor": {"up_to": 3.4, "material": "paint", "color": "#343e48"},
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
    "windows": [],
    "bays": [
     {
-     "left": 0.62,
-     "right": 3.59,
-     "panel_color": "#354655",
-     "bottom": 3.61,
-     "top": 13.75,
-     "depth": 0.85,
-     "slant": 0.67,
-     "windows_across": 1,
-     "floors": [[4.11, 5.92], [7.26, 9.07], [10.42, 12.13]],
-     "wall": ["#202a38", 9]
+     "left": 0.35,
+     "right": 3.25,
+     "bottom": 3.55,
+     "top": 13.85,
+     "depth": 0.9,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[4.15, 6.05], [7.45, 9.35], [10.7, 12.6]],
+     "reaches_roof": 1,
+     "wall": ["#46535e", 9]
     },
     {
-     "left": 4.09,
-     "right": 7.69,
-     "bottom": 3.45,
-     "top": 13.75,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[4.11, 5.75], [7.26, 9.07], [10.42, 12.13]],
-     "wall": ["#202a38", 9]
+     "left": 4.45,
+     "right": 7.35,
+     "bottom": 3.55,
+     "top": 13.85,
+     "depth": 0.9,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[4.15, 6.05], [7.45, 9.35], [10.7, 12.6]],
+     "reaches_roof": 1,
+     "wall": ["#46535e", 9]
     }
    ],
-   "street_level": [{"type": "entry", "left": 1.35, "right": 3.24, "bottom": 0.08, "top": 2.36, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}],
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.8,
+     "right": 2.85,
+     "bottom": 0.067,
+     "top": 2.5,
+     "base": [0.177, "#702c2b"],
+     "frame_color": "#692927",
+     "door": [1.1, 2.65, 0.05, "g"],
+     "goods": "curtain"
+    },
+    {
+     "type": "entry",
+     "left": 3.05,
+     "right": 4.45,
+     "bottom": 0.128,
+     "top": 2.15,
+     "arched": 0,
+     "recess": 0.4,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#52606a",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 4.65, "right": 7.5, "bottom": 0.174, "top": 2.8, "color": "#28323c"}
+   ],
    "features": [
-    {"type": "fire_escape", "left": 2.66, "right": 5.25, "floors": [10.54], "color": "#a3afac", "ladder_down": 0, "ladder_length": 0},
-    {"type": "cornice", "left": 0, "right": 7.71, "at": 13.9, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 7.71, "at": 13.9, "style": "cl", "size": 0.35, "color": "#293540"},
+    {"type": "fire_escape", "left": 2.95, "right": 4.8, "floors": [3.55, 6.85, 10.05], "color": "#29343d", "ladder_down": 0, "ladder_length": 0}
    ]
   }
  ]

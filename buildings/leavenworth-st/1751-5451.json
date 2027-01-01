@@ -22,32 +22,44 @@
    "set_back": -0.3,
    "sidewalk_level": 76.66,
    "height": 7.14,
-   "wall": {"material": "stucco", "color": "#846849"},
-   "trim_color": "#3d332a",
-   "window_frame_color": "#836f57",
-   "paint": [
-    {"left": -9, "right": 2.9, "bottom": -9, "top": 2.31, "color": "#764435"},
-    {"left": -9, "right": 2.9, "bottom": 2.31, "top": 4.28, "color": "#97795a"},
-    {"left": 2.9, "right": 6.1, "bottom": -9, "top": 2.31, "color": "#764435"},
-    {"left": 2.9, "right": 6.1, "bottom": 2.31, "top": 3.22, "color": "#97795a"},
-    {"left": 2.9, "right": 6.1, "bottom": 3.22, "top": 4.28, "color": "#33302f"},
-    {"left": 6.1, "right": 999, "bottom": -9, "top": 4.28, "color": "#a1a2a0"},
-    {"left": -9, "right": 2.9, "bottom": 4.28, "top": 5.53, "color": "#97795a"},
-    {"left": 6.1, "right": 7.1, "bottom": 4.28, "top": 99, "color": "#a1a2a0"},
-    {"left": 2.9, "right": 6.1, "bottom": 5.23, "top": 99, "color": "#6a5a46"},
-    {"left": 7.1, "right": 999, "bottom": 4.28, "top": 99, "color": "#a1a2a0"},
-    {"left": 2.9, "right": 6.1, "bottom": 4.28, "top": 4.83, "color": "#333436"},
-    {"left": 2.9, "right": 6.1, "bottom": 4.83, "top": 5.23, "color": "#6a5a46"},
-    {"left": -9, "right": 2.9, "bottom": 5.53, "top": 99, "color": "#6a5a46"}
-   ],
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [{"left": 0.1, "right": 2.18, "bottom": 3.39, "top": 5.41, "across": 5}],
+   "wall": {"material": "stucco", "color": "#c5a477"},
+   "trim_color": "#814f39",
+   "window_frame_color": "#633f30",
+   "window_style": {"frame": 4, "kind": "sl", "recess": 0.13},
+   "windows": [{"left": 1.9, "right": 4.4, "bottom": 3.63, "top": 5.56, "across": 3}, {"left": 5.04, "right": 7.53, "bottom": 3.63, "top": 5.56, "across": 3}],
    "bays": [],
    "street_level": [
-    {"type": "door", "left": 4.71, "right": 5.82, "bottom": 0.27, "top": 2.34, "kind": "p", "color": "#33281f"},
-    {"type": "garage", "left": 1.48, "right": 4.48, "bottom": 0.08, "top": 2.27, "color": "#2f2727"}
+    {"type": "garage", "left": 1.134, "right": 3.684, "bottom": 0.092, "top": 2.06, "color": "#90523b"},
+    {"type": "garage", "left": 3.954, "right": 6.495, "bottom": 0.216, "top": 2.191, "color": "#90523b"},
+    {
+     "type": "entry",
+     "left": 6.9,
+     "right": 8.18,
+     "bottom": 0.381,
+     "top": 2.351,
+     "arched": 0,
+     "recess": 1.05,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#57392c",
+     "door_kind": "w"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 8.3, "at": 7.26, "style": "cl", "size": 0.95}]
+   "features": [
+    {"type": "cornice", "left": 0.999, "right": 8.3, "at": 7.19, "style": "cap", "size": 0.48, "color": "#704332"},
+    {
+     "type": "molding",
+     "at": 6.61,
+     "left": 0.999,
+     "right": 8.3,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#906044"
+    },
+    {"type": "canopy", "left": 1.044, "right": 3.774, "height": 2.13, "thickness": 0.15, "depth": 0.32, "color": "#814f39"},
+    {"type": "canopy", "left": 3.864, "right": 6.603, "height": 2.13, "thickness": 0.15, "depth": 0.32, "color": "#814f39"},
+    {"type": "canopy", "left": 6.792, "right": 8.3, "height": 2.4, "thickness": 0.14, "depth": 0.35, "color": "#814f39"},
+    {"type": "wall_lamp", "at": 6.702, "height": 1.73, "color": "#493e32"}
+   ]
   }
  ]
 }

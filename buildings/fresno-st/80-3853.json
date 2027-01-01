@@ -17,10 +17,10 @@
    "set_back": -0.3,
    "sidewalk_level": 28.32,
    "height": 12.9,
-   "wall": {"material": "wood_siding", "color": "#a6a09c"},
-   "trim_color": "#b9b9b2",
-   "window_frame_color": "#828692",
-   "ground_floor": {"up_to": 4.493, "material": "paint", "color": "#8f8781"},
+   "wall": {"material": "wood_siding", "color": "#c2b7a5"},
+   "trim_color": "#e4ded0",
+   "window_frame_color": "#deddd3",
+   "ground_floor": {"up_to": 4.493, "material": "paint", "color": "#493a36"},
    "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#a6a9a9", "kind": "dh", "recess": 0.13},
    "windows": [
     {"left": 0.48, "right": 1.32, "bottom": 6.95, "top": 8.79, "across": 1},
@@ -66,43 +66,56 @@
    "set_back": -0.3,
    "sidewalk_level": 31.68,
    "height": 9.22,
-   "wall": {"material": "wood_siding", "color": "#a6a09c"},
-   "trim_color": "#b9b9b2",
-   "window_frame_color": "#828692",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#9f958c"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 7.52, "color": "#9f958c"},
-    {"left": -9, "right": 999, "bottom": 7.52, "top": 7.92, "color": "#9f958c"},
-    {"left": -9, "right": 999, "bottom": 7.92, "top": 99, "color": "#9f958c"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#b8bbbb", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#c2b7a5"},
+   "trim_color": "#e4ded0",
+   "window_frame_color": "#deddd3",
+   "ground_floor": {"up_to": 2.28, "material": "stucco", "color": "#a39b8c"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 3.38, "right": 4.13, "bottom": 1.09, "top": 2.02, "across": 1},
-    {"left": 5.11, "right": 5.99, "bottom": 0.88, "top": 2.02, "across": 1},
-    {"left": 1.12, "right": 2.44, "bottom": 1.45, "top": 2.02, "across": 1},
-    {"left": 0.22, "right": 1.04, "bottom": 3.11, "top": 4.71, "across": 1},
-    {"left": 1.25, "right": 2.12, "bottom": 3.11, "top": 4.71, "across": 1},
-    {"left": 3.68, "right": 4.46, "bottom": 3.11, "top": 4.71, "across": 1},
-    {"left": 4.74, "right": 5.63, "bottom": 3.11, "top": 4.71, "across": 1},
-    {"left": 3.68, "right": 4.46, "bottom": 6.08, "top": 7.54, "across": 1},
-    {"left": 4.74, "right": 5.63, "bottom": 6.08, "top": 7.54, "across": 1}
+    {"left": 0.68, "right": 2.56, "bottom": 2.98, "top": 4.53, "across": 2},
+    {"left": 3.92, "right": 5.58, "bottom": 2.98, "top": 4.53, "across": 2},
+    {"left": 3.92, "right": 5.58, "bottom": 5.88, "top": 7.43, "across": 2},
+    {"left": 1.41, "right": 2.81, "bottom": 1.08, "top": 1.98, "across": 2},
+    {"left": 3.71, "right": 4.3, "bottom": 0.98, "top": 1.98, "across": 1},
+    {"left": 5.15, "right": 5.83, "bottom": 0.98, "top": 1.98, "across": 1}
    ],
    "bays": [
     {
-     "left": 0.02,
-     "right": 2.43,
-     "bottom": 4.83,
-     "top": 8.21,
-     "depth": 0.85,
-     "slant": 0.4,
-     "windows_across": 1,
-     "floors": [[5.82, 7.16]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.341,
+     "right": 2.726,
+     "bottom": 4.98,
+     "top": 7.98,
+     "depth": 0.65,
+     "slant": 0.5,
+     "windows_across": 3,
+     "floors": [[6.03, 7.63]],
+     "wall": ["#c8bdab", 9]
     }
    ],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 7.24, "at": 9.34, "style": "cl", "size": 0.8}]
+   "street_level": [{"type": "door", "left": 6.644, "right": 7.12, "bottom": 0.53, "top": 4.53, "kind": "p", "color": "#292b28"}],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 7.24, "at": 9.27, "style": "cl", "size": 0.65, "color": "#ded6c6"},
+    {
+     "type": "molding",
+     "at": 2.33,
+     "left": 0.0,
+     "right": 7.24,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#ded8cb"
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 6.303,
+     "right": 7.155,
+     "bottom": 1.78,
+     "top": 2.03,
+     "color": "#853c2d",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   },
   {
    "front": "12437",

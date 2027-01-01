@@ -17,40 +17,52 @@
    "set_back": -0.3,
    "sidewalk_level": 48.51,
    "height": 5.59,
-   "wall": {"material": "stucco", "color": "#6f6f68"},
-   "trim_color": "#c4ac9d",
-   "window_frame_color": "#6f6f68",
-   "paint": [
-    {"left": -9, "right": 4.08, "bottom": -9, "top": 3.35, "color": "#0c0f15"},
-    {"left": 4.08, "right": 4.88, "bottom": -9, "top": 3.35, "color": "#6d6161"},
-    {"left": 4.88, "right": 999, "bottom": -9, "top": 3.35, "color": "#263a45"},
-    {"left": -9, "right": 3.48, "bottom": 3.35, "top": 3.69, "color": "#0c0f15"},
-    {"left": 3.48, "right": 4.08, "bottom": 3.35, "top": 3.69, "color": "#262e30"},
-    {"left": 4.08, "right": 4.48, "bottom": 3.35, "top": 3.69, "color": "#6d6161"},
-    {"left": -9, "right": 999, "bottom": 3.69, "top": 99, "color": "#6d6161"},
-    {"left": 4.48, "right": 4.88, "bottom": 3.35, "top": 3.69, "color": "#6d6161"},
-    {"left": 4.88, "right": 999, "bottom": 3.35, "top": 3.69, "color": "#262e30"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#d7b8a3"},
+   "trim_color": "#eed4bd",
+   "window_frame_color": "#253a38",
+   "ground_floor": {"up_to": 3.56, "material": "paint", "color": "#254544"},
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 0.12, "right": 2.88, "bottom": 0.64, "top": 3.42, "base": [0.22, "#59584f"], "frame_color": "#59584f", "goods": "dine"},
     {
      "type": "shop",
-     "left": 5.04,
-     "right": 10.33,
-     "bottom": 0.08,
-     "top": 3.63,
-     "base": [1.24, "#5b5b56"],
-     "door": [5.14, 6.16, 0.65, "g"],
-     "frame_color": "#443b34",
-     "transom_height": 0.95,
+     "left": 0.574,
+     "right": 3.346,
+     "bottom": 0.599,
+     "top": 3.51,
+     "base": [0.748, "#b9ad92"],
+     "frame_color": "#233c38",
+     "goods": "dine"
+    },
+    {
+     "type": "entry",
+     "left": 3.394,
+     "right": 5.353,
+     "bottom": 0.464,
+     "top": 3.51,
+     "arched": 0,
+     "recess": 0.75,
+     "trim_width": 0.16,
+     "door_color": "#293937",
+     "door_kind": "g"
+    },
+    {"type": "door", "left": 5.64, "right": 7.313, "bottom": 0.324, "top": 3.51, "kind": "p", "color": "#252d2b"},
+    {
+     "type": "shop",
+     "left": 7.361,
+     "right": 10.42,
+     "bottom": 0.059,
+     "top": 3.51,
+     "base": [0.767, "#b9ad92"],
+     "frame_color": "#233c38",
      "goods": "dine"
     }
    ],
    "features": [
-    {"type": "cornice", "left": 0, "right": 10.85, "at": 5.71, "style": "cl", "size": 0.84},
+    {"type": "cornice", "left": 0, "right": 10.85, "at": 5.64, "style": "cl", "size": 0.65, "color": "#cb9e81"},
+    {"type": "pilaster", "left": 0.048, "right": 0.43, "bottom": 0.81, "top": 5.54, "color": "#debda4"},
+    {"type": "pilaster", "left": 10.468, "right": 10.802, "bottom": 0.81, "top": 5.54, "color": "#debda4"},
     {
      "type": "awning_traced",
      "left": 1.058,
@@ -72,6 +84,30 @@
      "color": "#a0998e",
      "art": "traced:1",
      "hanging_edge": 0.248
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 6.405,
+     "right": 8.795,
+     "bottom": 3.66,
+     "top": 4.06,
+     "color": "#d7b8a3",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 9.416,
+     "right": 10.037,
+     "bottom": 4.03,
+     "top": 4.26,
+     "color": "#d7b8a3",
+     "art": "traced:3",
+     "stands_out": 0.1,
+     "thickness": 0.08
     }
    ]
   }

@@ -40,18 +40,50 @@
    "set_back": -0.3,
    "sidewalk_level": 28.91,
    "height": 7.3,
-   "wall": {"material": "stucco", "color": "#dabd9a"},
-   "trim_color": "#e6c7a2",
-   "window_frame_color": "#dabd9a",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#70afd1"},
+   "trim_color": "#e6e3d6",
+   "window_frame_color": "#393b39",
+   "ground_floor": {"up_to": 3.12, "material": "paint", "color": "#77736b"},
+   "window_style": {"frame": 1, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 0.23, "right": 3.36, "bottom": 0.06, "top": 2.55, "base": [0.31, "#1d1d1d"], "frame_color": "#1d1d1d", "goods": "dine"},
-    {"type": "shop", "left": 4.77, "right": 7.9, "bottom": 0.15, "top": 2.57, "base": [0.2, "#1d1d1f"], "frame_color": "#1d1d1f", "goods": "jewel"}
+    {
+     "type": "shop",
+     "left": 0.12,
+     "right": 3.853,
+     "bottom": 0.05,
+     "top": 2.77,
+     "base": [0.889, "#51443a"],
+     "frame_color": "#332e29",
+     "door": [3.047, 3.808, 0.5, "g"],
+     "transom_height": 0.4,
+     "goods": "dine"
+    },
+    {
+     "type": "shop",
+     "left": 3.943,
+     "right": 7.886,
+     "bottom": 0.131,
+     "top": 2.82,
+     "base": [0.878, "#77736b"],
+     "frame_color": "#333533",
+     "door": [4.839, 5.869, 0.55, "g"],
+     "transom_height": 0.35,
+     "goods": "jewel"
+    }
    ],
    "features": [
-    {"type": "cornice", "left": 0, "right": 8.02, "at": 7.35, "style": "cap", "size": 1},
+    {"type": "cornice", "left": 0, "right": 8.02, "at": 7.35, "style": "cl", "size": 0.45, "color": "#e3e0d2"},
+    {
+     "type": "molding",
+     "at": 4.97,
+     "left": 0.0,
+     "right": 8.02,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#d6d4ca"
+    },
+    {"type": "canopy", "left": 3.898, "right": 7.93, "height": 3.02, "thickness": 0.35, "depth": 0.65, "color": "#555552"},
     {
      "type": "awning_traced",
      "left": 4.148,

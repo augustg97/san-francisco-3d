@@ -17,30 +17,45 @@
    "set_back": -0.3,
    "sidewalk_level": 46.92,
    "height": 11.48,
-   "wall": {"material": "wood_siding", "color": "#aaa9a8"},
-   "trim_color": "#b0aca8",
-   "window_frame_color": "#9a9c9a",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#c6bdb6"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 99, "color": "#c6bdb6"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#878789", "kind": "dh", "recess": 0.1},
-   "windows": [{"left": 0.1, "right": 1.48, "bottom": 0.42, "top": 1.6, "across": 3}, {"left": 0.1, "right": 1.48, "bottom": 2.44, "top": 4.21, "across": 2}],
+   "wall": {"material": "wood_siding", "color": "#a2a39f"},
+   "trim_color": "#555b60",
+   "window_frame_color": "#e1e3df",
+   "ground_floor": {"up_to": 3.35, "material": "stucco", "color": "#92938f"},
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
+   "windows": [{"left": 1.45, "right": 4.08, "bottom": 8.65, "top": 10.05, "across": 3}],
    "bays": [
-    {"left": 0.02, "right": 1.45, "bottom": 4.33, "top": 8.27, "depth": 0.85, "slant": 0.5, "windows_across": 1, "floors": [[5.18, 6.81]]},
     {
-     "left": 1.54,
-     "right": 5.35,
-     "bottom": 2.33,
-     "top": 11.38,
-     "depth": 0.85,
-     "slant": 0.37,
+     "left": 0.106,
+     "right": 4.136,
+     "bottom": 3.4,
+     "top": 8.25,
+     "depth": 0.75,
+     "slant": 0.65,
      "windows_across": 4,
-     "floors": [[3.52, 5.08], [6.11, 7.74], [8.32, 9.71]]
+     "floors": [[3.65, 5.2], [6.4, 8.0]]
     }
    ],
-   "street_level": [{"type": "garage", "left": 2.09, "right": 5.09, "bottom": 0.04, "top": 2.43, "color": "#696764"}],
-   "features": [{"type": "cornice", "left": 0, "right": 5.72, "at": 11.53, "style": "cap", "size": 1}]
+   "street_level": [
+    {"type": "garage", "left": 0.623, "right": 3.826, "bottom": 0.149, "top": 2.4, "color": "#a4a5a0"},
+    {
+     "type": "entry",
+     "left": 4.343,
+     "right": 5.6,
+     "bottom": 0.043,
+     "top": 2.55,
+     "arched": 1,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#654837",
+     "door_kind": "w"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 5.72, "at": 11.53, "style": "cap", "size": 0.3, "color": "#888b89"},
+    {"type": "balcony", "left": 0.054, "right": 4.24, "floor": 8.35, "depth": 0.85, "kind": "bars", "color": "#555b60"},
+    {"type": "wall_lamp", "at": 1.811, "height": 3.05, "color": "#494b49"}
+   ]
   }
  ]
 }

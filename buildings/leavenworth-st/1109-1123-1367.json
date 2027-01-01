@@ -30,31 +30,50 @@
    "set_back": -0.1,
    "sidewalk_level": 85.67,
    "height": 12.23,
-   "wall": {"material": "wood_siding", "color": "#8c99a5"},
-   "trim_color": "#bbc7ce",
-   "window_frame_color": "#636c72",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#909599"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 99, "color": "#909599"}
+   "wall": {"material": "wood_siding", "color": "#a4adb5"},
+   "trim_color": "#e0e3e3",
+   "window_frame_color": "#e0e3e1",
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 1.15, "right": 1.62, "bottom": 1.96, "top": 3.31, "across": 1},
+    {"left": 1.75, "right": 2.83, "bottom": 1.96, "top": 3.81, "across": 1, "arched": 1},
+    {"left": 2.96, "right": 3.43, "bottom": 1.96, "top": 3.31, "across": 1}
    ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#bbc7ce", "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.37, "right": 1.41, "bottom": 2.03, "top": 3.74, "across": 1}, {"left": 1.61, "right": 2.16, "bottom": 2.03, "top": 3.26, "across": 1}],
    "bays": [
     {
-     "left": 0.02,
-     "right": 2.43,
-     "bottom": 3.86,
-     "top": 11.9,
-     "depth": 0.85,
-     "slant": 0.57,
-     "windows_across": 1,
-     "floors": [[5.13, 6.97], [8.23, 10.08], [10.94, 11.8]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 1.0,
+     "right": 3.68,
+     "bottom": 4.56,
+     "top": 11.76,
+     "depth": 0.65,
+     "slant": 0.62,
+     "windows_across": 3,
+     "floors": [[5.21, 7.21], [8.61, 10.61]],
+     "reaches_roof": 1
     }
    ],
    "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 3.72, "at": 12.35, "style": "cl", "size": 1.24}]
+   "features": [
+    {"type": "cornice", "left": 1.0, "right": 3.72, "at": 12.28, "style": "cl", "size": 0.85, "color": "#535b60"},
+    {
+     "type": "molding",
+     "at": 1.41,
+     "left": 1.0,
+     "right": 3.72,
+     "profile": [[0, 0], [0.05, 0.02], [0.07, 0.085], [0.12, 0.112], [0.14, 0.162], [0, 0.17]],
+     "color": "#dce0e2"
+    },
+    {
+     "type": "molding",
+     "at": 1.86,
+     "left": 1.0,
+     "right": 3.65,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#e0e3e3"
+    },
+    {"type": "ornament", "at": 2.29, "height": 7.68, "size": 0.48, "kind": "swag", "color": "#dce0e2"},
+    {"type": "grooves", "left": 1.0, "right": 3.72, "bottom": 0.0, "top": 1.31, "spacing": 0.33, "kind": "hv"}
+   ]
   }
  ]
 }

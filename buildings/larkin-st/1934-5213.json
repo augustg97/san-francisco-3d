@@ -16,24 +16,31 @@
    "set_back": 0.0,
    "sidewalk_level": 54.08,
    "height": 6.42,
-   "wall": {"material": "wood_siding", "color": "#395a71"},
-   "trim_color": "#72808c",
-   "window_frame_color": "#404a55",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.85, "color": "#657382"},
-    {"left": 1.0, "right": 7.2, "bottom": 3.85, "top": 99, "color": "#354d5e"},
-    {"left": -9, "right": 1.0, "bottom": 3.85, "top": 99, "color": "#666a6d"},
-    {"left": 7.2, "right": 999, "bottom": 3.85, "top": 99, "color": "#354d5e"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#72808c", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#34536b"},
+   "trim_color": "#d0d1cc",
+   "window_frame_color": "#20272b",
+   "ground_floor": {"up_to": 2.75, "material": "stucco", "color": "#b1b7bd"},
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
    "windows": [
-    {"left": 4.29, "right": 4.87, "bottom": 1.71, "top": 2.34, "across": 1},
-    {"left": 1.76, "right": 3.4, "bottom": 3.2, "top": 4.63, "across": 3},
-    {"left": 4.89, "right": 6.51, "bottom": 3.2, "top": 4.63, "across": 3}
+    {"left": 1.02, "right": 2.89, "bottom": 3.1, "top": 4.55, "across": 3},
+    {"left": 4.65, "right": 6.52, "bottom": 3.1, "top": 4.55, "across": 3},
+    {"left": 3.86, "right": 4.54, "bottom": 1.55, "top": 2.15, "across": 1}
    ],
    "bays": [],
-   "street_level": [{"type": "garage", "left": 1.28, "right": 3.48, "bottom": 0.1, "top": 2.36, "color": "#8b98a4"}],
+   "street_level": [{"type": "garage", "left": 0.397, "right": 2.893, "bottom": 0.054, "top": 2.2, "color": "#304d63"}],
    "features": [
+    {"type": "cornice", "left": 0, "right": 7.6, "at": 6.47, "style": "cap", "size": 0.3, "color": "#c1c4c2"},
+    {
+     "type": "molding",
+     "at": 2.75,
+     "left": 0.0,
+     "right": 7.6,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#d0d1cc"
+    },
+    {"type": "pilaster", "left": 0.0, "right": 0.17, "bottom": 2.75, "top": 5.95, "color": "#b9bcba"},
+    {"type": "pilaster", "left": 7.43, "right": 7.6, "bottom": 2.75, "top": 5.95, "color": "#b9bcba"},
+    {"type": "pipe", "at": 0.113, "bottom": 0.05, "top": 5.9, "color": "#a6aaa8"},
     {
      "type": "awning",
      "left": 1.385,
@@ -44,8 +51,7 @@
      "color": "#2e323d",
      "text": "",
      "options": {"c": "#e1d6c5"}
-    },
-    {"type": "cornice", "left": 0, "right": 7.6, "at": 6.47, "style": "cap", "size": 1}
+    }
    ]
   }
  ]

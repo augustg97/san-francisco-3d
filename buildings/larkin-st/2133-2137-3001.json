@@ -16,30 +16,54 @@
    "set_back": -0.3,
    "sidewalk_level": 57.9,
    "height": 11.8,
-   "wall": {"material": "wood_siding", "color": "#a1a5aa"},
-   "trim_color": "#a4a3a8",
-   "window_frame_color": "#646567",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#a0a1a0"},
-    {"left": 0.6, "right": 999, "bottom": 4.6, "top": 99, "color": "#a0a1a0"},
-    {"left": -9, "right": 0.6, "bottom": 4.6, "top": 5.1, "color": "#7d7b79"},
-    {"left": -9, "right": 0.6, "bottom": 5.1, "top": 8.0, "color": "#a0a1a0"},
-    {"left": -9, "right": 0.6, "bottom": 8.0, "top": 99, "color": "#a0a1a0"}
-   ],
+   "wall": {"material": "stucco", "color": "#d5d7d9"},
+   "trim_color": "#e6e5e2",
+   "window_frame_color": "#34363c",
+   "ground_floor": {"up_to": 3.06, "material": "stucco", "color": "#88888b"},
    "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 1.13, "right": 2.58, "bottom": 3.05, "top": 5.07, "across": 1},
-    {"left": 4.03, "right": 5.48, "bottom": 4.8, "top": 6.93, "across": 1},
-    {"left": 1.13, "right": 2.58, "bottom": 6.37, "top": 8.45, "across": 1},
-    {"left": 4.03, "right": 5.48, "bottom": 8.35, "top": 10.47, "across": 1},
-    {"left": 1.13, "right": 2.58, "bottom": 9.74, "top": 11.55, "across": 1}
+    {"left": 1.1, "right": 2.4, "bottom": 3.06, "top": 4.91, "across": 1},
+    {"left": 1.1, "right": 2.4, "bottom": 6.26, "top": 8.21, "across": 1},
+    {"left": 1.1, "right": 2.4, "bottom": 9.51, "top": 11.46, "across": 1},
+    {"left": 4.0, "right": 5.3, "bottom": 4.76, "top": 6.71, "across": 1},
+    {"left": 4.0, "right": 5.3, "bottom": 8.11, "top": 10.06, "across": 1},
+    {"left": 6.9, "right": 7.32, "bottom": 3.06, "top": 4.91, "across": 1},
+    {"left": 6.9, "right": 7.32, "bottom": 6.26, "top": 8.21, "across": 1},
+    {"left": 6.9, "right": 7.32, "bottom": 9.51, "top": 11.46, "across": 1}
    ],
    "bays": [],
    "street_level": [
-    {"type": "entry", "left": 3.93, "right": 6.05, "bottom": 0.37, "top": 3.07, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9},
-    {"type": "garage", "left": 0.75, "right": 3.27, "bottom": 0.05, "top": 2.18, "color": "#383a3b"}
+    {"type": "garage", "left": 0.75, "right": 3.1, "bottom": 0.071, "top": 2.11, "color": "#77777a"},
+    {
+     "type": "entry",
+     "left": 3.85,
+     "right": 5.85,
+     "bottom": 0.321,
+     "top": 3.01,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "steps": 3,
+     "door_color": "#423630",
+     "door_kind": "gp"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.4, "at": 11.92, "style": "cl", "size": 0.95}]
+   "features": [
+    {
+     "type": "molding",
+     "at": 3.06,
+     "left": 0.0,
+     "right": 7.4,
+     "profile": [[0, 0], [0.05, 0.011], [0.07, 0.045], [0.12, 0.059], [0.14, 0.085], [0, 0.09]],
+     "color": "#dddcd9"
+    },
+    {"type": "balcony", "left": 3.95, "right": 5.4, "floor": 4.76, "depth": 0.3, "kind": "bars", "color": "#454549"},
+    {"type": "balcony", "left": 3.95, "right": 5.4, "floor": 8.11, "depth": 0.3, "kind": "bars", "color": "#454549"},
+    {"type": "balcony", "left": 1.05, "right": 2.45, "floor": 6.26, "depth": 0.3, "kind": "bars", "color": "#454549"},
+    {"type": "balcony", "left": 1.05, "right": 2.45, "floor": 9.51, "depth": 0.3, "kind": "bars", "color": "#454549"},
+    {"type": "pipe", "at": 0.2, "bottom": 0.0, "top": 11.8, "color": "#797a7b"},
+    {"type": "cornice", "left": 0, "right": 7.4, "at": 11.85, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

@@ -29,32 +29,41 @@
    "set_back": -0.2,
    "sidewalk_level": 83.79,
    "height": 12.61,
-   "wall": {"material": "wood_siding", "color": "#707f7e"},
-   "trim_color": "#7b9098",
-   "window_frame_color": "#d0d6dc",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#4a6c74"},
-    {"left": -9, "right": 1.89, "bottom": 4.6, "top": 99, "color": "#707f7e"},
-    {"left": 1.89, "right": 3.87, "bottom": 4.6, "top": 8.91, "color": "#707f7e"},
-    {"left": 1.89, "right": 999, "bottom": 8.91, "top": 99, "color": "#707f7e"},
-    {"left": 3.87, "right": 999, "bottom": 4.6, "top": 8.91, "color": "#707f7e"}
-   ],
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
+   "wall": {"material": "wood_siding", "color": "#879da9"},
+   "trim_color": "#e2e5e4",
+   "window_frame_color": "#e4e6e5",
+   "window_style": {"frame": 3, "kind": "grid", "recess": 0.13},
    "windows": [],
    "bays": [
     {
-     "left": 1.15,
-     "right": 4.85,
-     "bottom": 3.01,
-     "top": 12.51,
+     "left": 0.04,
+     "right": 4.447,
+     "bottom": 3.85,
+     "top": 12.59,
      "depth": 0.85,
-     "slant": 0.45,
-     "windows_across": 2,
-     "floors": [[3.71, 5.46], [6.67, 8.42], [9.22, 11.0]],
-     "wall": ["#4c6e78", 9]
+     "slant": 0.95,
+     "windows_across": 5,
+     "floors": [[4.25, 6.55], [7.65, 9.95], [10.75, 12.35]],
+     "reaches_roof": 1
     }
    ],
-   "street_level": [],
+   "street_level": [
+    {"type": "garage", "left": 0.12, "right": 0.462, "bottom": 0.038, "top": 2.2, "color": "#66747a", "kind": "roll"},
+    {
+     "type": "entry",
+     "left": 0.57,
+     "right": 2.562,
+     "bottom": 0.088,
+     "top": 2.85,
+     "arched": 0,
+     "recess": 1.15,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#35434a",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 2.67, "right": 4.555, "bottom": 0.381, "top": 2.7, "color": "#54636b"}
+   ],
    "features": [{"type": "cornice", "left": 0, "right": 4.87, "at": 12.66, "style": "cap", "size": 1}]
   }
  ]

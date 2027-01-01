@@ -32,55 +32,56 @@
    "set_back": -0.3,
    "sidewalk_level": 8.68,
    "height": 6.32,
-   "wall": {"material": "stucco", "color": "#c2b799"},
-   "trim_color": "#ccc0a1",
-   "window_frame_color": "#c2b799",
-   "ground_floor": {"up_to": 3.8, "material": "stucco", "color": "#82614b"},
-   "paint": [
-    {"left": -9, "right": 0.7, "bottom": -9, "top": 3.8, "color": "#ab8166"},
-    {"left": 0.7, "right": 16.54, "bottom": -9, "top": 2.41, "color": "#ab8166"},
-    {"left": 0.7, "right": 16.54, "bottom": 2.41, "top": 3.11, "color": "#6a6f75"},
-    {"left": 0.7, "right": 16.54, "bottom": 3.11, "top": 3.8, "color": "#967565"},
-    {"left": 16.54, "right": 999, "bottom": -9, "top": 2.41, "color": "#ab8166"},
-    {"left": 16.54, "right": 999, "bottom": 2.41, "top": 3.8, "color": "#6a6f75"},
-    {"left": 0.5, "right": 999, "bottom": 3.8, "top": 4.21, "color": "#967565"},
-    {"left": 1.4, "right": 15.84, "bottom": 4.21, "top": 99, "color": "#bab3a0"},
-    {"left": 0.5, "right": 1.4, "bottom": 4.21, "top": 99, "color": "#bab3a0"},
-    {"left": 16.34, "right": 999, "bottom": 4.21, "top": 99, "color": "#bab3a0"},
-    {"left": -9, "right": 0.5, "bottom": 4.21, "top": 99, "color": "#bab3a0"},
-    {"left": 15.84, "right": 16.34, "bottom": 4.21, "top": 99, "color": "#bab3a0"},
-    {"left": -9, "right": 0.5, "bottom": 3.81, "top": 4.21, "color": "#bab3a0"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 13.65, "right": 14.26, "bottom": 3.28, "top": 4.65, "across": 1}],
+   "wall": {"material": "tile", "color": "#a57961"},
+   "trim_color": "#393b39",
+   "window_frame_color": "#252927",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [],
    "bays": [],
    "street_level": [
     {
-     "type": "shop",
-     "left": 1.1,
-     "right": 5.38,
-     "bottom": 0.18,
-     "top": 2.56,
-     "base": [0.14, "#2b2f30"],
-     "door": [4.23, 5.25, 0.65, "g"],
-     "frame_color": "#2b2f30",
-     "goods": "jewel"
+     "type": "entry",
+     "left": 1.02,
+     "right": 5.204,
+     "bottom": 0.161,
+     "top": 2.61,
+     "arched": 0,
+     "recess": 0.5,
+     "trim_width": 0.16,
+     "door_color": "#252523",
+     "door_kind": "gp"
     },
     {
      "type": "shop",
-     "left": 11.61,
-     "right": 16.02,
-     "bottom": 0.08,
-     "top": 2.76,
-     "base": [0.19, "#4f3f32"],
-     "door": [14.87, 15.89, 0.65, "g"],
-     "frame_color": "#4f3f32",
-     "goods": "jewel"
+     "left": 6.734,
+     "right": 10.918,
+     "bottom": 0.148,
+     "top": 2.66,
+     "base": [0.369, "#252723"],
+     "frame_color": "#232824",
+     "transom_height": 0.35,
+     "goods": "film"
     },
-    {"type": "entry", "left": 6.82, "right": 8.28, "bottom": 0.13, "top": 3.5, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9},
-    {"type": "shop", "left": 8.4, "right": 11.31, "bottom": 0.18, "top": 2.86, "base": [0.46, "#725441"], "frame_color": "#2b2d2f", "goods": "jewel"}
+    {
+     "type": "entry",
+     "left": 12.448,
+     "right": 16.734,
+     "bottom": 0.045,
+     "top": 2.66,
+     "arched": 0,
+     "recess": 0.6,
+     "trim_width": 0.16,
+     "door_color": "#252523",
+     "door_kind": "gp"
+    }
    ],
    "features": [
+    {"type": "cornice", "left": 0, "right": 17.04, "at": 6.37, "style": "cap", "size": 0.55, "color": "#41484a"},
+    {"type": "grooves", "left": 0.0, "right": 17.04, "bottom": 0.56, "top": 6.22, "spacing": 1.0, "kind": "hv"},
+    {"type": "panel", "left": 0.969, "right": 5.408, "bottom": 4.31, "top": 6.27, "color": "#d9c6a4"},
+    {"type": "panel", "left": 6.428, "right": 11.173, "bottom": 4.31, "top": 6.27, "color": "#d9c6a4"},
+    {"type": "panel", "left": 12.142, "right": 16.683, "bottom": 4.31, "top": 6.27, "color": "#d9c6a4"},
+    {"type": "wall_lamp", "at": 0.714, "height": 5.01, "color": "#eee7d6"},
     {
      "type": "awning",
      "left": 5.36,
@@ -92,7 +93,28 @@
      "text": "",
      "options": {"c": "#958476"}
     },
-    {"type": "cornice", "left": 0, "right": 17.04, "at": 6.37, "style": "cap", "size": 1}
+    {
+     "type": "awning_traced",
+     "left": 0.306,
+     "right": 5.204,
+     "bottom": 2.51,
+     "top": 3.06,
+     "depth": 0.9,
+     "color": "#303435",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {
+     "type": "awning_traced",
+     "left": 12.397,
+     "right": 16.938,
+     "bottom": 2.51,
+     "top": 3.06,
+     "depth": 0.9,
+     "color": "#303435",
+     "art": [],
+     "hanging_edge": 0
+    }
    ]
   }
  ]

@@ -18,55 +18,63 @@
    "set_back": -0.2,
    "sidewalk_level": 57.05,
    "height": 11.25,
-   "wall": {"material": "stucco", "color": "#9a9b9b"},
-   "trim_color": "#a2a3a3",
-   "window_frame_color": "#868c93",
-   "ground_floor": {"up_to": 3.53, "material": "stucco", "color": "#515356"},
-   "paint": [
-    {"left": -9, "right": 5.1, "bottom": -9, "top": 3.53, "color": "#75766a"},
-    {"left": 5.1, "right": 5.69, "bottom": -9, "top": 2.11, "color": "#101621"},
-    {"left": 5.1, "right": 5.69, "bottom": 2.11, "top": 3.53, "color": "#6a7171"},
-    {"left": 5.69, "right": 999, "bottom": -9, "top": 3.53, "color": "#878788"},
-    {"left": -9, "right": 5.2, "bottom": 6.03, "top": 99, "color": "#878788"},
-    {"left": -9, "right": 5.1, "bottom": 3.53, "top": 6.03, "color": "#878788"},
-    {"left": 5.2, "right": 999, "bottom": 6.83, "top": 9.54, "color": "#878788"},
-    {"left": 5.1, "right": 5.69, "bottom": 3.53, "top": 6.03, "color": "#878788"},
-    {"left": 5.69, "right": 999, "bottom": 3.53, "top": 6.03, "color": "#878788"},
-    {"left": 5.2, "right": 999, "bottom": 6.03, "top": 6.83, "color": "#878788"},
-    {"left": 5.2, "right": 999, "bottom": 9.54, "top": 99, "color": "#968a70"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#646974", "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 4.0, "right": 4.82, "bottom": 0.31, "top": 2.31, "across": 1}, {"left": 6.02, "right": 6.39, "bottom": 3.96, "top": 5.58, "across": 1}],
+   "wall": {"material": "stucco", "color": "#a69e91"},
+   "trim_color": "#ded9ce",
+   "window_frame_color": "#e3e1d9",
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
+   "windows": [],
    "bays": [
     {
-     "left": 0.02,
-     "right": 2.0,
-     "bottom": 3.6,
-     "top": 10.4,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 2,
-     "floors": [[4.26, 5.96], [7.12, 8.82]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.157,
+     "right": 3.14,
+     "bottom": 3.55,
+     "top": 11.15,
+     "depth": 0.65,
+     "slant": 0.5,
+     "windows_across": 4,
+     "floors": [[4.2, 5.95], [7.25, 9.05]],
+     "reaches_roof": 1
     },
     {
-     "left": 2.54,
-     "right": 4.79,
-     "bottom": 3.59,
-     "top": 10.4,
-     "depth": 0.85,
-     "slant": 0.42,
-     "windows_across": 1,
-     "floors": [[4.26, 5.96], [7.12, 8.82]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 3.978,
+     "right": 6.281,
+     "bottom": 3.55,
+     "top": 11.15,
+     "depth": 0.6,
+     "slant": 0.5,
+     "windows_across": 3,
+     "floors": [[4.2, 5.95], [7.25, 9.05]],
+     "reaches_roof": 1
     }
    ],
-   "street_level": [{"type": "garage", "left": 0.99, "right": 3.26, "bottom": 0.32, "top": 2.68, "color": "#5f6367"}],
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 0.209,
+     "right": 1.465,
+     "bottom": 0.542,
+     "top": 2.95,
+     "arched": 0,
+     "recess": 0.55,
+     "trim_width": 0.16,
+     "steps": 2,
+     "door_color": "#55473e",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 2.251, "right": 4.553, "bottom": 0.219, "top": 2.55, "color": "#b8b1a5"},
+    {"type": "door", "left": 5.339, "right": 6.176, "bottom": 0.049, "top": 2.25, "kind": "p", "color": "#c5bfb1"}
+   ],
    "features": [
-    {"type": "fire_escape", "left": 5.47, "right": 6.59, "floors": [7.18], "color": "#515962", "ladder_down": 0, "ladder_length": 0},
-    {"type": "cornice", "left": 0, "right": 6.49, "at": 11.37, "style": "cl", "size": 0.67}
+    {"type": "cornice", "left": 0, "right": 6.49, "at": 11.3, "style": "sm", "size": 0.3, "color": "#e0dbcf"},
+    {"type": "ornament", "at": 1.727, "height": 9.65, "size": 0.45, "kind": "shield", "color": "#e2ddd3"},
+    {"type": "ornament", "at": 1.727, "height": 9.65, "size": 1.4, "kind": "swag", "color": "#dcd7cb"},
+    {"type": "ornament", "at": 5.234, "height": 9.65, "size": 0.42, "kind": "shield", "color": "#e2ddd3"},
+    {"type": "ornament", "at": 5.234, "height": 9.65, "size": 1.05, "kind": "swag", "color": "#dcd7cb"},
+    {"type": "ornament", "at": 1.727, "height": 6.65, "size": 0.45, "kind": "shield", "color": "#e2ddd3"},
+    {"type": "ornament", "at": 1.727, "height": 6.65, "size": 1.4, "kind": "swag", "color": "#dcd7cb"},
+    {"type": "ornament", "at": 5.234, "height": 6.65, "size": 0.42, "kind": "shield", "color": "#e2ddd3"},
+    {"type": "ornament", "at": 5.234, "height": 6.65, "size": 1.05, "kind": "swag", "color": "#dcd7cb"},
+    {"type": "wall_lamp", "at": 1.623, "height": 3.3, "color": "#615345"}
    ]
   }
  ]

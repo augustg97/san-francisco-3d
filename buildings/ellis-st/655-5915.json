@@ -57,45 +57,77 @@
    "set_back": -0.3,
    "sidewalk_level": 27.89,
    "height": 4.85,
-   "wall": {"material": "stucco", "color": "#29313a"},
-   "trim_color": "#2c343e",
-   "window_frame_color": "#29313a",
-   "paint": [
-    {"left": -9, "right": 2.3, "bottom": -9, "top": 2.59, "color": "#28313a"},
-    {"left": 2.3, "right": 9.51, "bottom": -9, "top": 1.6, "color": "#6c5540"},
-    {"left": 2.3, "right": 9.51, "bottom": 1.6, "top": 2.59, "color": "#231e22"},
-    {"left": 9.51, "right": 10.71, "bottom": -9, "top": 1.6, "color": "#6c5540"},
-    {"left": 9.51, "right": 10.71, "bottom": 1.6, "top": 2.59, "color": "#415669"},
-    {"left": 10.71, "right": 999, "bottom": -9, "top": 2.59, "color": "#28313a"},
-    {"left": 3.5, "right": 999, "bottom": 3.01, "top": 99, "color": "#415669"},
-    {"left": 10.71, "right": 999, "bottom": 2.59, "top": 3.01, "color": "#28313a"},
-    {"left": -9, "right": 2.3, "bottom": 2.59, "top": 3.01, "color": "#28313a"},
-    {"left": 0.5, "right": 3.5, "bottom": 3.01, "top": 99, "color": "#3a4f7a"},
-    {"left": 3.8, "right": 6.31, "bottom": 2.59, "top": 3.01, "color": "#231e22"},
-    {"left": 6.31, "right": 9.51, "bottom": 2.59, "top": 3.01, "color": "#261e20"},
-    {"left": 2.3, "right": 3.4, "bottom": 2.59, "top": 3.01, "color": "#261e20"},
-    {"left": 9.51, "right": 10.11, "bottom": 2.59, "top": 3.01, "color": "#415669"},
-    {"left": -9, "right": 0.5, "bottom": 3.01, "top": 99, "color": "#3a4f7a"},
-    {"left": 3.4, "right": 3.8, "bottom": 2.59, "top": 3.01, "color": "#415669"},
-    {"left": 10.11, "right": 10.71, "bottom": 2.59, "top": 3.01, "color": "#415669"}
-   ],
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
+   "wall": {"material": "metal", "color": "#343e4b"},
+   "trim_color": "#343943",
+   "window_frame_color": "#bb5e2d",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
     {
+     "type": "entry",
+     "left": 0.284,
+     "right": 3.22,
+     "bottom": 0.045,
+     "top": 2.98,
+     "arched": 0,
+     "recess": 1.2,
+     "trim_width": 0.16,
+     "door_color": "#282a28",
+     "door_kind": "g"
+    },
+    {
      "type": "shop",
-     "left": 7.31,
-     "right": 9.42,
-     "bottom": 0.16,
-     "top": 2.12,
-     "base": [0.15, "#211f21"],
-     "frame_color": "#211f21",
-     "goods": "dine",
-     "blinds": 0.15
+     "left": 3.314,
+     "right": 9.612,
+     "bottom": 0.07,
+     "top": 2.98,
+     "base": [1.4, "#756d56"],
+     "frame_color": "#c6652e",
+     "goods": "curtain"
+    },
+    {
+     "type": "shop",
+     "left": 9.612,
+     "right": 15.294,
+     "bottom": 0.206,
+     "top": 2.98,
+     "base": [1.4, "#756d56"],
+     "frame_color": "#3b3730",
+     "goods": "curtain"
     }
    ],
-   "features": []
+   "features": [
+    {
+     "type": "molding",
+     "at": 2.98,
+     "left": 0.0,
+     "right": 15.72,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#272d36"
+    },
+    {"type": "grooves", "left": 3.314, "right": 15.294, "bottom": 0.0, "top": 1.33, "spacing": 0.35, "kind": "hv"},
+    {
+     "type": "awning_traced",
+     "left": 0.426,
+     "right": 3.125,
+     "bottom": 3.08,
+     "top": 4.48,
+     "depth": 1.5,
+     "color": "#25365c",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {
+     "type": "blade_sign",
+     "at": 5.493,
+     "bottom": 3.68,
+     "top": 5.78,
+     "width": 1.8,
+     "color": "#292a4a",
+     "lines": [["COVA", 0.5, 0.5, 0.389, "#e96d55", 0]]
+    }
+   ]
   }
  ]
 }

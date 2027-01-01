@@ -2,8 +2,8 @@
 (() => {
   const R = App.real, Q = R.parts, { U, lin, frame3 } = Q, BD = R.bd = {}, PI = Math.PI;
   const BRICK = 0, STUC = 1, STONE = 2, CONC = 3, GRAN = 5, TILE = 6, SOLD = 7, WOOD = 8, PAINT = 9, METAL = 10, ROLL = 11, FAB = 12, LEAF = 13; BD.L = { BRICK, STUC, STONE, CONC, GRAN, TILE, SOLD, WOOD, PAINT, METAL, ROLL, FAB, LEAF };
-  const cc = {}, col = c => Array.isArray(c) ? c : cc[c] || (cc[c] = lin(c)), mul = (c, k) => col(c).map(v => v * k), calm = {}, tone = c => { const v = col(c), hi = Math.max(...v), k = .13 + .27 * (hi - Math.min(...v)) / (hi + 1e-4), y = v[0] * .2126 + v[1] * .7152 + v[2] * .0722; return v.map(t => t + (y - t) * k); },
-    // the film curve of the page makes strong colors stronger, so that much is taken out beforehand and a wall ends up in the color read off its photo
+  const cc = {}, col = c => Array.isArray(c) ? c : cc[c] || (cc[c] = lin(c)), mul = (c, k) => col(c).map(v => v * k), calm = {}, tone = c => { const v = col(c), hi = Math.max(...v), k = .03 + .3 * (hi - Math.min(...v)) / (hi + 1e-4), y = v[0] * .2126 + v[1] * .7152 + v[2] * .0722; return v.map(t => (t + (y - t) * k) * (.9 - .34 * y)); },
+    // the film curve of the page makes strong colors stronger, so that much is taken out beforehand; and the colors are read off photos that the sun already lit, so a part of that light comes off too, or every pale wall turns white
     mat = (c, l = PAINT, a = 1) => { return { c: typeof c === 'string' ? calm[c] ||= tone(c) : c, l, a }; };
   const rnd = s => { let q = s * 9301 + 49297; return () => { q = (q * 9301 + 49297) % 233280; return q / 233280; }; };
 

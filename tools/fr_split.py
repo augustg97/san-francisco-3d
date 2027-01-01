@@ -13,7 +13,7 @@ def far(f):
     if f.get('W') is not None and not fl:
         F=[]
         for w in sorted([[w[2]/100,w[3]/100] for w in f['W']]+[w for c in f.get('co') or [] for w in c[3].get('F') or []],key=lambda w:w[0]):
-            if F and w[0]<F[-1][1]-.3: F[-1][2]+=1
+            if F and (w[0]<F[-1][1]-.3 or w[0]-F[-1][0]<.9): F[-1][2]+=1
             else: F.append([w[0],w[1],1])
         g=[q for q in F if q[2]>1 or len(F)<3]
         if g: fl=g; nc=max(q[2] for q in g)

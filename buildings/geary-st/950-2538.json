@@ -39,24 +39,77 @@
    "set_back": -0.4,
    "sidewalk_level": 36.94,
    "height": 6.36,
-   "wall": {"material": "stucco", "color": "#73797a"},
-   "trim_color": "#4d484d",
-   "window_frame_color": "#774d4d",
-   "paint": [
-    {"left": -9, "right": 2.1, "bottom": -9, "top": 3.82, "color": "#2c292a"},
-    {"left": 2.1, "right": 3.49, "bottom": -9, "top": 2.18, "color": "#50251f"},
-    {"left": 2.1, "right": 3.49, "bottom": 2.18, "top": 3.82, "color": "#2c292a"},
-    {"left": 3.49, "right": 999, "bottom": -9, "top": 3.82, "color": "#3e3733"},
-    {"left": -9, "right": 5.39, "bottom": 3.82, "top": 99, "color": "#818382"},
-    {"left": 6.19, "right": 999, "bottom": 3.82, "top": 99, "color": "#818382"},
-    {"left": 5.39, "right": 6.19, "bottom": 3.97, "top": 99, "color": "#201f1c"},
-    {"left": 5.39, "right": 6.19, "bottom": 3.82, "top": 3.97, "color": "#818382"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#4d484d", "kind": "dh", "recess": 0.1},
-   "windows": [{"left": 2.29, "right": 3.56, "bottom": 0.57, "top": 1.42, "across": 2}, {"left": 0.85, "right": 2.11, "bottom": 0.8, "top": 2.53, "across": 3}],
+   "wall": {"material": "stucco", "color": "#c5c6c8"},
+   "trim_color": "#424044",
+   "window_frame_color": "#29282a",
+   "ground_floor": {"up_to": 2.88, "material": "stone", "color": "#575556"},
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 5.33, "right": 5.93, "bottom": 4.18, "top": 4.78, "across": 1}],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 6.99, "at": 6.41, "style": "cap", "size": 1}]
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.552,
+     "right": 2.621,
+     "bottom": 0.166,
+     "top": 2.78,
+     "base": [0.278, "#454447"],
+     "frame_color": "#282729",
+     "goods": "bar"
+    },
+    {
+     "type": "entry",
+     "left": 2.713,
+     "right": 3.955,
+     "bottom": 0.129,
+     "top": 2.83,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#b75235",
+     "door_kind": "w"
+    },
+    {
+     "type": "shop",
+     "left": 4.001,
+     "right": 5.978,
+     "bottom": 0.074,
+     "top": 2.78,
+     "base": [0.277, "#525052"],
+     "frame_color": "#343134",
+     "goods": "curtain"
+    }
+   ],
+   "features": [
+    {"type": "canopy", "left": 0.506, "right": 6.024, "height": 2.98, "thickness": 0.3, "depth": 0.45, "color": "#302e31"},
+    {
+     "type": "molding",
+     "at": 4.93,
+     "left": 0.92,
+     "right": 6.07,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#484649"
+    },
+    {"type": "wall_lamp", "at": 2.069, "height": 4.93, "color": "#363538"},
+    {"type": "wall_lamp", "at": 4.415, "height": 4.93, "color": "#363538"},
+    {"type": "wall_lamp", "at": 1.839, "height": 2.78, "color": "#ece9df"},
+    {"type": "wall_lamp", "at": 4.369, "height": 2.78, "color": "#ece9df"},
+    {"type": "wall_lamp", "at": 5.38, "height": 2.78, "color": "#ece9df"},
+    {"type": "air_conditioner", "at": 5.61, "height": 3.73},
+    {"type": "pipe", "at": 6.024, "bottom": 3.08, "top": 6.33, "color": "#454448"},
+    {"type": "gable", "left": 0.0, "right": 6.99, "bottom": 6.34, "top": 7.03, "kind": "step", "color": "#c5c6c8"},
+    {"type": "cornice", "left": 0, "right": 6.99, "at": 6.41, "style": "cap", "size": 1},
+    {
+     "type": "blade_sign",
+     "at": 3.173,
+     "bottom": 4.08,
+     "top": 5.53,
+     "width": 1.1,
+     "color": "#74634e",
+     "lines": [["Edinburgh", 0.5, 0.25, 0.153, "#ede1c4", 1], ["Castle", 0.5, 0.75, 0.153, "#ede1c4", 1]]
+    }
+   ]
   }
  ]
 }

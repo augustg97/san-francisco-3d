@@ -9,6 +9,7 @@ def cut(f,chars):
     o=subset.Options(); o.layout_features=['kern']; o.name_IDs=[0,1,2,13,14]; o.notdef_outline=False; o.hinting=False; s=subset.Subsetter(o); s.populate(unicodes=[ord(c) for c in chars]); s.subset(f); return f
 def main():
     T=''.join(l[0] for f in('astra','gemini') for a in map(json.loads,open(R+f'ss/ans/{f}.jsonl')) for l in a.get('L',[])); Z=''.join(sorted(set(re.findall(r'[^\x00-\u024f]',T)))+['環球舖']); L=''.join(sorted(set(re.findall(r'[\x20-\u024f]',T))))+'’‘“”•·–—©®™'
+    import gzip,base64; X=gzip.decompress(base64.b64decode(json.load(open('/home/user/sf/site/data/fronts.json'))['z'])).decode(); Z=''.join(sorted(set(Z)|set(re.findall(r'[\u3005-\u30ff\u3400-\u9fff]',X))|set('+,-./:&~')))   # letters of the fronts read later
     for k,(p,ax) in SRC.items():
         f=TTFont(p)
         if ax: f=instancer.instantiateVariableFont(f,{**{a.axisTag:None for a in f['fvar'].axes},**ax})

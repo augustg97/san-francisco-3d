@@ -137,34 +137,70 @@
    "set_back": -0.3,
    "sidewalk_level": 10.07,
    "height": 12.1,
-   "wall": {"material": "stucco", "color": "#ada598"},
-   "trim_color": "#dbd2c3",
-   "window_frame_color": "#cbc0b5",
-   "paint": [
-    {"left": -9, "right": 0.6, "bottom": -9, "top": 4.6, "color": "#423631"},
-    {"left": 0.6, "right": 1.3, "bottom": -9, "top": 1.71, "color": "#9e938a"},
-    {"left": 0.6, "right": 1.3, "bottom": 1.71, "top": 3.11, "color": "#423631"},
-    {"left": 0.6, "right": 1.3, "bottom": 3.11, "top": 4.6, "color": "#8d8983"},
-    {"left": 1.3, "right": 3.61, "bottom": -9, "top": 3.11, "color": "#423631"},
-    {"left": 1.3, "right": 3.61, "bottom": 3.11, "top": 4.6, "color": "#8d8983"},
-    {"left": 3.61, "right": 999, "bottom": -9, "top": 4.6, "color": "#9e938a"},
-    {"left": -9, "right": 4.11, "bottom": 4.6, "top": 99, "color": "#8d8983"},
-    {"left": 4.11, "right": 999, "bottom": 4.6, "top": 7.42, "color": "#8d8983"},
-    {"left": 4.11, "right": 5.11, "bottom": 7.42, "top": 99, "color": "#8d8983"},
-    {"left": 5.11, "right": 999, "bottom": 7.42, "top": 99, "color": "#8d8983"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 1.84, "right": 2.57, "bottom": 0.39, "top": 2.13, "across": 1},
-    {"left": 0.1, "right": 3.26, "bottom": 3.35, "top": 5.39, "across": 4},
-    {"left": 0.1, "right": 0.41, "bottom": 7.15, "top": 9.09, "across": 1},
-    {"left": 0.78, "right": 2.12, "bottom": 7.15, "top": 9.09, "across": 2}
-   ],
+   "wall": {"material": "stone", "color": "#e3dac5"},
+   "trim_color": "#eee4ce",
+   "window_frame_color": "#c9c3b5",
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
+   "windows": [{"left": 0.12, "right": 3.72, "bottom": 6.99, "top": 9.19, "across": 4, "arched": 1}],
    "bays": [],
-   "street_level": [],
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.12,
+     "right": 3.72,
+     "bottom": 0.096,
+     "top": 5.24,
+     "base": [0.13, "#d0c4ae"],
+     "frame_color": "#d7cfbd",
+     "transom_height": 1.1,
+     "goods": "empty"
+    }
+   ],
    "features": [
-    {"type": "molding", "at": 6.45, "left": 0, "right": 4.416, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 4.416, "at": 12.15, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 5.52, "at": 12.15, "style": "cl", "size": 0.45, "color": "#d9cbb1"},
+    {"type": "grooves", "left": 0.0, "right": 5.52, "bottom": 0.09, "top": 9.89, "spacing": 0.42, "kind": "hv"},
+    {
+     "type": "molding",
+     "at": 9.89,
+     "left": 0.0,
+     "right": 5.52,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#c6b89f"
+    },
+    {"type": "ornament", "at": 1.87, "height": 9.49, "size": 0.42, "kind": "keystone", "color": "#cabc9e"},
+    {"type": "panel", "left": 0.02, "right": 3.77, "bottom": 5.44, "top": 6.84, "color": "#e2d6bf"},
+    {"type": "ornament", "at": 1.87, "height": 6.14, "size": 0.8, "kind": "shield", "color": "#d5c6a9"},
+    {"type": "ornament", "at": 0.42, "height": 6.14, "size": 0.52, "kind": "swag", "color": "#d5c6a9"},
+    {"type": "ornament", "at": 3.27, "height": 6.14, "size": 0.52, "kind": "swag", "color": "#d5c6a9"},
+    {
+     "type": "molding",
+     "at": 5.34,
+     "left": 0.0,
+     "right": 3.77,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#c7b99f"
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 0.03,
+     "right": 4.67,
+     "bottom": 10.07,
+     "top": 10.49,
+     "color": "#e3dac5",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "blade_sign",
+     "at": 5.37,
+     "bottom": 4.44,
+     "top": 10.44,
+     "width": 1.2,
+     "color": "#24443f",
+     "lines": [["PROVIDENT", 0.5, 0.5, 0.04, "#e5ddca", 0]]
+    }
    ],
    "wall_ends": {"left": 0, "right": 4.416, "joins_left": 0, "joins_right": 1}
   }

@@ -32,19 +32,43 @@
    "set_back": -0.3,
    "sidewalk_level": 39.43,
    "height": 5.97,
-   "wall": {"material": "brick", "color": "#485565"},
-   "trim_color": "#4c5a6a",
-   "window_frame_color": "#485565",
-   "ground_floor": {"up_to": 3.74, "material": "stucco", "color": "#323c4d"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.74, "color": "#62676e"},
-    {"left": -9, "right": 999, "bottom": 3.74, "top": 99, "color": "#636261"}
-   ],
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
+   "wall": {"material": "concrete", "color": "#505968"},
+   "trim_color": "#a6a5a2",
+   "window_frame_color": "#292e37",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
-   "street_level": [{"type": "garage", "left": 0.12, "right": 1.8, "bottom": 0.02, "top": 3.44, "color": "#272727"}],
-   "features": [{"type": "cornice", "left": 0, "right": 6.59, "at": 6.02, "style": "cap", "size": 1}]
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 0.12,
+     "right": 1.8,
+     "bottom": 0.051,
+     "top": 3.39,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "door_color": "#21242b",
+     "door_kind": "g"
+    },
+    {"type": "shop", "left": 2.25, "right": 3.8, "bottom": 0.065, "top": 3.39, "base": [1.4, "#677587"], "frame_color": "#303640", "goods": "empty"},
+    {"type": "garage", "left": 3.85, "right": 6.47, "bottom": 0.084, "top": 3.39, "color": "#3a414e", "kind": "roll"}
+   ],
+   "features": [
+    {"type": "patch", "left": 1.95, "right": 2.35, "bottom": -0.4, "top": 2.84, "color": "#36414d", "material": 9},
+    {"type": "pilaster", "left": 1.95, "right": 2.19, "bottom": -0.087, "top": 5.92, "color": "#a5a6a5"},
+    {
+     "type": "molding",
+     "at": 3.54,
+     "left": 0.0,
+     "right": 6.59,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#404957"
+    },
+    {"type": "wall_lamp", "at": 1.25, "height": 4.44, "color": "#262d35"},
+    {"type": "wall_lamp", "at": 5.75, "height": 4.44, "color": "#262d35"},
+    {"type": "cornice", "left": 0, "right": 6.59, "at": 6.02, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

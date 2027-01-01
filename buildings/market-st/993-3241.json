@@ -45,23 +45,35 @@
    "set_back": -0.3,
    "sidewalk_level": 13.61,
    "height": 6.6,
-   "wall": {"material": "wood_siding", "color": "#cbcbcc"},
-   "trim_color": "#d5d5d6",
-   "window_frame_color": "#cbcbcc",
-   "paint": [
-    {"left": -9, "right": 2.1, "bottom": -9, "top": 3.47, "color": "#ab9688"},
-    {"left": 2.1, "right": 5.3, "bottom": -9, "top": 2.89, "color": "#b18375"},
-    {"left": 2.1, "right": 5.3, "bottom": 2.89, "top": 3.47, "color": "#efd3b6"},
-    {"left": 5.3, "right": 999, "bottom": -9, "top": 2.89, "color": "#403229"},
-    {"left": 5.3, "right": 999, "bottom": 2.89, "top": 3.47, "color": "#efd3b6"},
-    {"left": -9, "right": 999, "bottom": 3.47, "top": 3.99, "color": "#efd3b6"},
-    {"left": -9, "right": 999, "bottom": 3.99, "top": 99, "color": "#4d4a4f"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "metal", "color": "#465261"},
+   "trim_color": "#30383d",
+   "window_frame_color": "#27292b",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
-   "street_level": [{"type": "garage", "left": 0.12, "right": 6.4, "bottom": 0.02, "top": 2.44, "color": "#272727", "kind": "roll"}],
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.12,
+     "right": 8.09,
+     "bottom": 0.047,
+     "top": 2.54,
+     "base": [0.147, "#322e2c"],
+     "frame_color": "#242527",
+     "door": [3.504, 4.863, 0.7, "g"],
+     "goods": "clothes"
+    }
+   ],
    "features": [
+    {"type": "wall_lamp", "at": 3.713, "height": 4.64, "color": "#28282a"},
+    {
+     "type": "molding",
+     "at": 5.74,
+     "left": 0.0,
+     "right": 8.21,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#292f35"
+    },
     {"type": "cornice", "left": 0, "right": 8.21, "at": 6.65, "style": "cap", "size": 1},
     {"type": "sign_traced", "mount": "let", "left": 1.5, "right": 7.19, "bottom": 4.06, "top": 5.31, "color": "#494a51", "art": "traced:0"},
     {"type": "sign_traced", "mount": "let", "left": 4.03, "right": 5.78, "bottom": 2.48, "top": 2.95, "color": "#a78073", "art": "traced:1"}

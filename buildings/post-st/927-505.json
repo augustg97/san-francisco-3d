@@ -37,28 +37,79 @@
    "set_back": -0.3,
    "sidewalk_level": 41.6,
    "height": 6.74,
-   "wall": {"material": "brick", "color": "#846959"},
-   "trim_color": "#846959",
-   "window_frame_color": "#7d6354",
-   "ground_floor": {"up_to": 4.17, "material": "paint", "color": "#574c4a"},
-   "paint": [
-    {"left": -9, "right": 0.7, "bottom": -9, "top": 4.17, "color": "#684940", "material": "brick"},
-    {"left": 0.7, "right": 1.7, "bottom": -9, "top": 4.17, "color": "#4e585d"},
-    {"left": 1.7, "right": 999, "bottom": -9, "top": 2.4, "color": "#5c5857"},
-    {"left": 1.7, "right": 999, "bottom": 2.4, "top": 4.17, "color": "#7b6c5a", "material": "brick"},
-    {"left": -9, "right": 4.01, "bottom": 4.17, "top": 4.3, "color": "#43393b"},
-    {"left": 1.8, "right": 999, "bottom": 4.3, "top": 99, "color": "#43393b"},
-    {"left": 4.01, "right": 999, "bottom": 4.17, "top": 4.3, "color": "#43393b"},
-    {"left": -9, "right": 1.8, "bottom": 4.3, "top": 99, "color": "#43393b"}
-   ],
-   "window_style": {"frame": 2, "kind": "dh", "recess": 0.2},
+   "wall": {"material": "brick", "color": "#aa8169"},
+   "trim_color": "#895e49",
+   "window_frame_color": "#82472e",
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 1.84, "right": 3.98, "bottom": 0.21, "top": 3.4, "base": [0.95, "#4b4240"], "frame_color": "#5a423a", "goods": "dine"},
-    {"type": "entry", "left": 4.27, "right": 7.3, "bottom": 0.11, "top": 3.87, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}
+    {
+     "type": "shop",
+     "left": 0.702,
+     "right": 2.907,
+     "bottom": 0.225,
+     "top": 3.66,
+     "base": [0.586, "#93694e"],
+     "frame_color": "#87472c",
+     "transom_height": 0.8,
+     "goods": "empty"
+    },
+    {
+     "type": "entry",
+     "left": 2.907,
+     "right": 5.513,
+     "bottom": 0.151,
+     "top": 3.66,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "door_color": "#302621",
+     "door_kind": "gp"
+    },
+    {
+     "type": "shop",
+     "left": 5.513,
+     "right": 7.718,
+     "bottom": 0.066,
+     "top": 3.66,
+     "base": [0.595, "#93694e"],
+     "frame_color": "#87472c",
+     "transom_height": 0.8,
+     "goods": "empty"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 8.42, "at": 6.79, "style": "cap", "size": 1}]
+   "features": [
+    {
+     "type": "molding",
+     "at": 4.46,
+     "left": 0.0,
+     "right": 8.42,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#936b54"
+    },
+    {
+     "type": "molding",
+     "at": 4.76,
+     "left": 0.0,
+     "right": 8.42,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#b18b71"
+    },
+    {
+     "type": "molding",
+     "at": 5.31,
+     "left": 0.0,
+     "right": 8.42,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#936b54"
+    },
+    {"type": "pilaster", "left": 0.0, "right": 0.601, "bottom": 0.174, "top": 4.41, "color": "#a47a61"},
+    {"type": "pilaster", "left": 7.819, "right": 8.42, "bottom": -0.101, "top": 4.41, "color": "#a47a61"},
+    {"type": "gable", "left": 2.155, "right": 6.165, "bottom": 6.72, "top": 7.26, "kind": "point", "color": "#a47a61"},
+    {"type": "panel", "left": 2.957, "right": 5.313, "bottom": 5.51, "top": 6.31, "color": "#a27a62"},
+    {"type": "cornice", "left": 0, "right": 8.42, "at": 6.79, "style": "cap", "size": 0.3, "color": "#76584a"}
+   ]
   }
  ]
 }

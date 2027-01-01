@@ -41,56 +41,62 @@
    "set_back": -0.5,
    "sidewalk_level": 45.37,
    "height": 7.96,
-   "wall": {"material": "stucco", "color": "#6a9eb8"},
-   "trim_color": "#d4dced",
-   "window_frame_color": "#4a93bf",
-   "ground_floor": {"up_to": 3.55, "material": "paint", "color": "#346997"},
-   "paint": [
-    {"left": -9, "right": 1.3, "bottom": -9, "top": 3.55, "color": "#515049"},
-    {"left": 1.3, "right": 1.8, "bottom": -9, "top": 3.55, "color": "#5b8191"},
-    {"left": 1.8, "right": 4.8, "bottom": -9, "top": 1.81, "color": "#36708b"},
-    {"left": 1.8, "right": 4.8, "bottom": 1.81, "top": 2.61, "color": "#2b2b27"},
-    {"left": 1.8, "right": 4.8, "bottom": 2.61, "top": 3.55, "color": "#5b8191"},
-    {"left": 4.8, "right": 13.0, "bottom": -9, "top": 2.61, "color": "#261f21"},
-    {"left": 4.8, "right": 13.0, "bottom": 2.61, "top": 3.55, "color": "#5b8191"},
-    {"left": 13.0, "right": 999, "bottom": -9, "top": 3.55, "color": "#3b6e6e"},
-    {"left": -9, "right": 1.3, "bottom": 3.55, "top": 99, "color": "#515049"},
-    {"left": 1.3, "right": 9.8, "bottom": 3.55, "top": 5.22, "color": "#929a91"},
-    {"left": 1.3, "right": 14.2, "bottom": 5.22, "top": 99, "color": "#488aa1"},
-    {"left": 14.1, "right": 999, "bottom": 3.55, "top": 5.22, "color": "#488aa1"},
-    {"left": 9.8, "right": 14.1, "bottom": 3.55, "top": 5.22, "color": "#488aa1"},
-    {"left": 14.2, "right": 999, "bottom": 5.22, "top": 99, "color": "#488aa1"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#53a1d0"},
+   "trim_color": "#183658",
+   "window_frame_color": "#173754",
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
    "windows": [
-    {"left": 1.16, "right": 1.91, "bottom": 3.6, "top": 5.15, "across": 1},
-    {"left": 3.31, "right": 3.99, "bottom": 3.6, "top": 5.15, "across": 1},
-    {"left": 10.43, "right": 13.73, "bottom": 3.6, "top": 5.15, "across": 3}
+    {"left": 0.66, "right": 10.05, "bottom": 3.45, "top": 4.95, "across": 13},
+    {"left": 10.6, "right": 14.14, "bottom": 3.45, "top": 4.95, "across": 5}
    ],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 6.76,
-     "right": 10.03,
-     "bottom": 0.15,
-     "top": 2.66,
-     "base": [0.92, "#2d5c85"],
-     "frame_color": "#1d221d",
+     "left": 0.552,
+     "right": 10.051,
+     "bottom": 0.048,
+     "top": 3.25,
+     "base": [1.009, "#1e2632"],
+     "frame_color": "#152b3e",
+     "door": [4.197, 6.406, 0.8, "g"],
+     "transom_height": 0.5,
      "goods": "grocery"
     },
     {
      "type": "shop",
-     "left": 10.57,
-     "right": 12.75,
-     "bottom": 0.2,
-     "top": 3.25,
-     "base": [0.74, "#2d5c85"],
-     "frame_color": "#1d2642",
-     "goods": "grocery"
+     "left": 10.603,
+     "right": 12.812,
+     "bottom": 0.188,
+     "top": 3.15,
+     "base": [0.967, "#202733"],
+     "frame_color": "#182f45",
+     "goods": "film"
+    },
+    {
+     "type": "entry",
+     "left": 12.812,
+     "right": 14.027,
+     "bottom": 0.229,
+     "top": 3.15,
+     "arched": 0,
+     "recess": 0.7,
+     "trim_width": 0.16,
+     "door_color": "#192c3a",
+     "door_kind": "g"
     }
    ],
    "features": [
+    {"type": "cornice", "left": 0, "right": 14.8, "at": 8.01, "style": "cap", "size": 0.3, "color": "#192e46"},
+    {
+     "type": "molding",
+     "at": 6.15,
+     "left": 0.0,
+     "right": 14.8,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#172f4d"
+    },
+    {"type": "wall_lamp", "at": 14.358, "height": 3.65, "color": "#1b3043"},
     {
      "type": "awning",
      "left": 1.443,
@@ -102,10 +108,17 @@
      "text": "CREATING COMMUNITY THROUGH FOOD",
      "options": {"c": "#e5e5eb"}
     },
-    {"type": "cornice", "left": 0, "right": 14.8, "at": 8.01, "style": "cap", "size": 1},
-    {"type": "street_goods", "kind": "tables", "at": 6.76, "width": 3.27},
     {"type": "sign_traced", "mount": "pos", "left": 10.81, "right": 12.28, "bottom": 1.75, "top": 2.57, "color": "#374a54", "art": "traced:0"},
-    {"type": "sign_traced", "mount": "let", "left": 3.54, "right": 4.6, "bottom": 2.02, "top": 2.45, "color": "#1b1919", "art": "traced:1"}
+    {"type": "sign_traced", "mount": "let", "left": 3.54, "right": 4.6, "bottom": 2.02, "top": 2.45, "color": "#1b1919", "art": "traced:1"},
+    {
+     "type": "blade_sign",
+     "at": 14.469,
+     "bottom": 3.05,
+     "top": 3.65,
+     "width": 1.3,
+     "color": "#16253a",
+     "lines": [["BI·RITE", 0.5, 0.5, 0.562, "#e3e5e8", 5]]
+    }
    ]
   }
  ]

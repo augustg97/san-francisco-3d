@@ -79,39 +79,38 @@
    "set_back": -0.1,
    "sidewalk_level": 7.41,
    "height": 11.15,
-   "wall": {"material": "brick", "color": "#402727"},
-   "trim_color": "#5b4642",
-   "window_frame_color": "#5a3e39",
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#5b4642", "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 7.57, "right": 9.79, "bottom": 1.37, "top": 4.14, "across": 2}, {"left": 0.1, "right": 0.93, "bottom": 1.83, "top": 4.14, "across": 2}],
+   "wall": {"material": "brick", "color": "#934c38"},
+   "trim_color": "#81432f",
+   "window_frame_color": "#45352c",
+   "window_style": {"frame": 1, "kind": "grid", "recess": 0.13},
+   "windows": [{"left": 2.45, "right": 4.0, "bottom": 1.53, "top": 3.98, "across": 4}, {"left": 7.25, "right": 10.05, "bottom": 1.53, "top": 3.98, "across": 7}],
    "bays": [],
    "street_level": [
+    {"type": "door", "left": 0.12, "right": 0.6, "bottom": 1.008, "top": 3.58, "kind": "p", "color": "#493027"},
     {
      "type": "entry",
-     "left": 2.55,
-     "right": 4.36,
-     "bottom": 0.71,
-     "top": 3.44,
+     "left": 4.65,
+     "right": 6.75,
+     "bottom": 1.03,
+     "top": 3.48,
      "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 4
-    },
-    {
-     "type": "entry",
-     "left": 4.97,
-     "right": 6.96,
-     "bottom": 0.48,
-     "top": 4.13,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 2
+     "recess": 0.55,
+     "trim_width": 0.16,
+     "door_color": "#493127",
+     "door_kind": "gp"
     }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 9.826, "at": 11.19, "style": "sm", "size": 0.89}],
+   "features": [
+    {
+     "type": "molding",
+     "at": 1.43,
+     "left": 0.0,
+     "right": 10.13,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#754634"
+    },
+    {"type": "cornice", "left": 0, "right": 10.13, "at": 11.2, "style": "cap", "size": 1}
+   ],
    "wall_ends": {"left": 0, "right": 9.826, "joins_left": 0, "joins_right": 1}
   }
  ]

@@ -26,44 +26,52 @@
    "set_back": -0.3,
    "sidewalk_level": 32.33,
    "height": 9.77,
-   "wall": {"material": "brick", "color": "#ad967d"},
-   "trim_color": "#dfe3d8",
-   "window_frame_color": "#7b7a75",
-   "ground_floor": {"up_to": 4.71, "material": "paint", "color": "#9fa1a3"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.19, "color": "#c2c7c8"},
-    {"left": -9, "right": 999, "bottom": 4.19, "top": 4.71, "color": "#b4a08a"},
-    {"left": 2.94, "right": 999, "bottom": 4.71, "top": 99, "color": "#b4a08a"},
-    {"left": -9, "right": 1.01, "bottom": 4.71, "top": 99, "color": "#b4a08a"},
-    {"left": 1.01, "right": 2.94, "bottom": 4.71, "top": 99, "color": "#b4a08a"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "brick", "color": "#c9a77d"},
+   "trim_color": "#eee4d1",
+   "window_frame_color": "#e9e5db",
+   "ground_floor": {"up_to": 4.24, "material": "paint", "color": "#e1dcd2"},
+   "window_style": {"frame": 3, "kind": "sl", "recess": 0.13},
    "windows": [
-    {"left": 0.1, "right": 1.28, "bottom": 5.56, "top": 7.2, "across": 1},
-    {"left": 1.89, "right": 3.65, "bottom": 5.56, "top": 7.2, "across": 1},
-    {"left": 0.1, "right": 1.28, "bottom": 8.27, "top": 9.52, "across": 1},
-    {"left": 1.89, "right": 3.65, "bottom": 8.27, "top": 9.52, "across": 1}
+    {"left": 0.08, "right": 0.7, "bottom": 5.39, "top": 6.94, "across": 2},
+    {"left": 1.3, "right": 3.05, "bottom": 5.39, "top": 6.94, "across": 2},
+    {"left": 0.08, "right": 0.7, "bottom": 7.99, "top": 9.44, "across": 2},
+    {"left": 1.3, "right": 3.05, "bottom": 7.99, "top": 9.44, "across": 2}
    ],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 0.9, "right": 3.63, "bottom": 0.08, "top": 2.69, "base": [0.3, "#1d1d1d"], "frame_color": "#1d1d1d", "goods": "jewel"},
     {
-     "type": "entry",
-     "left": 0.12,
-     "right": 0.85,
-     "bottom": 0.03,
-     "top": 2.9,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 4
+     "type": "shop",
+     "left": 0.35,
+     "right": 3.6,
+     "bottom": 0.05,
+     "top": 3.49,
+     "base": [0.51, "#8b5540"],
+     "frame_color": "#6c6052",
+     "door": [2.4, 3.3, 0.45, "g"],
+     "transom_height": 0.35,
+     "goods": "jewel"
     }
    ],
    "features": [
-    {"type": "fire_escape", "left": 0.19, "right": 2.84, "floors": [5.26, 7.97], "color": "#b7c9e1", "ladder_down": 1, "ladder_length": 2.71},
-    {"type": "molding", "at": 4.86, "left": 0, "right": 3.75, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 3.75, "at": 9.89, "style": "cl", "size": 0.52},
+    {"type": "patch", "left": 0.4, "right": 2.45, "bottom": 4.39, "top": 4.84, "color": "#ddd0b7", "material": 9},
+    {"type": "cornice", "left": 0, "right": 3.75, "at": 9.82, "style": "sm", "size": 0.45, "color": "#eee4d1"},
+    {
+     "type": "molding",
+     "at": 4.29,
+     "left": 0.0,
+     "right": 3.75,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#a18663"
+    },
+    {
+     "type": "molding",
+     "at": 4.89,
+     "left": 0.0,
+     "right": 3.75,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#ad8b61"
+    },
+    {"type": "fire_escape", "left": 0.12, "right": 2.4, "floors": [5.14, 7.84], "color": "#cabda4", "ladder_down": 0, "ladder_length": 0},
     {
      "type": "awning_traced",
      "left": 0.888,
@@ -75,7 +83,16 @@
      "art": "traced:0",
      "hanging_edge": 0.368
     },
-    {"type": "sign_traced", "mount": "let", "left": 0, "right": 0.42, "bottom": 2.78, "top": 3.12, "color": "#c8c7cb", "art": "traced:1"}
+    {"type": "sign_traced", "mount": "let", "left": 0, "right": 0.42, "bottom": 2.78, "top": 3.12, "color": "#c8c7cb", "art": "traced:1"},
+    {
+     "type": "blade_sign",
+     "at": 3.45,
+     "bottom": 4.29,
+     "top": 5.24,
+     "width": 1.15,
+     "color": "#eee7d7",
+     "lines": [["TUNE", 0.5, 0.167, 0.287, "#9c2030", 0], ["GET", 0.5, 0.5, 0.287, "#9c2030", 0], ["JEWELRY", 0.5, 0.833, 0.287, "#9c2030", 0]]
+    }
    ]
   }
  ]

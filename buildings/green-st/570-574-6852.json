@@ -32,50 +32,48 @@
    "set_back": -0.3,
    "sidewalk_level": 28.81,
    "height": 6.99,
-   "wall": {"material": "stucco", "color": "#c4b38f"},
-   "trim_color": "#cebc97",
-   "window_frame_color": "#c4b38f",
-   "ground_floor": {"up_to": 3.26, "material": "paint", "color": "#96897d"},
-   "paint": [
-    {"left": -9, "right": 1.6, "bottom": -9, "top": 2.6, "color": "#5f3927"},
-    {"left": -9, "right": 1.6, "bottom": 2.6, "top": 3.26, "color": "#424244"},
-    {"left": 1.6, "right": 6.8, "bottom": -9, "top": 1.6, "color": "#8697a2"},
-    {"left": 1.6, "right": 6.8, "bottom": 1.6, "top": 2.6, "color": "#60453b"},
-    {"left": 1.6, "right": 6.8, "bottom": 2.6, "top": 3.26, "color": "#a9a287"},
-    {"left": 6.8, "right": 7.5, "bottom": -9, "top": 2.6, "color": "#604335"},
-    {"left": 6.8, "right": 7.5, "bottom": 2.6, "top": 3.26, "color": "#a9a287"},
-    {"left": 7.5, "right": 14.3, "bottom": -9, "top": 2.6, "color": "#2c2427"},
-    {"left": 7.5, "right": 14.3, "bottom": 2.6, "top": 3.26, "color": "#5e6269"},
-    {"left": 14.3, "right": 999, "bottom": -9, "top": 3.26, "color": "#424244"},
-    {"left": 7.1, "right": 999, "bottom": 4.39, "top": 99, "color": "#756b6d"},
-    {"left": 7.3, "right": 999, "bottom": 3.26, "top": 3.49, "color": "#5e6269"},
-    {"left": 7.3, "right": 999, "bottom": 3.49, "top": 4.39, "color": "#756b6d"},
-    {"left": 1.6, "right": 7.1, "bottom": 4.39, "top": 99, "color": "#a9a287"},
-    {"left": -9, "right": 1.6, "bottom": 3.89, "top": 99, "color": "#756b6d"},
-    {"left": 1.6, "right": 7.3, "bottom": 3.26, "top": 4.39, "color": "#a9a287"},
-    {"left": -9, "right": 1.6, "bottom": 3.26, "top": 3.39, "color": "#424244"},
-    {"left": -9, "right": 1.6, "bottom": 3.39, "top": 3.89, "color": "#756b6d"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#88746c"},
+   "trim_color": "#c1b29e",
+   "window_frame_color": "#292825",
+   "ground_floor": {"up_to": 4.81, "material": "stucco", "color": "#b3a28d"},
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.12,
-     "right": 4.39,
-     "bottom": 0.07,
-     "top": 2.2,
-     "base": [0.12, "#1d1d1d"],
-     "door": [3.24, 4.26, 0.65, "g"],
-     "frame_color": "#1d1d1d",
-     "goods": "clothes",
-     "blinds": 0.25
+     "left": 6.34,
+     "right": 17.24,
+     "bottom": 0.065,
+     "top": 3.41,
+     "base": [0.574, "#342e29"],
+     "frame_color": "#282624",
+     "door": [9.69, 11.04, 0.6, "g"],
+     "goods": "dine"
     }
    ],
    "features": [
-    {"type": "cornice", "left": 0, "right": 17.49, "at": 7.04, "style": "cap", "size": 1},
-    {"type": "street_goods", "kind": "tables", "at": 0.12, "width": 2.97},
+    {"type": "cornice", "left": 6.09, "right": 17.49, "at": 7.04, "style": "cap", "size": 0.3, "color": "#74635c"},
+    {
+     "type": "molding",
+     "at": 6.21,
+     "left": 6.09,
+     "right": 17.49,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#63534e"
+    },
+    {
+     "type": "molding",
+     "at": 4.86,
+     "left": 6.09,
+     "right": 17.49,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#c1b29e"
+    },
+    {"type": "wall_lamp", "at": 6.19, "height": 4.91, "color": "#312e29"},
+    {"type": "wall_lamp", "at": 9.94, "height": 4.91, "color": "#312e29"},
+    {"type": "wall_lamp", "at": 13.64, "height": 4.91, "color": "#312e29"},
+    {"type": "wall_lamp", "at": 17.34, "height": 4.91, "color": "#312e29"},
     {
      "type": "awning_traced",
      "left": 2.468,
@@ -87,6 +85,26 @@
      "art": [],
      "hanging_edge": 0.24,
      "options": {"tx": "CAFFE SPORT", "c": "#ecf3f3"}
+    },
+    {
+     "type": "awning_traced",
+     "left": 6.14,
+     "right": 17.39,
+     "bottom": 2.56,
+     "top": 3.46,
+     "depth": 1.15,
+     "color": "#252628",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {
+     "type": "blade_sign",
+     "at": 11.84,
+     "bottom": 5.36,
+     "top": 7.96,
+     "width": 1.9,
+     "color": "#242326",
+     "lines": [["CHUBBY", 0.5, 0.25, 0.221, "#c6a16a", 1], ["NOODLE", 0.5, 0.75, 0.221, "#c6a16a", 1]]
     }
    ]
   }

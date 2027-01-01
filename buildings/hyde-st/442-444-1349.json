@@ -39,57 +39,78 @@
    "set_back": -0.3,
    "sidewalk_level": 30.14,
    "height": 22.62,
-   "wall": {"material": "stucco", "color": "#aebbb9"},
-   "trim_color": "#b8c5c3",
-   "window_frame_color": "#a3b1b8",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#e0dfd4"},
+   "trim_color": "#f1efe6",
+   "window_frame_color": "#d6d8d3",
+   "ground_floor": {"up_to": 6.02, "material": "stone", "color": "#d4d3cb"},
+   "window_style": {"frame": 2, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 0.76, "right": 1.53, "bottom": 6.93, "top": 8.72, "across": 1},
-    {"left": 7.21, "right": 8.36, "bottom": 6.93, "top": 8.72, "across": 1},
-    {"left": 0.76, "right": 1.53, "bottom": 10.04, "top": 11.85, "across": 1},
-    {"left": 7.21, "right": 8.36, "bottom": 10.04, "top": 11.85, "across": 1}
+    {"left": 4.17, "right": 5.39, "bottom": 6.67, "top": 8.5, "across": 2},
+    {"left": 4.17, "right": 5.39, "bottom": 9.79, "top": 11.62, "across": 2},
+    {"left": 4.17, "right": 5.39, "bottom": 12.91, "top": 14.74, "across": 2},
+    {"left": 4.17, "right": 5.39, "bottom": 16.03, "top": 17.86, "across": 2},
+    {"left": 4.17, "right": 5.39, "bottom": 19.15, "top": 20.98, "across": 2},
+    {"left": 4.29, "right": 5.43, "bottom": 3.67, "top": 5.34, "across": 2},
+    {"left": 5.7, "right": 6.87, "bottom": 3.67, "top": 5.34, "across": 2},
+    {"left": 7.11, "right": 8.29, "bottom": 3.67, "top": 5.34, "across": 2}
    ],
    "bays": [
     {
-     "left": 0.71,
-     "right": 3.8,
-     "bottom": 12.05,
-     "top": 21.19,
-     "depth": 0.85,
-     "slant": 0.74,
-     "windows_across": 1,
-     "floors": [[12.55, 14.3], [15.48, 17.32], [18.42, 20.3]],
+     "left": 0.536,
+     "right": 3.512,
+     "bottom": 6.04,
+     "top": 22.63,
+     "depth": 0.78,
+     "slant": 0.73,
+     "windows_across": 3,
+     "floors": [[6.67, 8.5], [9.79, 11.62], [12.91, 14.74], [16.03, 17.86], [19.15, 20.98]],
      "reaches_roof": 1,
-     "cap": 0
+     "wall": ["#e4e3d9", 9]
     },
     {
-     "left": 5.03,
-     "right": 8.12,
-     "bottom": 12.05,
-     "top": 21.19,
-     "depth": 0.85,
-     "slant": 0.74,
-     "windows_across": 1,
-     "floors": [[12.55, 14.3], [15.48, 17.32], [18.42, 20.3]],
+     "left": 5.576,
+     "right": 8.513,
+     "bottom": 6.04,
+     "top": 22.63,
+     "depth": 0.78,
+     "slant": 0.73,
+     "windows_across": 3,
+     "floors": [[6.67, 8.5], [9.79, 11.62], [12.91, 14.74], [16.03, 17.86], [19.15, 20.98]],
      "reaches_roof": 1,
-     "cap": 0
+     "wall": ["#e4e3d9", 9]
     }
    ],
    "street_level": [
     {
-     "type": "shop",
-     "left": 2.86,
-     "right": 8.21,
-     "bottom": 0.09,
-     "top": 3.6,
-     "base": [0.31, "#262e39"],
-     "frame_color": "#262e39",
-     "transom_height": 0.95,
-     "goods": "office"
+     "type": "entry",
+     "left": 0.476,
+     "right": 2.679,
+     "bottom": 0.478,
+     "top": 4.7,
+     "arched": 1,
+     "recess": 1.15,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#393635",
+     "door_kind": "gp"
     },
-    {"type": "entry", "left": 0.69, "right": 2.92, "bottom": 0.52, "top": 4.58, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}
+    {"type": "garage", "left": 2.927, "right": 8.513, "bottom": 0.055, "top": 3.47, "color": "#3b4843", "kind": "roll"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 8.93, "at": 22.74, "style": "cl", "size": 1.13}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 8.93, "at": 22.67, "style": "sm", "size": 0.42, "color": "#f0eee5"},
+    {"type": "gable", "left": 0.516, "right": 3.552, "bottom": 22.6, "top": 23.17, "kind": "step", "color": "#e4e3d9"},
+    {"type": "gable", "left": 5.556, "right": 8.533, "bottom": 22.6, "top": 23.17, "kind": "step", "color": "#e4e3d9"},
+    {"type": "grooves", "left": 0.0, "right": 8.93, "bottom": 3.5, "top": 5.96, "spacing": 0.48, "kind": "hv"},
+    {
+     "type": "fire_escape",
+     "left": 2.679,
+     "right": 7.094,
+     "floors": [9.57, 12.69, 15.81, 18.93],
+     "color": "#969d98",
+     "ladder_down": 0,
+     "ladder_length": 0
+    }
+   ]
   }
  ]
 }

@@ -32,27 +32,50 @@
    "set_back": -0.3,
    "sidewalk_level": 11.03,
    "height": 10.63,
-   "wall": {"material": "stucco", "color": "#b2b3ac"},
-   "trim_color": "#c2d2e6",
-   "window_frame_color": "#9396a8",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#7f7472"},
-    {"left": -9, "right": 999, "bottom": 4.78, "top": 99, "color": "#b1b3b2"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 4.78, "color": "#9a908c"}
-   ],
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
+   "wall": {"material": "metal", "color": "#c4cdd3"},
+   "trim_color": "#d1d6d8",
+   "window_frame_color": "#252d30",
+   "ground_floor": {"up_to": 3.2, "material": "metal", "color": "#aeb8bf"},
+   "window_style": {"frame": 1, "kind": "grid", "recess": 0.13},
    "windows": [
-    {"left": 4.82, "right": 5.72, "bottom": 1.82, "top": 2.54, "across": 1},
-    {"left": 0.18, "right": 1.54, "bottom": 3.94, "top": 5.73, "across": 1},
-    {"left": 2.3, "right": 4.22, "bottom": 3.94, "top": 5.73, "across": 1},
-    {"left": 4.99, "right": 6.03, "bottom": 3.94, "top": 5.73, "across": 1},
-    {"left": 0.18, "right": 1.54, "bottom": 7.09, "top": 8.52, "across": 1},
-    {"left": 2.3, "right": 4.22, "bottom": 7.09, "top": 8.52, "across": 1},
-    {"left": 4.99, "right": 6.03, "bottom": 7.09, "top": 8.52, "across": 1}
+    {"left": 0.66, "right": 1.72, "bottom": 3.87, "top": 5.68, "across": 2},
+    {"left": 2.41, "right": 3.98, "bottom": 3.87, "top": 5.68, "across": 3},
+    {"left": 4.68, "right": 5.74, "bottom": 3.87, "top": 5.68, "across": 2},
+    {"left": 0.66, "right": 1.72, "bottom": 7.06, "top": 8.88, "across": 2},
+    {"left": 2.41, "right": 3.98, "bottom": 7.06, "top": 8.88, "across": 3},
+    {"left": 4.68, "right": 5.74, "bottom": 7.06, "top": 8.88, "across": 2}
    ],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 6.066, "at": 10.68, "style": "cap", "size": 1}],
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 1.216,
+     "right": 1.981,
+     "bottom": 0.052,
+     "top": 2.45,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "door_color": "#9da8ac",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 2.126, "right": 3.835, "bottom": 0.15, "top": 2.45, "color": "#7d898b", "kind": "roll"},
+    {"type": "door", "left": 4.251, "right": 5.059, "bottom": 0.06, "top": 2.45, "kind": "p", "color": "#a7b1b8"}
+   ],
+   "features": [
+    {"type": "patch", "left": 1.114, "right": 5.306, "bottom": -0.4, "top": 2.48, "color": "#98a4aa", "material": 10},
+    {
+     "type": "molding",
+     "at": 3.21,
+     "left": 0.0,
+     "right": 6.36,
+     "profile": [[0, 0], [0.05, 0.042], [0.07, 0.175], [0.12, 0.231], [0.14, 0.332], [0, 0.35]],
+     "color": "#a72e24"
+    },
+    {"type": "canopy", "left": 0.111, "right": 6.275, "height": 3.38, "thickness": 0.08, "depth": 0.3, "color": "#b9382c"},
+    {"type": "wall_lamp", "at": 1.037, "height": 2.28, "color": "#a8a9a9"},
+    {"type": "cornice", "left": 0, "right": 6.36, "at": 10.68, "style": "cap", "size": 1}
+   ],
    "wall_ends": {"left": 0, "right": 6.066, "joins_left": 0, "joins_right": 1}
   },
   {

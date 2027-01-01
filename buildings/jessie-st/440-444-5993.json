@@ -58,9 +58,9 @@
    "set_back": -0.2,
    "sidewalk_level": 10.64,
    "height": 6.63,
-   "wall": {"material": "stucco", "color": "#534f3c"},
-   "trim_color": "#585440",
-   "window_frame_color": "#534f3c",
+   "wall": {"material": "stucco", "color": "#9d714c"},
+   "trim_color": "#dccbba",
+   "window_frame_color": "#907f70",
    "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
    "windows": [
     {"left": 6.9, "right": 8.64, "bottom": 1.09, "top": 2.8, "across": 2},
@@ -93,58 +93,31 @@
    "set_back": -0.3,
    "sidewalk_level": 11.22,
    "height": 6.27,
-   "wall": {"material": "stucco", "color": "#534f3c"},
-   "trim_color": "#585440",
-   "window_frame_color": "#534f3c",
-   "paint": [
-    {"left": -9, "right": 1.5, "bottom": -9, "top": 3.23, "color": "#584138"},
-    {"left": 1.5, "right": 999, "bottom": -9, "top": 3.23, "color": "#726d56"},
-    {"left": 1.5, "right": 999, "bottom": 3.23, "top": 99, "color": "#726d56"},
-    {"left": 0.5, "right": 1.5, "bottom": 3.23, "top": 99, "color": "#584138"},
-    {"left": -9, "right": 0.5, "bottom": 3.23, "top": 3.49, "color": "#40372c"},
-    {"left": -9, "right": 0.5, "bottom": 3.49, "top": 99, "color": "#55372f"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "concrete", "color": "#777369"},
+   "trim_color": "#888377",
+   "window_frame_color": "#393a35",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {
-     "type": "shop",
-     "left": 5.03,
-     "right": 7.96,
-     "bottom": 0.07,
-     "top": 4.36,
-     "base": [0.13, "#3c392f"],
-     "frame_color": "#3c392f",
-     "transom_height": 0.95,
-     "goods": "generic",
-     "blinds": 0.15
-    },
-    {
-     "type": "entry",
-     "left": 2.18,
-     "right": 3.62,
-     "bottom": 0.02,
-     "top": 2.82,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 2
-    },
-    {
-     "type": "shop",
-     "left": 8.13,
-     "right": 13.15,
-     "bottom": 0.1,
-     "top": 2.3,
-     "base": [0.49, "#434034"],
-     "frame_color": "#2b2d2f",
-     "door": [8.23, 9.25, 0.45, "g"],
-     "goods": "gallery"
-    }
+    {"type": "door", "left": 0.725, "right": 2.175, "bottom": 0.051, "top": 2.65, "kind": "p", "color": "#69665d"},
+    {"type": "garage", "left": 3.848, "right": 6.916, "bottom": 0.059, "top": 2.7, "color": "#6e6b62", "kind": "roll"},
+    {"type": "garage", "left": 7.529, "right": 11.489, "bottom": 0.084, "top": 2.35, "color": "#30312e", "kind": "roll"},
+    {"type": "door", "left": 11.768, "right": 13.497, "bottom": 0.151, "top": 2.4, "kind": "p", "color": "#494942"}
    ],
    "features": [
+    {"type": "cornice", "left": 0, "right": 13.72, "at": 6.32, "style": "cap", "size": 0.3, "color": "#827f74"},
+    {"type": "panel", "left": 0.669, "right": 2.231, "bottom": 2.75, "top": 4.25, "color": "#706d63"},
+    {"type": "panel", "left": 3.793, "right": 6.972, "bottom": 2.75, "top": 4.2, "color": "#706d63"},
+    {"type": "panel", "left": 7.473, "right": 13.497, "bottom": 2.45, "top": 4.1, "color": "#706d63"},
+    {"type": "pilaster", "left": 0.056, "right": 0.558, "bottom": -0.099, "top": 5.9, "color": "#817d72"},
+    {"type": "pilaster", "left": 3.514, "right": 3.793, "bottom": -0.091, "top": 4.25, "color": "#817d72"},
+    {"type": "pilaster", "left": 6.972, "right": 7.418, "bottom": -0.074, "top": 4.25, "color": "#817d72"},
+    {"type": "pipe", "at": 0.112, "bottom": 0.5, "top": 6.15, "color": "#98958b"},
+    {"type": "wall_lamp", "at": 0.781, "height": 3.65, "color": "#45463f"},
+    {"type": "wall_lamp", "at": 2.956, "height": 3.75, "color": "#b1afa1"},
+    {"type": "wall_lamp", "at": 7.083, "height": 4.2, "color": "#aaa99f"},
+    {"type": "wall_lamp", "at": 13.664, "height": 4.15, "color": "#aaa99f"},
     {
      "type": "awning",
      "left": 6.479,
@@ -155,8 +128,7 @@
      "color": "#2a2b25",
      "text": "",
      "options": {"c": "#30312a"}
-    },
-    {"type": "cornice", "left": 0, "right": 13.72, "at": 6.32, "style": "cap", "size": 1}
+    }
    ]
   }
  ]

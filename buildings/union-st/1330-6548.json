@@ -170,36 +170,38 @@
    "set_back": -0.3,
    "sidewalk_level": 64.03,
    "height": 9.67,
-   "wall": {"material": "wood_siding", "color": "#756c64"},
-   "trim_color": "#c1c1b4",
-   "window_frame_color": "#94988d",
-   "paint": [
-    {"left": -9, "right": 1.19, "bottom": -9, "top": 4.6, "color": "#57554c"},
-    {"left": 1.19, "right": 999, "bottom": -9, "top": 4.6, "color": "#95887a"},
-    {"left": 3.48, "right": 999, "bottom": 4.6, "top": 6.68, "color": "#756c64"},
-    {"left": 1.19, "right": 999, "bottom": 6.68, "top": 99, "color": "#756c64"},
-    {"left": 1.19, "right": 3.48, "bottom": 4.6, "top": 6.68, "color": "#756c64"},
-    {"left": -9, "right": 1.19, "bottom": 4.6, "top": 99, "color": "#756c64"}
+   "wall": {"material": "stucco", "color": "#938e80"},
+   "trim_color": "#ddd8cb",
+   "window_frame_color": "#e1dfd5",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 1.42, "right": 2.07, "bottom": 0.85, "top": 1.95, "across": 1},
+    {"left": 3.07, "right": 3.77, "bottom": 0.85, "top": 1.95, "across": 1},
+    {"left": 1.62, "right": 2.72, "bottom": 3.2, "top": 4.9, "across": 1},
+    {"left": 2.92, "right": 3.97, "bottom": 3.2, "top": 4.9, "across": 1}
    ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#626155", "kind": "dh", "recess": 0.13},
-   "windows": [],
-   "bays": [
-    {
-     "left": 0.45,
-     "right": 3.42,
-     "bottom": 0.41,
-     "top": 8.43,
-     "depth": 0.85,
-     "slant": 0.52,
-     "windows_across": 1,
-     "floors": [[0.66, 1.72], [2.87, 4.84], [5.71, 7.5]],
-     "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#8e8977", 9]
-    }
-   ],
+   "bays": [{"left": 1.57, "right": 4.27, "bottom": 5.15, "top": 9.05, "depth": 0.65, "slant": 0.55, "windows_across": 3, "floors": [[6.2, 8.15]]}],
    "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 4.77, "at": 9.79, "style": "cl", "size": 0.97}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 4.77, "at": 9.72, "style": "cl", "size": 0.45, "color": "#d4cfc2"},
+    {"type": "gable", "left": 1.57, "right": 4.27, "bottom": 9.65, "top": 10.05, "kind": "step", "color": "#aaa598"},
+    {
+     "type": "molding",
+     "at": 2.45,
+     "left": 0.0,
+     "right": 4.77,
+     "profile": [[0, 0], [0.05, 0.036], [0.07, 0.15], [0.12, 0.198], [0.14, 0.285], [0, 0.3]],
+     "color": "#d9d5c9"
+    },
+    {
+     "type": "molding",
+     "at": 3.05,
+     "left": 0.0,
+     "right": 4.77,
+     "profile": [[0, 0], [0.05, 0.01], [0.07, 0.04], [0.12, 0.053], [0.14, 0.076], [0, 0.08]],
+     "color": "#d5d0c3"
+    }
+   ]
   }
  ]
 }

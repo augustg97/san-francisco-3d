@@ -12,7 +12,8 @@ def art(t,w,h,c,st):
     if W<H*.42*len(t): H=max(.07,W/(len(t)*.5))
     return [['t',t,round(w*125),round(h*125),round(H*250),round(W*250),c,f,0,0]]
 CL=re.compile(r'\b(MD|DDS|PhD|Esq|Attorney)\b|leas(e|ing)\b|^rent$|for (rent|sale)|available|vacant|\bSF\b|^sf-|full building|^(space|cbre|newmark|go|gar|h|l|y|n\. clark.*)$|realty|real estate|^\W*(\+?1 )?\(?\d{3}\)?[- ]\d{3}',re.I)
-def words(t): t=re.sub(r'\s+',' ',str(t or '')).strip(); return '' if CL.search(t) or len(t)>44 else t
+PR=re.compile('('+json.load(open(R+'private_signs.json'))['name']+')',re.I); ODD=re.compile(r'f\*ck|[★◆♥♡→←↓↑□■●▲▼′″*~]')
+def words(t): t=ODD.sub(' ',str(t or '')); t=re.sub(r'\s+',' ',t).strip(); return '' if CL.search(t) or PR.search(t) or len(t)>44 else t
 ONE=set('column ornament lamp ac pipe flag blade'.split())
 def shift(a,f):   # every position along the wall goes through f
     X=lambda v:f(v) if num(v) else v; a=json.loads(json.dumps(a))
@@ -87,7 +88,7 @@ def build(f,a):
         l,r=p; z=gu((l+r)/2); lo=min(gu(l),gu(r)); b=float(s.get('b') or 0); tp=min(float(s['t']),H-.25)
         # the model counts from the sidewalk at the grid's zero; the page keeps the true ground at each opening
         b=lo+.05 if abs(b-z)<.5 or s['type'] in('shop','garage') else max(b,lo+.02); tp=max(tp,z+1.95); ty=s.get('type')
-        if tp>H-.15 or any(l<x[2]-.05 and r>x[1]+.05 for x in S): continue
+        if tp>H-.15 or tp-b<.3 or any(l<x[2]-.05 and r>x[1]+.05 for x in S): continue
         if ty=='shop':
             bs=s.get('base') or [.45,'#5a554e']; o=dict(b=[r2(np.clip(bs[0]+z-lo,.05,1.4)),hx(bs[1])],f=hx(s.get('frame'),'#2b2d2f')); d=s.get('door')
             if isinstance(d,list) and len(d)>1 and num(d[0],d[1]) and d[0]>l-.2 and d[1]<r+.2 and .6<d[1]-d[0]<2.6: o['d']=[r2(max(d[0],l+.03)),r2(min(d[1],r-.03)),r2(np.clip(d[2] if len(d)>2 and num(d[2]) else .3,0,1.6)),'g' if len(d)<4 or d[3]!=0 else 0]
@@ -109,7 +110,7 @@ def build(f,a):
         if r-l<1. or t_-b<1.5 or not F or b<2.2 or any(l<x[1]-.03 and r>x[0]+.03 for x in co): continue
         bt=[x for x in SB if x[0]<r and x[1]>l]; b=max(b,min([b]+[x[3]+.1 for x in bt if x[3]>b-.0])) if 0 else max([b]+[x[3]+.08 for x in bt if x[3]<b+1.2]); F=[x for x in F if x[0]>b+.1]
         if not F: continue
-        m=int(np.clip(m or 3,1,5)); ch=float(np.clip(ch,0,(r-l)*.34)); co.append([r2(l),r2(r),'b',dict(z0=r2(b),z1=r2(t_+(f.get('_u',0) if t_>H0-.5 else 0)),d=r2(np.clip(d or .8,.3,1.3)),ch=r2(ch),n=m,F=F,**({'rt':1} if t_>H0-.5 else {}),**({'bm':[tame(hx(o[0])),9]} if o and hx(o[0],'') and hx(o[0])!=q['m'][1] else {}))])
+        m=int(np.clip(m or 3,1,5)); ch=float(np.clip(ch,0,(r-l)*.34)); co.append([r2(l),r2(r),'b',dict(z0=r2(b),z1=r2(min(H+.05,t_+(f.get('_u',0) if t_>H0-.5 else 0))),d=r2(np.clip(d or .8,.3,1.3)),ch=r2(ch),n=m,F=F,**({'rt':1} if t_>H0-.5 else {}),**({'bm':[tame(hx(o[0])),9]} if o and hx(o[0],'') and hx(o[0])!=q['m'][1] else {}))])
     CB=[(c[0],c[1],c[3]['z0'],c[3]['z1']) for c in co]; W=[]
     for w_ in a.get('W') or []:
         if not(isinstance(w_,list) and len(w_)>3 and num(*w_[:4])): continue
@@ -136,7 +137,7 @@ def build(f,a):
                 top=x[3] if x[3]<H0-1.2 else H+.05; X.append(['crown',0 if l<.5 else r2(l),r2(L if r>L-.5 else r),r2(top),x[4] if x[4] in('cl','sm','cap') else 'sm',r2(np.clip(x[5] if num(x[5]) else .7,.3,1.4)),*([hx(x[6])] if len(x)>6 and hx(x[6],'') else [])])
             elif k=='band':
                 z=x[3]; h=float(np.clip(x[4],.08,.7)); 
-                if 1<z<H-.5 and not hit(x[1]+.1,x[2]-.1,z,z+h,CB): X.append(['run',r2(z),r2(max(0,x[1])),r2(min(L,x[2])),[[0,0],[.05,r2(h*.12)],[.07,r2(h*.5)],[.12,r2(h*.66)],[.14,r2(h*.95)],[0,r2(h)]],*([hx(x[5])] if len(x)>5 and hx(x[5],'') else [])])
+                if 1<z<H-.5 and min(L,x[2])-max(0,x[1])>.15 and not hit(x[1]+.1,x[2]-.1,z,z+h,CB): X.append(['run',r2(z),r2(max(0,x[1])),r2(min(L,x[2])),[[0,0],[.05,r2(h*.12)],[.07,r2(h*.5)],[.12,r2(h*.66)],[.14,r2(h*.95)],[0,r2(h)]],*([hx(x[5])] if len(x)>5 and hx(x[5],'') else [])])
             elif k=='fire_escape':
                 F=[r2(v) for v in sorted(x[3]) if 2.6<v<H-1]; p=span(x[1],x[2])
                 if F and p and p[1]-p[0]>1.2: X.append(['fe',r2(p[0]),r2(p[1]),F,hx(x[4],'#3a3a3a'),0,0])
@@ -192,7 +193,7 @@ def more(X,x,L,H,q,W,S,co,gu):   # the parts that the second brief (raw/cards3) 
         if r-l>1 and t-H>.35: X.append(['gab',l,r,r2(b),r2(t),x[5] if x[5] in('step','round') else 'point',*C(6)])
     elif k=='pent':
         l,r=lim(x[1],x[2])
-        if r-l>.6 and x[4]-x[3]>.15 and x[3]>2: X.append(['pent',l,r,r2(x[3]),r2(min(x[4],H)),r2(np.clip(x[5],.2,1.6)),x[6] if x[6] in('shingle','metal') else 'tile',*C(7)])
+        if r-l>.6 and min(x[4],H)-x[3]>.15 and x[3]>2: X.append(['pent',l,r,r2(x[3]),r2(min(x[4],H)),r2(np.clip(x[5],.2,1.6)),x[6] if x[6] in('shingle','metal') else 'tile',*C(7)])
     elif k=='balcony':
         l,r=lim(x[1],x[2])
         if r-l>.7 and 2.2<x[3]<H-1: X.append(['bal',l,r,r2(x[3]),r2(np.clip(x[4],.3,2)),x[5] if x[5] in('solid','glass') else 'bars',*C(6)])

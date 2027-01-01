@@ -46,44 +46,38 @@
    "set_back": -0.3,
    "sidewalk_level": 37.54,
    "height": 6.26,
-   "wall": {"material": "stucco", "color": "#babbb0"},
-   "trim_color": "#d8c9c3",
-   "window_frame_color": "#babbb0",
-   "ground_floor": {"up_to": 3.96, "material": "paint", "color": "#6b6a73"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.96, "color": "#525765"},
-    {"left": -9, "right": 4.52, "bottom": 3.96, "top": 5.47, "color": "#525765"},
-    {"left": 4.52, "right": 999, "bottom": 3.96, "top": 5.47, "color": "#343240"},
-    {"left": -9, "right": 999, "bottom": 5.47, "top": 99, "color": "#c9cbc1"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#e6ded3"},
+   "trim_color": "#eee4d4",
+   "window_frame_color": "#38373a",
+   "ground_floor": {"up_to": 3.69, "material": "paint", "color": "#a49c8f"},
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
      "left": 0.12,
-     "right": 2.49,
-     "bottom": 0.06,
-     "top": 3.66,
-     "base": [0.72, "#5d5d64"],
-     "frame_color": "#353139",
-     "transom_height": 0.95,
-     "goods": "grocery"
-    },
-    {
-     "type": "shop",
-     "left": 4.61,
-     "right": 7.79,
-     "bottom": 0.28,
-     "top": 3.44,
-     "base": [0.56, "#5d5d64"],
-     "frame_color": "#322d37",
+     "right": 8.12,
+     "bottom": 0.047,
+     "top": 3.69,
+     "base": [1.244, "#a4a29a"],
+     "frame_color": "#393637",
+     "door": [2.852, 5.388, 0.8, "g"],
+     "transom_height": 1.0,
      "goods": "grocery"
     }
    ],
    "features": [
-    {"type": "cornice", "left": 0, "right": 8.24, "at": 6.38, "style": "cl", "size": 0.65},
+    {
+     "type": "molding",
+     "at": 5.19,
+     "left": 0.0,
+     "right": 8.24,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#efe4d2"
+    },
+    {"type": "ornament", "at": 4.12, "height": 6.19, "size": 0.9, "kind": "swag", "color": "#d7cabc"},
+    {"type": "cornice", "left": 0, "right": 8.24, "at": 6.31, "style": "cap", "size": 1},
     {
      "type": "awning_traced",
      "left": 0.008,

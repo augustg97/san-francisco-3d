@@ -43,22 +43,52 @@
    "set_back": -0.3,
    "sidewalk_level": 39.34,
    "height": 5.26,
-   "wall": {"material": "stucco", "color": "#656b6e"},
-   "trim_color": "#636878",
-   "window_frame_color": "#484d4f",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.16, "color": "#50585b"},
-    {"left": 1.49, "right": 3.58, "bottom": 3.16, "top": 4.27, "color": "#50585b"},
-    {"left": -9, "right": 0.8, "bottom": 3.16, "top": 4.27, "color": "#50585b"},
-    {"left": -9, "right": 999, "bottom": 4.27, "top": 99, "color": "#868386"},
-    {"left": 0.8, "right": 1.49, "bottom": 3.16, "top": 4.27, "color": "#50585b"},
-    {"left": 3.58, "right": 999, "bottom": 3.16, "top": 4.27, "color": "#514d4a"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 4.24, "right": 5.77, "bottom": 2.96, "top": 4.34, "across": 2}],
+   "wall": {"material": "stucco", "color": "#999390"},
+   "trim_color": "#77716e",
+   "window_frame_color": "#242329",
+   "window_style": {"frame": 0, "kind": "tr", "recess": 0.13},
+   "windows": [],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 5.87, "at": 5.38, "style": "cl", "size": 0.61}]
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.55,
+     "right": 3.7,
+     "bottom": 0.055,
+     "top": 4.33,
+     "base": [0.22, "#29292c"],
+     "frame_color": "#232329",
+     "door": [1.45, 3.35, 0.15, "g"],
+     "transom_height": 1.45,
+     "goods": "empty"
+    },
+    {
+     "type": "shop",
+     "left": 4.25,
+     "right": 5.75,
+     "bottom": 0.092,
+     "top": 4.33,
+     "base": [0.211, "#29292c"],
+     "frame_color": "#232329",
+     "transom_height": 1.45,
+     "goods": "empty"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 5.87, "at": 5.31, "style": "cap", "size": 1},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 2.95,
+     "right": 5.84,
+     "bottom": 5.18,
+     "top": 5.63,
+     "color": "#999390",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   }
  ]
 }

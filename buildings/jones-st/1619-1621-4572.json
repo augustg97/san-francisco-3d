@@ -16,36 +16,45 @@
    "set_back": -0.3,
    "sidewalk_level": 85.29,
    "height": 13.41,
-   "wall": {"material": "stucco", "color": "#bcc1c5"},
-   "trim_color": "#c6cbcf",
-   "window_frame_color": "#7c7f81",
-   "paint": [
-    {"left": -9, "right": 2.38, "bottom": -9, "top": 4.0, "color": "#424240"},
-    {"left": -9, "right": 2.38, "bottom": 4.0, "top": 4.6, "color": "#96969a"},
-    {"left": 2.38, "right": 999, "bottom": -9, "top": 4.6, "color": "#575857"},
-    {"left": 3.37, "right": 999, "bottom": 4.6, "top": 99, "color": "#96969a"},
-    {"left": 2.38, "right": 3.37, "bottom": 4.7, "top": 11.41, "color": "#96969a"},
-    {"left": -9, "right": 2.38, "bottom": 7.51, "top": 8.51, "color": "#96969a"},
-    {"left": -9, "right": 2.38, "bottom": 10.81, "top": 99, "color": "#96969a"},
-    {"left": 2.38, "right": 3.37, "bottom": 11.41, "top": 99, "color": "#96969a"},
-    {"left": -9, "right": 2.38, "bottom": 4.6, "top": 7.51, "color": "#96969a"},
-    {"left": -9, "right": 2.38, "bottom": 8.51, "top": 10.81, "color": "#96969a"},
-    {"left": 2.38, "right": 3.37, "bottom": 4.6, "top": 4.7, "color": "#96969a"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#545356", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#959da5"},
+   "trim_color": "#e4e5df",
+   "window_frame_color": "#e0e2df",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 0.1, "right": 1.77, "bottom": 0.23, "top": 2.25, "across": 2},
-    {"left": 3.61, "right": 4.16, "bottom": 0.71, "top": 2.91, "across": 1},
-    {"left": 2.36, "right": 3.0, "bottom": 1.61, "top": 2.68, "across": 1},
-    {"left": 0.1, "right": 2.21, "bottom": 4.41, "top": 7.1, "across": 4},
-    {"left": 3.17, "right": 3.7, "bottom": 5.27, "top": 7.1, "across": 1},
-    {"left": 0.1, "right": 1.77, "bottom": 8.56, "top": 10.75, "across": 3},
-    {"left": 3.17, "right": 3.7, "bottom": 9.28, "top": 11.16, "across": 1},
-    {"left": 0.1, "right": 2.16, "bottom": 11.91, "top": 13.16, "across": 2}
+    {"left": 1.05, "right": 2.92, "bottom": 11.61, "top": 12.86, "across": 2},
+    {"left": 0.43, "right": 3.02, "bottom": 8.51, "top": 10.21, "across": 3},
+    {"left": 0.43, "right": 3.02, "bottom": 4.51, "top": 6.31, "across": 3},
+    {"left": 3.4, "right": 3.92, "bottom": 1.46, "top": 2.46, "across": 1}
    ],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 4.26, "at": 13.53, "style": "cl", "size": 0.68}]
+   "street_level": [{"type": "garage", "left": 0.335, "right": 2.968, "bottom": 0.057, "top": 2.21, "color": "#a5aaa9"}],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 4.26, "at": 13.46, "style": "sm", "size": 0.3, "color": "#a9a9a5"},
+    {"type": "balcony", "left": 0.0, "right": 3.59, "floor": 8.26, "depth": 0.95, "kind": "bars", "color": "#e1e3df"},
+    {"type": "balcony", "left": 0.0, "right": 3.59, "floor": 4.21, "depth": 0.95, "kind": "bars", "color": "#e1e3df"},
+    {"type": "canopy", "left": 0.0, "right": 3.781, "height": 11.46, "thickness": 0.25, "depth": 1.05, "color": "#d6d9d7"},
+    {"type": "column", "at": 0.191, "bottom": 8.31, "top": 11.41, "thickness": 0.15, "color": "#e8e8e2"},
+    {"type": "column", "at": 3.398, "bottom": 8.31, "top": 11.41, "thickness": 0.15, "color": "#e8e8e2"},
+    {"type": "column", "at": 0.191, "bottom": 4.26, "top": 7.36, "thickness": 0.15, "color": "#e8e8e2"},
+    {"type": "column", "at": 3.398, "bottom": 4.26, "top": 7.36, "thickness": 0.15, "color": "#e8e8e2"},
+    {
+     "type": "molding",
+     "at": 7.41,
+     "left": 0.0,
+     "right": 3.59,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#d2d6d5"
+    },
+    {
+     "type": "molding",
+     "at": 4.06,
+     "left": 0.0,
+     "right": 3.59,
+     "profile": [[0, 0], [0.05, 0.026], [0.07, 0.11], [0.12, 0.145], [0.14, 0.209], [0, 0.22]],
+     "color": "#e4e5df"
+    },
+    {"type": "wall_lamp", "at": 3.638, "height": 2.71, "color": "#393b3c"}
+   ]
   }
  ]
 }

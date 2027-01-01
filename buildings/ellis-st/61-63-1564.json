@@ -38,45 +38,49 @@
    "set_back": -0.3,
    "sidewalk_level": 12.78,
    "height": 12.27,
-   "wall": {"material": "wood_siding", "color": "#b09472"},
-   "trim_color": "#b99c79",
-   "window_frame_color": "#756a5d",
-   "ground_floor": {"up_to": 3.16, "material": "paint", "color": "#b9bbb0"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.16, "color": "#64615f"},
-    {"left": 0.5, "right": 7.39, "bottom": 5.11, "top": 8.51, "color": "#8d7e6e"},
-    {"left": -9, "right": 3.1, "bottom": 3.16, "top": 3.21, "color": "#40433f"},
-    {"left": 0.5, "right": 4.99, "bottom": 8.92, "top": 9.82, "color": "#8d7e6e"},
-    {"left": -9, "right": 0.5, "bottom": 3.21, "top": 99, "color": "#8d7e6e"},
-    {"left": 3.1, "right": 999, "bottom": 3.16, "top": 3.21, "color": "#64615f"},
-    {"left": 4.99, "right": 7.39, "bottom": 8.92, "top": 9.82, "color": "#8d7e6e"},
-    {"left": 7.39, "right": 999, "bottom": 4.61, "top": 7.61, "color": "#8d7e6e"},
-    {"left": 3.8, "right": 7.39, "bottom": 8.51, "top": 8.92, "color": "#8d7e6e"},
-    {"left": 7.39, "right": 999, "bottom": 7.61, "top": 99, "color": "#8d7e6e"},
-    {"left": 0.5, "right": 7.39, "bottom": 9.82, "top": 99, "color": "#8d7e6e"},
-    {"left": 1.7, "right": 3.8, "bottom": 8.51, "top": 8.92, "color": "#8d7e6e"},
-    {"left": 0.5, "right": 7.39, "bottom": 4.61, "top": 5.11, "color": "#8d7e6e"},
-    {"left": 0.5, "right": 999, "bottom": 3.21, "top": 4.61, "color": "#a34b51"},
-    {"left": 0.5, "right": 1.7, "bottom": 8.51, "top": 8.92, "color": "#8d7e6e"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 1.67, "right": 6.21, "bottom": 5.36, "top": 8.49, "across": 3}],
+   "wall": {"material": "paint", "color": "#e4d1ad"},
+   "trim_color": "#f0dfbc",
+   "window_frame_color": "#493a33",
+   "ground_floor": {"up_to": 5.05, "material": "paint", "color": "#513b32"},
+   "window_style": {"frame": 3, "kind": "tr", "recess": 0.13},
+   "windows": [{"left": 1.75, "right": 6.3, "bottom": 5.7, "top": 8.7, "across": 4}],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 3.25,
-     "right": 6.75,
-     "bottom": 0.06,
-     "top": 2.0,
-     "base": [0.12, "#1d1d1d"],
-     "frame_color": "#1d1d1d",
-     "goods": "dine",
-     "blinds": 0.45
+     "left": 0.12,
+     "right": 7.75,
+     "bottom": 0.061,
+     "top": 4.95,
+     "base": [0.309, "#352c26"],
+     "frame_color": "#392f2b",
+     "door": [2.55, 3.95, 0.85, "g"],
+     "transom_height": 1.65,
+     "goods": "dine"
     }
    ],
    "features": [
-    {"type": "fire_escape", "left": 1.16, "right": 6.6, "floors": [5.06], "color": "#b69977", "ladder_down": 0, "ladder_length": 0},
+    {"type": "cornice", "left": 0, "right": 7.99, "at": 12.32, "style": "cl", "size": 1.25, "color": "#e8d4ae"},
+    {
+     "type": "molding",
+     "at": 9.83,
+     "left": 0.05,
+     "right": 7.95,
+     "profile": [[0, 0], [0.05, 0.028], [0.07, 0.115], [0.12, 0.152], [0.14, 0.218], [0, 0.23]],
+     "color": "#bda784"
+    },
+    {
+     "type": "molding",
+     "at": 5.17,
+     "left": 0.05,
+     "right": 7.95,
+     "profile": [[0, 0], [0.05, 0.046], [0.07, 0.19], [0.12, 0.251], [0.14, 0.361], [0, 0.38]],
+     "color": "#d7bb91"
+    },
+    {"type": "pilaster", "left": 0.65, "right": 1.3, "bottom": 5.2, "top": 10.1, "color": "#dfc9a6"},
+    {"type": "pilaster", "left": 6.85, "right": 7.35, "bottom": 5.2, "top": 10.1, "color": "#dfc9a6"},
+    {"type": "fire_escape", "left": 1.15, "right": 7.05, "floors": [3.3, 5.6], "color": "#c8b898", "ladder_down": 0, "ladder_length": 0},
+    {"type": "wall_lamp", "at": 0.85, "height": 4.3, "color": "#382e27"},
     {
      "type": "awning",
      "left": 0.7,
@@ -88,8 +92,15 @@
      "text": "John’s Grill",
      "options": {"c": "#a49784"}
     },
-    {"type": "molding", "at": 3.31, "left": 0, "right": 7.99, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 7.99, "at": 12.32, "style": "cap", "size": 1}
+    {
+     "type": "blade_sign",
+     "at": 7.65,
+     "bottom": 3.45,
+     "top": 6.3,
+     "width": 1.35,
+     "color": "#25463d",
+     "lines": [["John's", 0.5, 0.25, 0.143, "#f9e8c8", 5], ["Grill", 0.5, 0.75, 0.143, "#f9e8c8", 5]]
+    }
    ]
   }
  ]

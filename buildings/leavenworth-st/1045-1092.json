@@ -17,33 +17,58 @@
    "set_back": -0.3,
    "sidewalk_level": 80.76,
    "height": 11.64,
-   "wall": {"material": "wood_siding", "color": "#b5b7b4"},
-   "trim_color": "#bec0bd",
-   "window_frame_color": "#636464",
-   "ground_floor": {"up_to": 4.46, "material": "wood_siding", "color": "#6a6965"},
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 0.1, "right": 1.14, "bottom": 2.34, "top": 3.8, "across": 3},
-    {"left": 4.66, "right": 6.49, "bottom": 2.34, "top": 4.07, "across": 3},
-    {"left": 2.21, "right": 2.84, "bottom": 5.39, "top": 7.07, "across": 1},
-    {"left": 4.85, "right": 5.48, "bottom": 5.39, "top": 7.07, "across": 1}
+   "wall": {"material": "wood_siding", "color": "#d3cdbd"},
+   "trim_color": "#eee8d8",
+   "window_frame_color": "#e6e2d6",
+   "ground_floor": {"up_to": 2.21, "material": "paint", "color": "#49433e"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [],
+   "bays": [
+    {
+     "left": 0.7,
+     "right": 3.677,
+     "bottom": 4.61,
+     "top": 11.64,
+     "depth": 0.75,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[5.61, 7.31], [8.61, 10.31]],
+     "reaches_roof": 1
+    },
+    {
+     "left": 4.9,
+     "right": 7.65,
+     "bottom": 2.21,
+     "top": 11.64,
+     "depth": 0.8,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[2.41, 4.01], [5.31, 7.01], [8.31, 10.01]],
+     "reaches_roof": 1
+    }
    ],
-   "bays": [],
    "street_level": [
     {
      "type": "entry",
-     "left": 1.26,
-     "right": 2.95,
-     "bottom": 0.13,
-     "top": 4.16,
+     "left": 1.019,
+     "right": 3.305,
+     "bottom": 0.094,
+     "top": 4.21,
      "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 3
+     "recess": 1.05,
+     "trim_width": 0.16,
+     "steps": 5,
+     "door_color": "#352b26",
+     "door_kind": "gp"
     }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.69, "at": 11.69, "style": "cap", "size": 1}]
+   "features": [
+    {"type": "cornice", "left": 0.594, "right": 3.784, "at": 4.81, "style": "cl", "size": 0.3, "color": "#eee7d5"},
+    {"type": "cornice", "left": 4.794, "right": 7.69, "at": 4.66, "style": "cl", "size": 0.3, "color": "#eee7d5"},
+    {"type": "pilaster", "left": 0.7, "right": 1.019, "bottom": 2.06, "top": 4.66, "color": "#e7e2d2"},
+    {"type": "pilaster", "left": 3.305, "right": 3.624, "bottom": 2.06, "top": 4.66, "color": "#e7e2d2"},
+    {"type": "wall_lamp", "at": 3.73, "height": 3.51, "color": "#514a3d"}
+   ]
   }
  ]
 }

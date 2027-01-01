@@ -30,41 +30,74 @@
    "set_back": -0.3,
    "sidewalk_level": 55.85,
    "height": 12.25,
-   "wall": {"material": "wood_siding", "color": "#aaafb7"},
-   "trim_color": "#bac3d2",
-   "window_frame_color": "#515760",
-   "ground_floor": {"up_to": 0.6, "material": "wood_siding", "color": "#888f96"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 0.6, "color": "#b7b8b3"},
-    {"left": 1.98, "right": 999, "bottom": 3.62, "top": 7.73, "color": "#b7b8b3"},
-    {"left": 1.98, "right": 999, "bottom": 7.73, "top": 10.04, "color": "#b7b8b3"},
-    {"left": -9, "right": 1.98, "bottom": 4.42, "top": 10.04, "color": "#b7b8b3"},
-    {"left": -9, "right": 2.97, "bottom": 0.6, "top": 3.62, "color": "#b7b8b3"},
-    {"left": 1.58, "right": 999, "bottom": 10.04, "top": 10.84, "color": "#b7b8b3"},
-    {"left": -9, "right": 1.58, "bottom": 10.04, "top": 99, "color": "#b7b8b3"},
-    {"left": 1.58, "right": 999, "bottom": 10.84, "top": 99, "color": "#b7b8b3"},
-    {"left": 2.97, "right": 999, "bottom": 0.6, "top": 3.62, "color": "#b7b8b3"},
-    {"left": -9, "right": 1.98, "bottom": 3.62, "top": 4.02, "color": "#b7b8b3"},
-    {"left": -9, "right": 1.98, "bottom": 4.02, "top": 4.42, "color": "#b7b8b3"}
+   "wall": {"material": "stucco", "color": "#d4d2c6"},
+   "trim_color": "#e5e1d3",
+   "window_frame_color": "#414649",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 0.4, "right": 1.4, "bottom": 2.45, "top": 4.15, "across": 1, "arched": 1},
+    {"left": 1.6, "right": 2.2, "bottom": 2.45, "top": 3.45, "across": 1},
+    {"left": 0.4, "right": 1.4, "bottom": 0.95, "top": 1.55, "across": 1}
    ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 3.74, "right": 4.37, "bottom": 5.5, "top": 7.2, "across": 1}, {"left": 3.74, "right": 4.37, "bottom": 8.6, "top": 10.29, "across": 1}],
    "bays": [
     {
-     "left": 0.02,
-     "right": 1.78,
-     "bottom": 0.65,
-     "top": 11.26,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[1.15, 1.62], [2.49, 3.47], [5.24, 6.79], [8.07, 9.61]],
-     "reaches_roof": 1,
-     "cap": 0
+     "left": 0.04,
+     "right": 1.8,
+     "bottom": 4.45,
+     "top": 10.65,
+     "depth": 0.65,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[5.45, 7.05], [8.45, 10.05]]
+    },
+    {
+     "left": 3.5,
+     "right": 4.71,
+     "bottom": 4.45,
+     "top": 10.65,
+     "depth": 0.65,
+     "slant": 0.411,
+     "windows_across": 3,
+     "floors": [[5.45, 7.05], [8.45, 10.05]]
     }
    ],
-   "street_level": [{"type": "entry", "left": 3.72, "right": 4.63, "bottom": 0.78, "top": 4.15, "arched": 1, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}],
-   "features": [{"type": "cornice", "left": 0, "right": 4.75, "at": 12.37, "style": "cl", "size": 0.78}]
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 3.3,
+     "right": 4.63,
+     "bottom": 0.609,
+     "top": 4.15,
+     "arched": 1,
+     "recess": 0.9,
+     "trim_width": 0.16,
+     "steps": 2,
+     "door_color": "#29312f",
+     "door_kind": "gp"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 4.75, "at": 12.3, "style": "cl", "size": 0.65, "color": "#e2dfd1"},
+    {
+     "type": "molding",
+     "at": 10.95,
+     "left": 0.0,
+     "right": 4.75,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#e4e0d5"
+    },
+    {
+     "type": "molding",
+     "at": 1.85,
+     "left": 0.0,
+     "right": 4.75,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#bcbcb5"
+    },
+    {"type": "cornice", "left": 0, "right": 1.8, "at": 7.45, "style": "sm", "size": 0.3, "color": "#e6e2d7"},
+    {"type": "cornice", "left": 3.5, "right": 4.75, "at": 7.45, "style": "sm", "size": 0.3, "color": "#e6e2d7"},
+    {"type": "column", "at": 3.3, "bottom": 1.85, "top": 3.55, "thickness": 0.18, "color": "#e6e2d7"}
+   ]
   },
   {
    "front": "12878",

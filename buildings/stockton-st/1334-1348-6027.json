@@ -50,37 +50,48 @@
    "set_back": -0.3,
    "sidewalk_level": 29.53,
    "height": 12.07,
-   "wall": {"material": "wood_siding", "color": "#8e887c"},
-   "trim_color": "#c4ac8c",
-   "window_frame_color": "#a1aab3",
-   "paint": [
-    {"left": -9, "right": 1.01, "bottom": -9, "top": 4.6, "color": "#908679"},
-    {"left": 1.01, "right": 999, "bottom": -9, "top": 4.6, "color": "#908679"},
-    {"left": -9, "right": 1.01, "bottom": 4.6, "top": 99, "color": "#8e887c"},
-    {"left": 1.01, "right": 999, "bottom": 4.6, "top": 7.98, "color": "#8e887c"},
-    {"left": 1.01, "right": 999, "bottom": 7.98, "top": 99, "color": "#8e887c"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#c3a784", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#bd9d71"},
+   "trim_color": "#dbc39e",
+   "window_frame_color": "#5d605a",
+   "ground_floor": {"up_to": 4.33, "material": "paint", "color": "#e2dfd5"},
+   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
    "windows": [],
    "bays": [
     {
-     "left": 1.38,
-     "right": 3.61,
-     "bottom": 4.54,
-     "top": 11.07,
-     "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[5.51, 7.17], [8.17, 9.83]],
-     "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#8c6d47", 9]
+     "left": 0.4,
+     "right": 2.8,
+     "bottom": 4.53,
+     "top": 11.53,
+     "depth": 0.65,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[5.73, 7.53], [8.73, 10.53]]
     }
    ],
    "street_level": [
-    {"type": "shop", "left": 1.32, "right": 3.51, "bottom": 0.06, "top": 2.54, "base": [0.4, "#a7a9ad"], "frame_color": "#241d1d", "goods": "grocery"}
+    {
+     "type": "shop",
+     "left": 0.12,
+     "right": 3.5,
+     "bottom": 0.052,
+     "top": 2.63,
+     "base": [0.152, "#403c35"],
+     "frame_color": "#30332e",
+     "door": [0.4, 1.4, 0.5, "g"],
+     "transom_height": 0.5,
+     "goods": "empty"
+    }
    ],
    "features": [
+    {"type": "cornice", "left": 0, "right": 2.8, "at": 12.12, "style": "cap", "size": 0.55, "color": "#c9b48f"},
+    {
+     "type": "molding",
+     "at": 11.53,
+     "left": 0.4,
+     "right": 2.8,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#927653"
+    },
     {
      "type": "awning",
      "left": -0.05,
@@ -92,7 +103,6 @@
      "text": "STOCKTON",
      "options": {"c": "#aebad7"}
     },
-    {"type": "cornice", "left": 0, "right": 3.63, "at": 12.19, "style": "cl", "size": 0.78},
     {
      "type": "awning_traced",
      "left": 1.028,

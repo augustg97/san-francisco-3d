@@ -13,19 +13,42 @@
    "set_back": -0.3,
    "sidewalk_level": 29.57,
    "height": 12.13,
-   "wall": {"material": "wood_siding", "color": "#b1a292"},
-   "trim_color": "#d3c5b7",
-   "window_frame_color": "#a0a5ad",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#906c5b"},
-    {"left": -9, "right": 999, "bottom": 4.71, "top": 99, "color": "#c5ac95"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 4.71, "color": "#c5ac95"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.91, "right": 3.11, "bottom": 5.8, "top": 7.65, "across": 2}, {"left": 0.91, "right": 3.11, "bottom": 9.23, "top": 11.12, "across": 2}],
+   "wall": {"material": "stucco", "color": "#d0b99c"},
+   "trim_color": "#ead9be",
+   "window_frame_color": "#dedbd1",
+   "ground_floor": {"up_to": 4.0, "material": "stone", "color": "#97725a"},
+   "window_style": {"frame": 1, "kind": "sl", "recess": 0.13},
+   "windows": [{"left": 1.25, "right": 3.12, "bottom": 5.8, "top": 7.55, "across": 3}, {"left": 1.25, "right": 3.12, "bottom": 9.05, "top": 10.8, "across": 3}],
    "bays": [],
-   "street_level": [{"type": "garage", "left": 0.37, "right": 3.63, "bottom": 0.02, "top": 3.95, "color": "#534944"}],
-   "features": [{"type": "cornice", "left": 0, "right": 3.75, "at": 12.25, "style": "cl", "size": 0.71}]
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 1.027,
+     "right": 3.393,
+     "bottom": 1.75,
+     "top": 3.8,
+     "arched": 0,
+     "recess": 0.85,
+     "trim_width": 0.16,
+     "steps": 10,
+     "door_color": "#b4a99b",
+     "door_kind": "p"
+    }
+   ],
+   "features": [
+    {"type": "cornice", "left": 0, "right": 3.75, "at": 12.18, "style": "sm", "size": 0.3, "color": "#e9d8bc"},
+    {
+     "type": "molding",
+     "at": 4.0,
+     "left": 0.0,
+     "right": 3.75,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#b59779"
+    },
+    {"type": "grooves", "left": 0.0, "right": 3.75, "bottom": 0.0, "top": 4.0, "spacing": 0.2, "kind": "hv"},
+    {"type": "pilaster", "left": 0.714, "right": 1.027, "bottom": -0.102, "top": 3.95, "color": "#947057"},
+    {"type": "pilaster", "left": 3.393, "right": 3.75, "bottom": -0.096, "top": 3.95, "color": "#947057"}
+   ]
   }
  ]
 }

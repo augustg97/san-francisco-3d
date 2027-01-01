@@ -35,55 +35,80 @@
    "set_back": -0.3,
    "sidewalk_level": 69.99,
    "height": 11.61,
-   "wall": {"material": "brick", "color": "#b4b5b5"},
-   "trim_color": "#c3c5c1",
-   "window_frame_color": "#8a9198",
-   "ground_floor": {"up_to": 4.52, "material": "stucco", "color": "#8d8e8e"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.52, "color": "#a4a29d"},
-    {"left": -9, "right": 999, "bottom": 4.52, "top": 99, "color": "#a4a29d"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 0.1, "right": 0.66, "bottom": 3.42, "top": 4.23, "across": 1},
-    {"left": 3.92, "right": 4.5, "bottom": 5.87, "top": 7.75, "across": 1},
-    {"left": 3.92, "right": 4.5, "bottom": 9.98, "top": 11.2, "across": 1}
-   ],
+   "wall": {"material": "stucco", "color": "#d2d1c9"},
+   "trim_color": "#eeeae1",
+   "window_frame_color": "#494b48",
+   "ground_floor": {"up_to": 4.87, "material": "stucco", "color": "#c8c7bf"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [],
    "bays": [
     {
-     "left": 0.39,
-     "right": 3.96,
-     "bottom": 4.57,
-     "top": 10.72,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[5.66, 7.4], [8.72, 10.5]],
+     "left": 1.101,
+     "right": 4.163,
+     "bottom": 4.87,
+     "top": 11.42,
+     "depth": 0.65,
+     "slant": 0.7,
+     "windows_across": 3,
+     "floors": [[5.82, 7.67], [9.02, 10.92]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#a4a29d", 9]
+     "wall": ["#dbdad2", 9]
     },
     {
-     "left": 4.73,
-     "right": 8.32,
-     "bottom": 4.62,
-     "top": 10.72,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[5.66, 7.4], [8.72, 10.5]],
+     "left": 5.503,
+     "right": 8.565,
+     "bottom": 4.87,
+     "top": 11.42,
+     "depth": 0.65,
+     "slant": 0.7,
+     "windows_across": 3,
+     "floors": [[5.82, 7.67], [9.02, 10.92]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#a4a29d", 9]
+     "wall": ["#dbdad2", 9]
     }
    ],
    "street_level": [
-    {"type": "door", "left": 6.84, "right": 8.14, "bottom": 0.75, "top": 3.75, "kind": "gp", "color": "#5c6470"},
-    {"type": "garage", "left": 0.12, "right": 3.8, "bottom": 0.02, "top": 3.1, "color": "#403932", "kind": "roll"}
+    {
+     "type": "shop",
+     "left": 0.287,
+     "right": 6.747,
+     "bottom": 0.053,
+     "top": 4.22,
+     "base": [1.348, "#c9c7bf"],
+     "frame_color": "#494843",
+     "door": [2.632, 4.306, 0.35, "g"],
+     "transom_height": 0.85,
+     "goods": "paper"
+    },
+    {
+     "type": "entry",
+     "left": 7.177,
+     "right": 8.422,
+     "bottom": 0.748,
+     "top": 3.67,
+     "arched": 0,
+     "recess": 0.45,
+     "trim_width": 0.16,
+     "steps": 4,
+     "door_color": "#393b39",
+     "door_kind": "gp"
+    }
    ],
    "features": [
-    {"type": "fire_escape", "left": 2.6, "right": 5.74, "floors": [5.57, 8.86], "color": "#bdbdba", "ladder_down": 1, "ladder_length": 3.64},
-    {"type": "cornice", "left": 0, "right": 8.9, "at": 11.73, "style": "cl", "size": 0.7},
+    {"type": "cornice", "left": 0, "right": 8.9, "at": 11.66, "style": "cl", "size": 0.75, "color": "#e7e4db"},
+    {
+     "type": "molding",
+     "at": 3.22,
+     "left": 0.239,
+     "right": 6.842,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#e8e5dc"
+    },
+    {"type": "grooves", "left": 0.0, "right": 8.9, "bottom": 4.87, "top": 11.42, "spacing": 0.55, "kind": "h"},
+    {"type": "fire_escape", "left": 3.062, "right": 6.22, "floors": [5.22, 8.62], "color": "#a6a59d", "ladder_down": 0, "ladder_length": 0},
+    {"type": "ornament", "at": 2.488, "height": 8.27, "size": 0.75, "kind": "swag", "color": "#f1eee6"},
+    {"type": "ornament", "at": 7.034, "height": 8.27, "size": 0.75, "kind": "swag", "color": "#f1eee6"},
+    {"type": "pipe", "at": 4.737, "bottom": 9.72, "top": 11.61, "color": "#b4b3ac"},
     {
      "type": "awning_traced",
      "left": 0.008,

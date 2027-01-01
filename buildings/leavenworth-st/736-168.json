@@ -45,53 +45,65 @@
    "set_back": -0.1,
    "sidewalk_level": 53.87,
    "height": 14.66,
-   "wall": {"material": "brick", "color": "#989ea4"},
-   "trim_color": "#a1a7ad",
-   "window_frame_color": "#9da7ae",
-   "ground_floor": {"up_to": 3.64, "material": "wood_siding", "color": "#2b3142"},
-   "paint": [
-    {"left": -9, "right": 4.57, "bottom": -9, "top": 3.64, "color": "#3c4558"},
-    {"left": 4.57, "right": 5.96, "bottom": -9, "top": 3.64, "color": "#6c7174"},
-    {"left": 5.96, "right": 999, "bottom": -9, "top": 3.64, "color": "#3c4558"},
-    {"left": -9, "right": 999, "bottom": 3.71, "top": 99, "color": "#9a9b9b"},
-    {"left": 4.57, "right": 5.96, "bottom": 3.64, "top": 3.71, "color": "#6c7174"},
-    {"left": -9, "right": 4.57, "bottom": 3.64, "top": 3.71, "color": "#9a9b9b"},
-    {"left": 5.96, "right": 999, "bottom": 3.64, "top": 3.71, "color": "#3c4558"}
+   "wall": {"material": "paint", "color": "#b8babe"},
+   "trim_color": "#e0e0db",
+   "window_frame_color": "#d7dad9",
+   "ground_floor": {"up_to": 3.67, "material": "paint", "color": "#85898c"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [
+    {"left": 2.6, "right": 3.9, "bottom": 4.57, "top": 6.07, "across": 2},
+    {"left": 2.6, "right": 3.9, "bottom": 7.57, "top": 9.07, "across": 2},
+    {"left": 2.6, "right": 3.9, "bottom": 10.57, "top": 12.07, "across": 2},
+    {"left": 3.2, "right": 5.4, "bottom": 1.87, "top": 3.27, "across": 3}
    ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 5.07, "right": 5.9, "bottom": 0.18, "top": 1.68, "across": 1}, {"left": 3.48, "right": 4.0, "bottom": 2.01, "top": 3.33, "across": 1}],
    "bays": [
     {
-     "left": 0.04,
-     "right": 2.56,
-     "bottom": 3.69,
-     "top": 13.13,
-     "depth": 0.85,
-     "slant": 0.58,
-     "windows_across": 1,
-     "floors": [[4.44, 5.79], [7.06, 8.47], [9.58, 10.91]],
+     "left": 0.1,
+     "right": 2.6,
+     "bottom": 3.77,
+     "top": 14.2,
+     "depth": 0.7,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[4.57, 6.07], [7.57, 9.07], [10.57, 12.07]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#9a9b9b", 9]
+     "wall": ["#c3c5c6", 9]
     },
     {
-     "left": 3.47,
-     "right": 5.96,
-     "bottom": 3.81,
-     "top": 13.13,
-     "depth": 0.85,
-     "slant": 0.52,
-     "windows_across": 1,
-     "floors": [[4.44, 5.79], [7.06, 8.47], [9.58, 11.18]],
+     "left": 3.9,
+     "right": 6.4,
+     "bottom": 3.77,
+     "top": 14.2,
+     "depth": 0.7,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[4.57, 6.07], [7.57, 9.07], [10.57, 12.07]],
      "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#9a9b9b", 9]
+     "wall": ["#c3c5c6", 9]
     }
    ],
-   "street_level": [{"type": "entry", "left": 0.37, "right": 2.1, "bottom": 0.53, "top": 3.49, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}],
+   "street_level": [
+    {
+     "type": "entry",
+     "left": 0.65,
+     "right": 2.35,
+     "bottom": 0.436,
+     "top": 3.32,
+     "arched": 0,
+     "recess": 0.9,
+     "trim_width": 0.16,
+     "steps": 2,
+     "door_color": "#6e6660",
+     "door_kind": "gp"
+    }
+   ],
    "features": [
-    {"type": "fire_escape", "left": 1.54, "right": 4.24, "floors": [4.33, 7.25, 10.06], "color": "#9ea4aa", "ladder_down": 1, "ladder_length": 4.57},
-    {"type": "cornice", "left": 0, "right": 6.45, "at": 14.78, "style": "cl", "size": 1.2}
+    {"type": "cornice", "left": 0, "right": 6.45, "at": 14.71, "style": "cl", "size": 1.1, "color": "#deded8"},
+    {"type": "fire_escape", "left": 1.8, "right": 4.5, "floors": [4.07, 7.17, 10.27], "color": "#c1c4c3", "ladder_down": 0, "ladder_length": 0},
+    {"type": "ornament", "at": 1.35, "height": 5.87, "size": 0.3, "kind": "round", "color": "#e0e0db"},
+    {"type": "ornament", "at": 5.15, "height": 5.87, "size": 0.3, "kind": "round", "color": "#e0e0db"},
+    {"type": "ornament", "at": 1.35, "height": 8.87, "size": 0.3, "kind": "round", "color": "#e0e0db"},
+    {"type": "ornament", "at": 5.15, "height": 8.87, "size": 0.3, "kind": "round", "color": "#e0e0db"}
    ]
   }
  ]

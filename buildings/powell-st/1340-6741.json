@@ -78,33 +78,61 @@
    "set_back": -0.3,
    "sidewalk_level": 37.54,
    "height": 10.86,
-   "wall": {"material": "stucco", "color": "#7f8fa4"},
-   "trim_color": "#8697ad",
-   "window_frame_color": "#d0d1d3",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.6, "color": "#766c6c"},
-    {"left": -9, "right": 12.57, "bottom": 4.6, "top": 5.38, "color": "#66524c"},
-    {"left": -9, "right": 999, "bottom": 5.38, "top": 5.98, "color": "#898c92"},
-    {"left": -9, "right": 4.79, "bottom": 6.48, "top": 8.87, "color": "#898c92"},
-    {"left": 4.79, "right": 9.48, "bottom": 8.67, "top": 99, "color": "#898c92"},
-    {"left": 9.48, "right": 999, "bottom": 8.67, "top": 9.76, "color": "#898c92"},
-    {"left": 4.79, "right": 999, "bottom": 5.98, "top": 8.67, "color": "#898c92"},
-    {"left": -9, "right": 3.19, "bottom": 8.87, "top": 99, "color": "#898c92"},
-    {"left": -9, "right": 4.79, "bottom": 5.98, "top": 6.48, "color": "#898c92"},
-    {"left": 3.19, "right": 4.79, "bottom": 8.87, "top": 99, "color": "#898c92"},
-    {"left": 12.57, "right": 999, "bottom": 4.6, "top": 4.68, "color": "#66524c"},
-    {"left": 9.48, "right": 999, "bottom": 9.76, "top": 99, "color": "#898c92"},
-    {"left": 12.57, "right": 999, "bottom": 4.68, "top": 5.38, "color": "#898c92"}
+   "wall": {"material": "concrete", "color": "#c1cad1"},
+   "trim_color": "#e1e3df",
+   "window_frame_color": "#424951",
+   "ground_floor": {"up_to": 5.4, "material": "concrete", "color": "#a69e94"},
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 4.69, "right": 8.55, "bottom": 8.1, "top": 9.8, "across": 2}, {"left": 9.2, "right": 12.6, "bottom": 8.1, "top": 9.8, "across": 2}],
+   "bays": [
+    {
+     "left": 0.04,
+     "right": 4.323,
+     "bottom": 6.3,
+     "top": 10.91,
+     "depth": 0.9,
+     "slant": 1.2,
+     "windows_across": 3,
+     "floors": [[8.6, 10.8]],
+     "reaches_roof": 1,
+     "wall": ["#c7cfd4", 9]
+    }
    ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 2.86, "right": 12.64, "bottom": 6.23, "top": 8.38, "across": 10}],
-   "bays": [],
    "street_level": [
-    {"type": "garage", "left": 4.82, "right": 8.39, "bottom": 0.07, "top": 4.64, "color": "#48272e", "kind": "roll"},
-    {"type": "garage", "left": 0.41, "right": 3.98, "bottom": 0.02, "top": 4.6, "color": "#45272b", "kind": "roll"},
-    {"type": "garage", "left": 9.43, "right": 12.635, "bottom": 0.12, "top": 4.66, "color": "#5a2734", "kind": "roll"}
+    {"type": "garage", "left": 1.564, "right": 4.415, "bottom": 0.049, "top": 4.5, "color": "#8d2431"},
+    {"type": "garage", "left": 5.335, "right": 8.463, "bottom": 0.106, "top": 4.5, "color": "#8d2431"},
+    {"type": "garage", "left": 9.291, "right": 12.326, "bottom": 0.147, "top": 4.5, "color": "#8d2431"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 12.675, "at": 10.91, "style": "cap", "size": 1}],
+   "features": [
+    {"type": "canopy", "left": 0.0, "right": 12.97, "height": 5.4, "thickness": 0.55, "depth": 1.2, "color": "#393c40"},
+    {
+     "type": "molding",
+     "at": 6.0,
+     "left": 0.0,
+     "right": 12.97,
+     "profile": [[0, 0], [0.05, 0.029], [0.07, 0.12], [0.12, 0.158], [0.14, 0.228], [0, 0.24]],
+     "color": "#777e82"
+    },
+    {"type": "pilaster", "left": 4.415, "right": 5.335, "bottom": -0.051, "top": 4.6, "color": "#a49d96"},
+    {"type": "pilaster", "left": 8.463, "right": 9.291, "bottom": -0.008, "top": 4.6, "color": "#a49d96"},
+    {"type": "wall_lamp", "at": 0.644, "height": 3.2, "color": "#b1222d"},
+    {"type": "wall_lamp", "at": 4.783, "height": 3.2, "color": "#b1222d"},
+    {"type": "wall_lamp", "at": 8.923, "height": 3.2, "color": "#b1222d"},
+    {"type": "wall_lamp", "at": 12.694, "height": 3.2, "color": "#b1222d"},
+    {"type": "cornice", "left": 0, "right": 12.97, "at": 10.91, "style": "cap", "size": 1},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 5.427,
+     "right": 8.279,
+     "bottom": 10.0,
+     "top": 10.45,
+     "color": "#c1cad1",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ],
    "wall_ends": {"left": 0, "right": 12.675, "joins_left": 0, "joins_right": 1}
   }
  ]

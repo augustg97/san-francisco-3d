@@ -16,23 +16,40 @@
    "set_back": -0.3,
    "sidewalk_level": 64.75,
    "height": 7.25,
-   "wall": {"material": "wood_siding", "color": "#284253"},
-   "trim_color": "#2b4657",
-   "window_frame_color": "#535251",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 4.35, "color": "#2d4653"},
-    {"left": -9, "right": 5.77, "bottom": 4.35, "top": 99, "color": "#375062"},
-    {"left": 5.77, "right": 999, "bottom": 4.35, "top": 5.04, "color": "#2d4653"},
-    {"left": 5.77, "right": 999, "bottom": 5.04, "top": 99, "color": "#375062"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.59, "right": 3.28, "bottom": 4.02, "top": 6.05, "across": 2}],
+   "wall": {"material": "stucco", "color": "#354052"},
+   "trim_color": "#e2e1dc",
+   "window_frame_color": "#dededb",
+   "window_style": {"frame": 3, "kind": "grid", "recess": 0.13},
+   "windows": [{"left": 1.0, "right": 3.66, "bottom": 3.97, "top": 5.97, "across": 3}],
    "bays": [],
    "street_level": [
-    {"type": "entry", "left": 0.76, "right": 3.29, "bottom": 0.28, "top": 2.6, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9},
-    {"type": "entry", "left": 4.39, "right": 5.75, "bottom": 0.62, "top": 4.76, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}
+    {"type": "garage", "left": 1.104, "right": 3.612, "bottom": 0.169, "top": 2.57, "color": "#352b30"},
+    {
+     "type": "entry",
+     "left": 4.665,
+     "right": 5.919,
+     "bottom": 0.606,
+     "top": 4.67,
+     "arched": 0,
+     "recess": 0.7,
+     "trim_width": 0.16,
+     "steps": 4,
+     "door_color": "#392829",
+     "door_kind": "p"
+    }
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 6.17, "at": 7.3, "style": "cap", "size": 1}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 6.17, "at": 7.3, "style": "sm", "size": 0.3, "color": "#343b45"},
+    {"type": "pent_roof", "left": 0.451, "right": 4.214, "bottom": 6.57, "top": 6.92, "depth": 0.65, "kind": "tile", "color": "#575657"},
+    {
+     "type": "molding",
+     "at": 3.19,
+     "left": 0.652,
+     "right": 4.013,
+     "profile": [[0, 0], [0.05, 0.02], [0.07, 0.085], [0.12, 0.112], [0.14, 0.162], [0, 0.17]],
+     "color": "#e5e3de"
+    }
+   ]
   }
  ]
 }

@@ -27,14 +27,32 @@
    "set_back": -0.3,
    "sidewalk_level": 4.54,
    "height": 5.76,
-   "wall": {"material": "stucco", "color": "#b9aea2"},
-   "trim_color": "#c2b7aa",
-   "window_frame_color": "#c3c7c2",
-   "window_style": {"frame": 0, "kind": "sl", "recess": 0.1},
-   "windows": [{"left": 5.64, "right": 7.21, "bottom": 1.64, "top": 3.01, "across": 3}],
+   "wall": {"material": "concrete", "color": "#e1ded5"},
+   "trim_color": "#e9e6de",
+   "window_frame_color": "#343b39",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [],
    "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 10.41, "at": 5.81, "style": "cap", "size": 1}]
+   "street_level": [{"type": "shop", "left": 2.7, "right": 8.1, "bottom": 0.073, "top": 4.9, "base": [0.141, "#a49a89"], "frame_color": "#353a35", "goods": "cafe"}],
+   "features": [
+    {"type": "patch", "left": 0.0, "right": 10.4, "bottom": -0.4, "top": 1.95, "color": "#c6bba6", "material": 2},
+    {"type": "column", "at": 1.75, "bottom": 1.9, "top": 4.95, "thickness": 1.1, "color": "#eae7df"},
+    {"type": "column", "at": 9.25, "bottom": 1.9, "top": 5.7, "thickness": 1.1, "color": "#eeeae2"},
+    {"type": "canopy", "left": 0.0, "right": 8.45, "height": 4.95, "thickness": 0.8, "depth": 1.25, "color": "#41494e"},
+    {"type": "cornice", "left": 0, "right": 10.41, "at": 5.81, "style": "cap", "size": 1},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 2.3,
+     "right": 6.75,
+     "bottom": 5.05,
+     "top": 5.65,
+     "color": "#e1ded5",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
+   ]
   }
  ]
 }

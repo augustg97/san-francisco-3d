@@ -23,47 +23,54 @@
    "set_back": -0.3,
    "sidewalk_level": 36.62,
    "height": 10.78,
-   "wall": {"material": "wood_siding", "color": "#b3b5b5"},
-   "trim_color": "#bcbfbf",
-   "window_frame_color": "#68656a",
-   "paint": [
-    {"left": -9, "right": 4.29, "bottom": -9, "top": 3.09, "color": "#94785d"},
-    {"left": -9, "right": 4.29, "bottom": 3.09, "top": 4.6, "color": "#b3b1ae"},
-    {"left": 4.29, "right": 5.09, "bottom": -9, "top": 4.6, "color": "#d2c7c4"},
-    {"left": 5.09, "right": 999, "bottom": -9, "top": 3.09, "color": "#d2c7c4"},
-    {"left": 5.09, "right": 999, "bottom": 3.09, "top": 4.6, "color": "#b3b1ae"},
-    {"left": -9, "right": 5.59, "bottom": 4.6, "top": 8.48, "color": "#b3b1ae"},
-    {"left": -9, "right": 5.39, "bottom": 8.48, "top": 99, "color": "#b3b1ae"},
-    {"left": 5.59, "right": 999, "bottom": 4.6, "top": 5.19, "color": "#b3b1ae"},
-    {"left": 5.39, "right": 999, "bottom": 8.48, "top": 99, "color": "#b3b1ae"},
-    {"left": 5.59, "right": 999, "bottom": 6.29, "top": 8.48, "color": "#b3b1ae"},
-    {"left": 5.59, "right": 999, "bottom": 5.19, "top": 6.29, "color": "#b3b1ae"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#d1d2ca"},
+   "trim_color": "#625650",
+   "window_frame_color": "#766860",
+   "ground_floor": {"up_to": 3.19, "material": "paint", "color": "#bbbcb3"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 0.95, "right": 2.06, "bottom": 4.27, "top": 6.33, "across": 1},
-    {"left": 2.16, "right": 2.68, "bottom": 4.27, "top": 6.33, "across": 1},
-    {"left": 2.78, "right": 3.91, "bottom": 4.27, "top": 6.33, "across": 1},
-    {"left": 4.01, "right": 4.7, "bottom": 4.27, "top": 5.52, "across": 1},
-    {"left": 0.95, "right": 2.06, "bottom": 7.37, "top": 9.47, "across": 1},
-    {"left": 2.78, "right": 3.91, "bottom": 7.37, "top": 9.47, "across": 1}
+    {"left": 0.23, "right": 1.16, "bottom": 4.19, "top": 6.29, "across": 1},
+    {"left": 2.08, "right": 3.01, "bottom": 4.19, "top": 6.29, "across": 1},
+    {"left": 3.93, "right": 4.86, "bottom": 4.19, "top": 6.29, "across": 1},
+    {"left": 0.23, "right": 1.16, "bottom": 7.29, "top": 9.39, "across": 1},
+    {"left": 2.08, "right": 3.01, "bottom": 7.29, "top": 9.39, "across": 1},
+    {"left": 3.93, "right": 4.86, "bottom": 7.29, "top": 9.39, "across": 1}
    ],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
      "left": 0.12,
-     "right": 4.36,
-     "bottom": 0.1,
-     "top": 2.13,
-     "base": [0.19, "#403334"],
-     "door": [3.21, 4.23, 0.65, "g"],
-     "frame_color": "#403334",
-     "goods": "empty",
-     "blinds": 0.45
-    }
+     "right": 3.842,
+     "bottom": 0.107,
+     "top": 3.09,
+     "base": [0.365, "#8d8d82"],
+     "frame_color": "#777770",
+     "door": [1.728, 3.401, 0.25, "g"],
+     "transom_height": 0.75,
+     "goods": "curtain"
+    },
+    {"type": "door", "left": 4.018, "right": 4.899, "bottom": 0.074, "top": 2.09, "kind": "p", "color": "#685953"}
    ],
    "features": [
+    {"type": "cornice", "left": 0, "right": 5.207, "at": 10.83, "style": "sm", "size": 0.5, "color": "#79736c"},
+    {
+     "type": "molding",
+     "at": 6.89,
+     "left": 0.0,
+     "right": 5.207,
+     "profile": [[0, 0], [0.05, 0.029], [0.07, 0.12], [0.12, 0.158], [0.14, 0.228], [0, 0.24]],
+     "color": "#e0ded4"
+    },
+    {
+     "type": "molding",
+     "at": 3.29,
+     "left": 0.0,
+     "right": 5.207,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#dedbd0"
+    },
+    {"type": "pipe", "at": 5.119, "bottom": 0.14, "top": 10.24, "color": "#625b56"},
     {
      "type": "awning",
      "left": 4.62,
@@ -75,8 +82,6 @@
      "text": "",
      "options": {"c": "#dee0f3"}
     },
-    {"type": "molding", "at": 3.57, "left": 0, "right": 5.98, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 5.98, "at": 10.83, "style": "cap", "size": 1},
     {
      "type": "awning_traced",
      "left": 0.008,

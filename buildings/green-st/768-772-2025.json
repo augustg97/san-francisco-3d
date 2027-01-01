@@ -39,65 +39,75 @@
    "set_back": -0.3,
    "sidewalk_level": 43.77,
    "height": 12.63,
-   "wall": {"material": "wood_siding", "color": "#54503f"},
-   "trim_color": "#84796d",
-   "window_frame_color": "#4a4447",
-   "paint": [
-    {"left": -9, "right": 4.32, "bottom": -9, "top": 4.6, "color": "#998770"},
-    {"left": 4.32, "right": 999, "bottom": -9, "top": 2.21, "color": "#463449"},
-    {"left": 4.32, "right": 999, "bottom": 2.21, "top": 4.6, "color": "#998770"},
-    {"left": -9, "right": 999, "bottom": 5.51, "top": 99, "color": "#54503f"},
-    {"left": -9, "right": 999, "bottom": 4.6, "top": 5.51, "color": "#54503f"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#b6ae9a", "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#a8b28c"},
+   "trim_color": "#f2dfb8",
+   "window_frame_color": "#49372e",
+   "ground_floor": {"up_to": 2.43, "material": "brick", "color": "#76845f"},
+   "window_style": {"frame": 4, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 0.1, "right": 0.67, "bottom": 3.58, "top": 4.63, "across": 1},
-    {"left": 3.64, "right": 5.72, "bottom": 3.08, "top": 4.63, "across": 1},
-    {"left": 6.03, "right": 6.74, "bottom": 3.58, "top": 4.63, "across": 1}
+    {"left": 0.22, "right": 0.88, "bottom": 3.45, "top": 4.43, "across": 1},
+    {"left": 3.85, "right": 5.86, "bottom": 3.03, "top": 4.69, "across": 3, "arched": 1},
+    {"left": 6.28, "right": 6.94, "bottom": 3.45, "top": 4.43, "across": 1}
    ],
    "bays": [
     {
-     "left": 0.22,
-     "right": 3.28,
-     "bottom": 4.9,
-     "top": 11.14,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[6.07, 7.82], [9.1, 10.67]],
-     "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#e9dfc9", 9]
+     "left": 0.24,
+     "right": 3.43,
+     "bottom": 5.04,
+     "top": 12.61,
+     "depth": 0.86,
+     "slant": 0.82,
+     "windows_across": 3,
+     "floors": [[6.09, 7.94], [9.18, 11.03]],
+     "reaches_roof": 1
     },
     {
-     "left": 3.55,
-     "right": 6.95,
-     "bottom": 5.27,
-     "top": 11.14,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 1,
-     "floors": [[6.07, 7.82], [9.1, 10.92]],
-     "reaches_roof": 1,
-     "cap": 0,
-     "wall": ["#e9dfc9", 9]
+     "left": 3.67,
+     "right": 6.86,
+     "bottom": 5.04,
+     "top": 12.61,
+     "depth": 0.86,
+     "slant": 0.82,
+     "windows_across": 3,
+     "floors": [[6.09, 7.94], [9.18, 11.03]],
+     "reaches_roof": 1
     }
    ],
    "street_level": [
+    {"type": "garage", "left": 0.29, "right": 0.85, "bottom": 1.45, "top": 2.987, "color": "#59664a", "kind": "roll"},
     {
      "type": "entry",
-     "left": 1.02,
-     "right": 2.89,
-     "bottom": 0.82,
-     "top": 4.7,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 7
-    }
+     "left": 1.23,
+     "right": 3.24,
+     "bottom": 2.26,
+     "top": 4.69,
+     "arched": 1,
+     "recess": 1.32,
+     "trim_width": 0.16,
+     "steps": 8,
+     "door_color": "#422f25",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 4.53, "right": 6.92, "bottom": 0.044, "top": 2.24, "color": "#534047"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.13, "at": 12.75, "style": "cl", "size": 1.17}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 7.13, "at": 12.68, "style": "cl", "size": 0.48, "color": "#f2dfb8"},
+    {
+     "type": "molding",
+     "at": 2.43,
+     "left": 0.0,
+     "right": 7.1,
+     "profile": [[0, 0], [0.05, 0.028], [0.07, 0.115], [0.12, 0.152], [0.14, 0.218], [0, 0.23]],
+     "color": "#f2dfb8"
+    },
+    {"type": "column", "at": 1.13, "bottom": 2.46, "top": 4.43, "thickness": 0.2, "color": "#f2dfb8"},
+    {"type": "column", "at": 3.43, "bottom": 2.46, "top": 4.43, "thickness": 0.23, "color": "#f2dfb8"},
+    {"type": "column", "at": 3.7, "bottom": 2.46, "top": 4.43, "thickness": 0.19, "color": "#f2dfb8"},
+    {"type": "column", "at": 6.02, "bottom": 2.46, "top": 4.43, "thickness": 0.19, "color": "#f2dfb8"},
+    {"type": "ornament", "at": 0.55, "height": 3.09, "size": 0.29, "kind": "shield", "color": "#e3c99e"},
+    {"type": "ornament", "at": 6.61, "height": 3.09, "size": 0.29, "kind": "shield", "color": "#e3c99e"},
+    {"type": "ornament", "at": 3.55, "height": 4.83, "size": 0.28, "kind": "keystone", "color": "#f2dfb8"}
+   ]
   }
  ]
 }

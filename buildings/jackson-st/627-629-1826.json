@@ -36,20 +36,84 @@
    "set_back": -0.3,
    "sidewalk_level": 12.65,
    "height": 7.25,
-   "wall": {"material": "wood_siding", "color": "#756764"},
-   "trim_color": "#7c6d6a",
-   "window_frame_color": "#756764",
-   "ground_floor": {"up_to": 3.79, "material": "paint", "color": "#b1b5b3"},
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [],
+   "wall": {"material": "stucco", "color": "#555b62"},
+   "trim_color": "#dad8d0",
+   "window_frame_color": "#d5d3cb",
+   "ground_floor": {"up_to": 3.41, "material": "stone", "color": "#aaa49a"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 0.97, "right": 2.09, "bottom": 4.41, "top": 5.86, "across": 1}, {"left": 4.03, "right": 5.16, "bottom": 4.41, "top": 5.86, "across": 1}],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 1.64, "right": 4.8, "bottom": 0.16, "top": 3.42, "base": [0.5, "#9b9f9d"], "frame_color": "#272420", "goods": "bank"},
-    {"type": "door", "left": 4.91, "right": 5.95, "bottom": 0.42, "top": 3.49, "kind": "gp", "color": "#33281f"}
+    {
+     "type": "shop",
+     "left": 0.161,
+     "right": 3.116,
+     "bottom": 0.046,
+     "top": 3.21,
+     "base": [0.411, "#88847f"],
+     "frame_color": "#494844",
+     "door": [1.988, 3.008, 0.45, "g"],
+     "transom_height": 0.35,
+     "goods": "office"
+    },
+    {
+     "type": "entry",
+     "left": 3.223,
+     "right": 4.244,
+     "bottom": 0.288,
+     "top": 3.21,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#39342f",
+     "door_kind": "gp"
+    },
+    {
+     "type": "entry",
+     "left": 4.835,
+     "right": 5.748,
+     "bottom": 0.407,
+     "top": 3.21,
+     "arched": 1,
+     "recess": 0.25,
+     "trim_width": 0.16,
+     "steps": 1,
+     "door_color": "#d2ccba",
+     "door_kind": "gp"
+    }
    ],
    "features": [
-    {"type": "molding", "at": 3.72, "left": 0, "right": 6.07, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 6.07, "at": 7.3, "style": "cap", "size": 1}
+    {"type": "gable", "left": 0.0, "right": 6.07, "bottom": 7.23, "top": 7.71, "kind": "point", "color": "#555b62"},
+    {"type": "cornice", "left": 0, "right": 6.07, "at": 7.3, "style": "cap", "size": 0.3, "color": "#d6d6ce"},
+    {"type": "panel", "left": 0.322, "right": 5.748, "bottom": 6.61, "top": 7.01, "color": "#d4d3cb"},
+    {"type": "wall_lamp", "at": 4.62, "height": 3.01, "color": "#8a3430"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.03,
+     "right": 6.04,
+     "bottom": 3.96,
+     "top": 4.41,
+     "color": "#ad1e20",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "blade_sign",
+     "at": 5.855,
+     "bottom": 4.66,
+     "top": 5.71,
+     "width": 1.25,
+     "color": "#b01d20",
+     "lines": [
+      ["HENG", 0.5, 0.125, 0.215, "#ffffff", 0],
+      ["LONG", 0.5, 0.375, 0.215, "#ffffff", 0],
+      ["FOREIGN", 0.5, 0.625, 0.215, "#ffffff", 0],
+      ["EXCHANGE", 0.5, 0.875, 0.215, "#ffffff", 0]
+     ]
+    }
    ]
   }
  ]

@@ -13,43 +13,50 @@
    "set_back": -0.3,
    "sidewalk_level": 3.41,
    "height": 13.19,
-   "wall": {"material": "stucco", "color": "#4e4332"},
-   "trim_color": "#524735",
-   "window_frame_color": "#4e4332",
-   "ground_floor": {"up_to": 3.16, "material": "paint", "color": "#606363"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.16, "color": "#95886d"},
-    {"left": 0.89, "right": 999, "bottom": 8.49, "top": 99, "color": "#878380"},
-    {"left": 0.79, "right": 999, "bottom": 5.4, "top": 6.49, "color": "#5a4b36"},
-    {"left": 3.37, "right": 999, "bottom": 3.5, "top": 5.4, "color": "#5a4b36"},
-    {"left": -9, "right": 0.89, "bottom": 8.29, "top": 99, "color": "#878380"},
-    {"left": 0.79, "right": 2.38, "bottom": 3.5, "top": 5.4, "color": "#5a4b36"},
-    {"left": -9, "right": 0.79, "bottom": 3.5, "top": 6.49, "color": "#69594a"},
-    {"left": -9, "right": 999, "bottom": 3.16, "top": 3.5, "color": "#b5a995"},
-    {"left": -9, "right": 999, "bottom": 6.49, "top": 6.89, "color": "#69594a"},
-    {"left": 0.89, "right": 999, "bottom": 6.89, "top": 7.39, "color": "#b5a995"},
-    {"left": 2.38, "right": 3.37, "bottom": 3.5, "top": 4.9, "color": "#878380"},
-    {"left": 0.89, "right": 999, "bottom": 7.39, "top": 8.49, "color": "#878380"},
-    {"left": -9, "right": 0.89, "bottom": 6.89, "top": 8.29, "color": "#878380"},
-    {"left": 2.38, "right": 3.37, "bottom": 4.9, "top": 5.4, "color": "#878380"}
-   ],
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
-   "windows": [],
+   "wall": {"material": "stucco", "color": "#edeae0"},
+   "trim_color": "#e4e0d5",
+   "window_frame_color": "#48494b",
+   "ground_floor": {"up_to": 6.47, "material": "concrete", "color": "#8c7566"},
+   "window_style": {"frame": 0, "kind": "sl", "recess": 0.13},
+   "windows": [{"left": 1.65, "right": 4.2, "bottom": 7.22, "top": 8.92, "across": 2}, {"left": 1.65, "right": 4.2, "bottom": 9.92, "top": 11.82, "across": 2}],
    "bays": [],
    "street_level": [
-    {
-     "type": "shop",
-     "left": 0.17,
-     "right": 5.5,
-     "bottom": 0.06,
-     "top": 2.74,
-     "base": [0.37, "#535656"],
-     "door": [4.35, 5.37, 0.65, "g"],
-     "frame_color": "#3e3b33",
-     "goods": "slats"
-    }
+    {"type": "shop", "left": 0.45, "right": 5.54, "bottom": 0.054, "top": 2.67, "base": [0.448, "#353333"], "frame_color": "#353434", "goods": "film"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 5.66, "at": 13.24, "style": "cap", "size": 1}]
+   "features": [
+    {"type": "patch", "left": 1.65, "right": 4.2, "bottom": 11.82, "top": 12.62, "color": "#a6a098", "material": 9},
+    {"type": "patch", "left": 1.65, "right": 4.2, "bottom": 8.92, "top": 9.92, "color": "#8b8581", "material": 9},
+    {"type": "patch", "left": 2.55, "right": 3.55, "bottom": 3.42, "top": 6.27, "color": "#2e2b2c", "material": 9},
+    {"type": "patch", "left": 3.55, "right": 5.65, "bottom": 3.42, "top": 6.27, "color": "#927365", "material": 3},
+    {"type": "patch", "left": 0.35, "right": 2.55, "bottom": 3.42, "top": 6.27, "color": "#927365", "material": 3},
+    {"type": "gable", "left": 0.0, "right": 5.66, "bottom": 13.17, "top": 14.12, "kind": "point", "color": "#ebe8df"},
+    {
+     "type": "molding",
+     "at": 6.47,
+     "left": 0.0,
+     "right": 5.66,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#e5e2d7"
+    },
+    {
+     "type": "molding",
+     "at": 3.22,
+     "left": 0.0,
+     "right": 5.66,
+     "profile": [[0, 0], [0.05, 0.026], [0.07, 0.11], [0.12, 0.145], [0.14, 0.209], [0, 0.22]],
+     "color": "#e3dfd1"
+    },
+    {
+     "type": "molding",
+     "at": 2.92,
+     "left": 0.35,
+     "right": 5.66,
+     "profile": [[0, 0], [0.05, 0.05], [0.07, 0.21], [0.12, 0.277], [0.14, 0.399], [0, 0.42]],
+     "color": "#b8ae9c"
+    },
+    {"type": "balcony", "left": 1.4, "right": 4.65, "floor": 7.12, "depth": 0.75, "kind": "bars", "color": "#414447"},
+    {"type": "cornice", "left": 0, "right": 5.66, "at": 13.24, "style": "cap", "size": 1}
+   ]
   }
  ]
 }
