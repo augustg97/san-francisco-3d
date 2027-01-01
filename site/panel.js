@@ -118,7 +118,7 @@
     sv.innerHTML = `<defs><clipPath id="cl"><rect x="-4" y="-9" width="${X(App.d) + 4}" height="${H}"/></clipPath></defs><path d="${p}" fill="none" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><path d="${p}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" clip-path="url(#cl)"/>` + BLOCKS.map((b, k) => { const x = X(b.a), n = b.from === 'First' ? 'Market' : b.from, w = n.length * 6.6; if (b.from === 'First' || x - lastX < 14 || x + w > W + 4) return ''; lastX = x + w; return `<text x="${x}" y="${H - 1}" class="${k === i ? 'on' : ''}">${n}</text>`; }).join('') + `<circle cx="${X(App.d)}" cy="${Y(cur)}" r="6" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`; sc.value = App.d; sc.setAttribute('aria-valuetext', `${BLOCKS[i].st} between ${BLOCKS[i].from} and ${BLOCKS[i].to}`); }
   sc.oninput = () => { App.play(false); App.setD(+sc.value); if (App.view === 'city') C.t = App.routeAt(App.d); };
   $('#play').onclick = () => App.play(!App.playing);
-  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => App.setView(b.dataset.v)); $('#night').onclick = () => App.setNight(!App.night);
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => App.setView(b.dataset.v)); $('#night').onclick = () => App.nextTime();
   const row = $('#layers'); row.innerHTML = Object.entries(App.LENS).map(([k, l]) => `<button data-l="${k}" aria-pressed="${k === 'all'}">${l.n}</button>`).join(''); row.onclick = e => { const b = e.target.closest('button'); if (b) App.setLens(b.dataset.l); };
   const touch = matchMedia('(pointer:coarse)').matches; let hintT; let kept = ''; const hint = t => { if (App.cover) { kept = t; return; } const h = $('#hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 5200); }; let hinted = {}, lastSky = -1;
   App.listeners.push(k => {
@@ -130,7 +130,7 @@
     if (k === 'walk') { $('#deck').hidden = !App.walk; if (App.walk) prof(); if (tab === 'here' && !open) draw(true); }
     if (k === 'stroll' && tab === 'sky' && !open) draw(true);
     if (k === 'lens') { row.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === App.lens)); $('#key').innerHTML = (App.LENS[App.lens].key || []).map(x => `<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join(''); draw(!!open); }
-    if (k === 'night') $('#night').setAttribute('aria-pressed', App.night);
+    if (k === 'night') { const b = $('#night'), n = App.night ? 'Night' : App.dusk ? 'Evening' : 'Day'; b.setAttribute('aria-pressed', !!App.night); b.title = n; b.setAttribute('aria-label', `Time of day: ${n}. Change`); b.innerHTML = App.night ? '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>' : App.dusk ? '<svg viewBox="0 0 24 24"><path d="M3 18h18M6.5 14.5a5.5 5.5 0 0 1 11 0M12 5V3M4.5 8.5L3 7M19.5 8.5L21 7M8 21.5h8" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" stroke-linecap="round"/></svg>'; }
     if (k === 'play') { $('#play').innerHTML = App.playing ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'; $('#play').setAttribute('aria-label', App.playing ? 'Pause' : 'Play the walk'); }
     if (k === 'ready') { draw(); prof(); const po = new ResizeObserver(prof); po.observe($('#prof')); }
   });

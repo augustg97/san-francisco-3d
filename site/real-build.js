@@ -217,7 +217,14 @@
     heater: (F, u) => { const g = F.g(u, 1.2), k = mat('#a9adaf', METAL); cyl(F, u, g, g + .75, 1.2, .23, .23, k, 14); cyl(F, u, g + .75, g + 2.0, 1.2, .03, .03, k, 8, 0); cyl(F, u, g + 2.0, g + 2.12, 1.2, .42, .06, k, 18); },
     cart: (F, u) => { const g = F.g(u, .5), k = mat('#a9adaf', METAL); [.2, .55, .9].forEach(h => box(F, u, u + .9, g + h, g + h + .02, .2, .7, k)); [[u, .2], [u + .88, .2], [u, .68], [u + .88, .68]].forEach(([a, o]) => box(F, a, a + .02, g + .05, g + 1.0, o, o + .02, k)); },
     boxes: (F, u, w, r) => { for (let a = u; a < u + w - .3; a += .45) { const g = F.g(a, .3), n = 1 + Math.floor(r() * 3); for (let k = 0; k < n; k++) box(F, a, a + .4, g + k * .3, g + k * .3 + .29, .08, .42, mat(['#b8925f', '#a8814f', '#c8a878'][k], PAINT)); } },
-    heap: () => 0 };
+    heap: () => 0,
+    // the three carts every San Francisco household has: landfill, recycling, compost
+    carts: (F, u, w, r) => ['#1d1e20', '#1c4f93', '#2f6b38'].forEach((c, i) => { if (r() < .18) return; const a = u + i * .68 + r() * .05, o = .1 + r() * .08, g = F.g(a, .4), q = mat(c, PAINT), k = mat('#141516', PAINT); box(F, a + .03, a + .55, g + .08, g + .5, o + .05, o + .56, q); box(F, a, a + .58, g + .5, g + .96, o, o + .62, q); box(F, a - .02, a + .6, g + .96, g + 1.02, o - .02, o + .68, q); box(F, a + .05, a + .53, g + .9, g + .95, o + .62, o + .66, k); [a + .01, a + .5].forEach(e => box(F, e, e + .07, g, g + .2, o - .02, o + .18, k)); }),
+    bags: (F, u, w, r) => { const n = 2 + Math.floor(r() * 3); for (let i = 0; i < n; i++) { const a = u + .2 + i * .4 + r() * .1, o = .25 + r() * .2, g = F.g(a, .4), R_ = .2 + r() * .07, q = mat(r() < .8 ? '#17181a' : '#d9d8d2', PAINT); ball(F, a, g + R_ * .8, o, R_, q, .85, 7); ball(F, a + .03, g + R_ * 1.65, o, R_ * .3, q, 1.3, 5); } if (r() < .6) OUT.boxes(F, u + n * .4 + .2, .8, r); } };
+  // life in front of a door that no photo can promise: a few tables, a plant, the carts put out. The same on every visit.
+  function outside(F, f) { if (LO || (f.x || []).some(x => x[0] === 'out')) return; const r = rnd(f.b * 17 + (parseInt(f.k) || 0) * 3), G = f.g || [], low = G.filter(g => g[3] < 1.3), S_ = low.filter(g => g[0] === 's' && g[2] - g[1] > 2.4), D_ = low.filter(g => g[0] === 'd' || g[0] === 'n'), B_ = G.filter(g => g[0] !== 's').map(g => [g[1] - .25, g[2] + .25]), free = (a, b) => a > .2 && b < F.l - .2 && !B_.some(q => q[0] < b && q[1] > a); let n = 0;
+    S_.forEach(g => { const w = (g[5] || {}).w, eat = w === 'cafe' || w === 'dine' || w === 'food', a = g[1] + .3, q = r(); if (n > 2 || /empty|paper|film|office|curtain|slats|bank|plain/.test(w || "empty")) return; if (eat && q < .42) { const b = Math.min(g[2] - .5, a + (q < .2 ? 2.4 : 4.1)); if (free(a, b)) { OUT.tables(F, a, b - a, r); n++; } } else if (q > .88 && free(a, a + .7)) { OUT.aboard(F, a, .6, r, eat ? 'MENU' : 'OPEN'); n++; } else if (q > .72) { [g[1] - .05, g[2] - .55].forEach(u => { if (free(u, u + .6)) { OUT.pots(F, u, .5, r); n++; } }); } });
+    if (D_.length && !S_.length) { const d = D_[0], q = r(); if (q < .13) [d[1] - .75, d[2] + .25].forEach(u => { if (free(u + .02, u + .45)) OUT.pots(F, u, .45, r); }); else if (q < .26) { const u = free(d[2] + .5, d[2] + 2.6) ? d[2] + .5 : d[1] - 2.7; if (free(u, u + 2.1)) OUT.carts(F, u, 2.1, r); } else if (q < .31) { const u = d[2] + .5; if (free(u, u + 2)) OUT.bags(F, u, 2, r); } } }
 
   /* ---------- a whole front ---------- */
   const X = {
@@ -263,7 +270,7 @@
     const [U0, U1, C0, C1] = f.tr || [0, L, 0, 0], top = f.top, gt = f.gz; if (gt) { wall(F1, U0, U1, -1.2, gt, H, gm); wall(F1, U0, U1, gt, top, H, m); } else wall(F1, U0, U1, -1.2, top, H, m); quad(F1.P(U0, top, -.35), F1.P(U0, top, 0), F1.P(U1, top, 0), F1.P(U1, top, -.35), { ...t, a: 1 }, [0, 0], [0, 0], [0, 0], [0, 0], 1, 1, [0, 1, 0]); quad(F1.P(U1, top - 1.4, -.35), F1.P(U0, top - 1.4, -.35), F1.P(U0, top, -.35), F1.P(U1, top, -.35), at(m, F1.P(L / 2, top - .3, 0)), [0, 0], [L, 0], [L, 1], [0, 1]);
     // the wall turns the corner into its neighbour
     [[U0, -1, C0], [U1, 1, C1]].forEach(([u, s, c]) => { if (c) return; const m_ = at(m, F1.P(u - s * .2, top * .6, 0)), A_ = F1.P(u, -1.2, 0), B_ = F1.P(u, -1.2, -1.3), C_ = F1.P(u, top, -1.3), D_ = F1.P(u, top, 0); s < 0 ? quad(B_, A_, D_, C_, m_, [0, 0], [1.3, 0], [1.3, top], [0, top]) : quad(A_, B_, C_, D_, m_, [0, 0], [1.3, 0], [1.3, top], [0, top]); });
-    late.forEach(q => q()); (f.x || []).forEach(([k, ...a]) => X[k](F1, f, m, t, a)); }
+    late.forEach(q => q()); (f.x || []).forEach(([k, ...a]) => X[k](F1, f, m, t, a)); outside(F1, f); }
 
   /* ---------- materials ---------- */
   const FDH = 'uniform float uFd;', FDC = 'float dz_=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(uFd>=0.?dz_>uFd:dz_<-uFd)discard;';

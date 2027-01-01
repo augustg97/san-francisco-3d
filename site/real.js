@@ -1,6 +1,6 @@
 // Photoreal layer, part 2: the city itself. Loaded only when the layer is chosen.
 (() => {
-  const R = App.real = { on: false, ready: false }, S = new THREE.Group(), U = RS.U = { uSvf: { value: null }, uEnv: { value: null }, uMat: { value: null }, uB: { value: null }, uSvfB: { value: new THREE.Vector4() }, uSun: { value: new THREE.Vector3() }, uNight: { value: 0 }, uT: { value: 0 }, uFar: { value: .5 } };
+  const R = App.real = { on: false, ready: false }, S = new THREE.Group(), U = RS.U = { uSvf: { value: null }, uEnv: { value: null }, uMat: { value: null }, uB: { value: null }, uSvfB: { value: new THREE.Vector4() }, uSun: { value: new THREE.Vector3() }, uNight: { value: 0 }, uDusk: { value: 0 }, uT: { value: 0 }, uFar: { value: .5 } };
   const lin = c => { const k = new THREE.Color(c); return [k.r, k.g, k.b]; }, fetchB = async u => { const r = await pre('real/' + u); if (!r.ok) throw Error(u); return r; };
   const img = u => { const P = globalThis.PRE, q = P && P['real/' + u]; if (q) { delete P['real/' + u]; return q; } return new Promise((k, x) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => k(i)); i.onerror = () => x(Error(u)); i.src = 'real/' + u; }); };
   const tex = (i, srgb, o = {}) => { const t = new THREE.Texture(i); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; Object.assign(t, o); t.needsUpdate = true; return t; };
