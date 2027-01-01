@@ -1,6 +1,7 @@
 // 3D scene. World units are metres: X east, Y up, Z south (so Z = -north).
 const App = { d: 0, view: 'city', walk: false, lens: 'all', night: false, playing: false, B: [], M: null, places: [], listeners: [],
   emit(k) { this.listeners.forEach(f => f(k)); } };
+if (globalThis.UI) App.ui = {}; // drawn by Unreal: see ue.js
 const $ = s => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -184,7 +185,7 @@ function inst(geo, list, colors, o = {}) { const m = new THREE.InstancedMesh(geo
 
 function buildScene() {
   const M = App.M, cv = document.createElement('canvas'); low = innerWidth < 700; const stage = $('#stage'); stage.prepend(cv);
-  ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); ren.setPixelRatio(Math.min(devicePixelRatio, low ? 1.5 : 2));
+  ren = App.ui ? App.ui.ren(cv) : new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); ren.setPixelRatio(Math.min(devicePixelRatio, low ? 1.5 : 2));
   ren.toneMapping = THREE.ACESFilmicToneMapping; ren.shadowMap.enabled = !low; ren.shadowMap.type = THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate = false;
   scene = new THREE.Scene(); scene.fog = new THREE.Fog('#dfe5e3', 700, 3300); cam = new THREE.PerspectiveCamera(50, 1, .4, 40000);
   hemi = new THREE.HemisphereLight('#dbeaf5', '#d2c3ae', 2.35); scene.add(hemi); sun = new THREE.DirectionalLight('#fff0d8', 2.7); sun.castShadow = !low; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -330, right: 330, top: 330, bottom: -330, near: 10, far: 1500 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .5; scene.add(sun, sun.target);

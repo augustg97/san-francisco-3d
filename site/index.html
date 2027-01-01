@@ -68,6 +68,9 @@ h1{font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.015em}h2{fon
 .row{display:flex;justify-content:space-between;gap:12px;width:100%;padding:12px 0 9px;border-top:1px solid var(--line)}.row b{font-weight:600}.row span{color:var(--mut)}.row:hover b{color:var(--acc)}
 #lb{border:0;padding:0;background:#0b1013;color:#fff;max-width:min(94vw,1000px);max-height:94vh;border-radius:8px}#lb::backdrop{background:#000c}#lb img{max-height:78vh;margin:auto}#lb div{padding:12px 18px 14px;font-size:14px}#lb button{position:absolute;right:8px;top:8px;background:#0b1013cc;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;text-align:center}
 @media(max-width:900px){#app{display:flex;flex-direction:column;height:100%}#stage{position:relative;inset:auto;flex:0 0 56%}#side{position:static;width:auto;flex:1;border-radius:0;box-shadow:none}#open,#shut{display:none!important}body.shut #side{display:flex}#comp,body.shut #comp{right:10px;bottom:auto;top:64px;width:76px;height:76px}#top{left:10px;right:10px;top:10px;max-width:none}#find{flex:1;width:auto}.seg button{padding:2px 10px 0}#bottom,body.shut #bottom{left:10px;bottom:10px;max-width:calc(100% - 20px)}#deck{height:52px}#panel{padding:4px 18px 40px}.ph{margin-inline:-18px;padding-inline:18px}#hits{position:absolute;left:0;right:0;top:44px;background:var(--bg);border-radius:0 0 10px 10px;box-shadow:0 8px 18px #0002}.hood{font-size:16px}#hint{width:max-content;max-width:86%;bottom:70px}#rl{bottom:66px}}
+html.ui,html.ui body,html.ui #stage{background:transparent}html.ui :is(#cover,#marks,#rl,#deck,#top .seg,#stage canvas,[data-t=here],[data-act=fly],[data-walk],#mly,h2:has(+[data-walk])){display:none!important}html.ui #stage{cursor:default}
+#aim{display:none}html.ui body.walking #aim{display:block;position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;color:#fff;font-size:14px;font-weight:600;line-height:1;text-shadow:0 0 3px #000c,0 1px 8px #0009}#aim i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:#fffd;box-shadow:0 0 3px #0009}#aim span{position:absolute;top:18px;left:0;transform:translateX(-50%);white-space:nowrap;opacity:0;transition:opacity .2s}#aim.on span{opacity:1}
+html.ui body.walking:not(:has(#side .back)) #comp{right:16px}html.ui body.walking :is(#top,#bottom,#open),html.ui body.walking #side:not(:has(.back)){display:none}
 </style>
 </head>
 <body>
@@ -99,7 +102,8 @@ h1{font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.015em}h2{fon
 <dialog id="lb"><button aria-label="Close">×</button><img alt=""><div></div></dialog>
 <script>
 // ask for what the first picture needs at once, while the scripts are still on their way
-{ const P = globalThis.PRE = {}, small = innerWidth < 900 || matchMedia('(pointer:coarse)').matches; ['data/meta.json', 'data/buildings.json', 'real/shape.json', 'real/meta.json', 'real/ground.json', 'data/fronts0.json', 'data/roofs.json', 'real/trees.json', 'real/far.json', 'real/canopy.json', 'real/green.json', 'data/rails.json', 'data/yards.json', 'data/street.json', 'st/index.json', 'data/props.json'].forEach(u => { P[u] = fetch(u); P[u].catch(() => 0); });
+globalThis.UI = /[?&]ui\b/.test(location.search); if (UI) document.documentElement.classList.add('ui');
+if (!UI) { const P = globalThis.PRE = {}, small = innerWidth < 900 || matchMedia('(pointer:coarse)').matches; ['data/meta.json', 'data/buildings.json', 'real/shape.json', 'real/meta.json', 'real/ground.json', 'data/fronts0.json', 'data/roofs.json', 'real/trees.json', 'real/far.json', 'real/canopy.json', 'real/green.json', 'data/rails.json', 'data/yards.json', 'data/street.json', 'st/index.json', 'data/props.json'].forEach(u => { P[u] = fetch(u); P[u].catch(() => 0); });
   ['ortho_s.jpg', 'svf.png', 'env.jpg', small ? 'cls_s.png' : 'cls.png', 'mid.jpg', 'far.jpg', 'leaf_oak.png', 'leaf_ash.png', 'bark.jpg'].forEach(u => { const p = P['real/' + u] = new Promise((k, x) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => 0) : Promise.resolve()).then(() => k(i)); i.onerror = () => x(Error(u)); i.src = 'real/' + u; }); p.catch(() => 0); }); }
 </script>
 <script src="three.min.js"></script>
@@ -113,5 +117,6 @@ h1{font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.015em}h2{fon
 <script src="view.js"></script>
 <script src="panel.js"></script>
 <script src="compass.js"></script>
+<script src="ue.js"></script>
 </body>
 </html>
