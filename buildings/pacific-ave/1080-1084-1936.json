@@ -18,70 +18,65 @@
    "set_back": -0.3,
    "sidewalk_level": 65.89,
    "height": 11.61,
-   "wall": {"material": "wood_siding", "color": "#1e7ddf"},
-   "trim_color": "#9da4b1",
-   "window_frame_color": "#a9aaa9",
-   "ground_floor": {"up_to": 3.99, "material": "wood_siding", "color": "#616b75"},
-   "paint": [
-    {"left": -9, "right": 0.7, "bottom": -9, "top": 3.99, "color": "#55818c"},
-    {"left": 0.7, "right": 999, "bottom": -9, "top": 3.99, "color": "#798189"},
-    {"left": 0.7, "right": 3.7, "bottom": 3.99, "top": 99, "color": "#1e7ddf"},
-    {"left": 5.0, "right": 7.0, "bottom": 3.99, "top": 8.91, "color": "#1e7ddf"},
-    {"left": 3.7, "right": 5.0, "bottom": 3.99, "top": 99, "color": "#1e7ddf"},
-    {"left": 7.0, "right": 999, "bottom": 3.99, "top": 99, "color": "#1e7ddf"},
-    {"left": 5.0, "right": 7.0, "bottom": 8.91, "top": 99, "color": "#1e7ddf"},
-    {"left": -9, "right": 0.7, "bottom": 4.0, "top": 6.71, "color": "#1e7ddf"},
-    {"left": -9, "right": 0.7, "bottom": 8.21, "top": 9.21, "color": "#1e7ddf"},
-    {"left": -9, "right": 0.7, "bottom": 9.21, "top": 99, "color": "#1e7ddf"},
-    {"left": -9, "right": 0.7, "bottom": 6.71, "top": 7.61, "color": "#1e7ddf"},
-    {"left": -9, "right": 0.7, "bottom": 7.61, "top": 8.21, "color": "#1e7ddf"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [
-    {"left": 1.2, "right": 1.68, "bottom": 2.49, "top": 3.92, "across": 1},
-    {"left": 1.8, "right": 2.73, "bottom": 2.49, "top": 3.92, "across": 1},
-    {"left": 2.88, "right": 3.32, "bottom": 2.49, "top": 3.92, "across": 1},
-    {"left": 6.36, "right": 6.73, "bottom": 2.94, "top": 3.92, "across": 1}
-   ],
+   "wall": {"material": "wood_siding", "color": "#858d99"},
+   "trim_color": "#d6d8d9",
+   "window_frame_color": "#e3e2df",
+   "ground_floor": {"up_to": 4.3, "material": "wood_siding", "color": "#737d8b"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 6.93, "right": 7.3, "bottom": 2.8, "top": 3.6, "across": 1}],
    "bays": [
     {
-     "left": 1.09,
-     "right": 3.85,
-     "bottom": 4.04,
-     "top": 11.51,
+     "left": 0.04,
+     "right": 3.77,
+     "bottom": 4.3,
+     "top": 11.55,
      "depth": 0.85,
-     "slant": 0.51,
-     "windows_across": 1,
-     "floors": [[4.66, 6.08], [7.21, 8.56]],
-     "wall": ["#949ba2", 9]
+     "slant": 0.65,
+     "windows_across": 3,
+     "floors": [[5.35, 7.05], [8.3, 10.0]],
+     "reaches_roof": 1
     },
     {
-     "left": 4.35,
-     "right": 6.56,
-     "bottom": 4.04,
-     "top": 11.51,
+     "left": 4.256,
+     "right": 7.539,
+     "bottom": 4.3,
+     "top": 11.55,
      "depth": 0.85,
-     "slant": 0.35,
-     "windows_across": 1,
-     "floors": [[4.66, 6.08], [7.21, 8.56]],
-     "wall": ["#949ba2", 9]
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[5.35, 7.05], [8.3, 10.0]],
+     "reaches_roof": 1
     }
    ],
    "street_level": [
+    {"type": "garage", "left": 1.702, "right": 2.554, "bottom": 1.0, "top": 2.567, "color": "#545b63", "kind": "roll"},
     {
      "type": "entry",
-     "left": 4.27,
-     "right": 5.85,
-     "bottom": 0.27,
-     "top": 3.77,
+     "left": 4.499,
+     "right": 6.384,
+     "bottom": 0.75,
+     "top": 3.7,
      "arched": 0,
      "recess": 1.1,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "steps": 5
-    }
+     "trim_width": 0.16,
+     "steps": 7,
+     "door_color": "#302d2b",
+     "door_kind": "gp"
+    },
+    {"type": "door", "left": 6.688, "right": 7.296, "bottom": 0.55, "top": 1.985, "kind": "p", "color": "#535c68"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 7.6, "at": 11.66, "style": "cap", "size": 1}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 3.77, "at": 11.66, "style": "cl", "size": 0.65, "color": "#4c535e"},
+    {"type": "cornice", "left": 4.256, "right": 7.6, "at": 11.66, "style": "cl", "size": 0.65, "color": "#4c535e"},
+    {
+     "type": "molding",
+     "at": 1.65,
+     "left": 0.0,
+     "right": 4.317,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#a4abb2"
+    }
+   ]
   }
  ]
 }

@@ -223,40 +223,33 @@
    "set_back": -0.3,
    "sidewalk_level": 18.0,
    "height": 5.4,
-   "wall": {"material": "brick", "color": "#5b4934"},
-   "trim_color": "#938d83",
-   "window_frame_color": "#777465",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.24, "color": "#323932"},
-    {"left": -9, "right": 999, "bottom": 4.3, "top": 99, "color": "#595247"},
-    {"left": 1.21, "right": 999, "bottom": 3.9, "top": 4.3, "color": "#292c28"},
-    {"left": 2.23, "right": 999, "bottom": 3.24, "top": 3.3, "color": "#142b26"},
-    {"left": 2.53, "right": 999, "bottom": 3.3, "top": 3.9, "color": "#142b26"},
-    {"left": 1.01, "right": 1.72, "bottom": 3.24, "top": 3.9, "color": "#13312f"},
-    {"left": 1.72, "right": 2.53, "bottom": 3.3, "top": 3.9, "color": "#142b26"},
-    {"left": -9, "right": 1.21, "bottom": 3.9, "top": 4.3, "color": "#292c28"},
-    {"left": -9, "right": 0.61, "bottom": 3.24, "top": 3.3, "color": "#323932"},
-    {"left": -9, "right": 0.61, "bottom": 3.3, "top": 3.9, "color": "#323932"},
-    {"left": 0.61, "right": 1.01, "bottom": 3.24, "top": 3.9, "color": "#323932"},
-    {"left": 1.72, "right": 2.23, "bottom": 3.24, "top": 3.3, "color": "#292c28"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#d8d9d2"},
+   "trim_color": "#40584b",
+   "window_frame_color": "#343e38",
+   "ground_floor": {"up_to": 4.9, "material": "paint", "color": "#435e50"},
+   "window_style": {"frame": 1, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.165,
-     "right": 3.11,
-     "bottom": 0.07,
-     "top": 2.72,
-     "base": [1.12, "#212e2a"],
-     "frame_color": "#1d322c",
-     "goods": "grocery",
-     "blinds": 0.25
+     "left": 0.12,
+     "right": 3.32,
+     "bottom": 0.067,
+     "top": 2.85,
+     "base": [0.439, "#354b40"],
+     "frame_color": "#314438",
+     "door": [1.8, 2.7, 0.4, "g"],
+     "transom_height": 0.45,
+     "goods": "grocery"
     }
    ],
-   "features": [{"type": "cornice", "left": 0.125, "right": 3.323, "at": 5.52, "style": "cl", "size": 0.64}],
+   "features": [
+    {"type": "canopy", "left": 0.0, "right": 3.4, "height": 5.1, "thickness": 0.25, "depth": 1.5, "color": "#435b4b"},
+    {"type": "column", "at": 1.9, "bottom": 2.9, "top": 4.9, "thickness": 0.35, "color": "#344d40"},
+    {"type": "cornice", "left": 0, "right": 3.44, "at": 5.45, "style": "cap", "size": 1},
+    {"type": "awning_traced", "left": 0.03, "right": 3.4, "bottom": 2.8, "top": 3.8, "depth": 1.1, "color": "#123d30", "art": [], "hanging_edge": 0}
+   ],
    "wall_ends": {"left": 0.125, "right": 3.323, "joins_left": 1, "joins_right": 1}
   }
  ]

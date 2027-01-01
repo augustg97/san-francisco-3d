@@ -118,26 +118,28 @@
     },
     {"type": "pipe", "at": 13.65, "bottom": 0.0, "top": 3.86, "color": "#bfb8a8"},
     {
-     "type": "awning_traced",
-     "left": 7.118,
-     "right": 14.152,
-     "bottom": 2.58,
-     "top": 4.04,
-     "depth": 1.25,
-     "color": "#c8b299",
-     "art": [],
-     "hanging_edge": 0.224
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.03,
+     "right": 3.75,
+     "bottom": 2.51,
+     "top": 3.61,
+     "color": "#f1e8cf",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
     },
     {
-     "type": "awning_traced",
-     "left": 0.008,
-     "right": 3.992,
-     "bottom": 2.85,
-     "top": 3.93,
-     "depth": 1.17,
-     "color": "#e0d5cb",
-     "art": "traced:0",
-     "hanging_edge": 0.272
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 6.5,
+     "right": 12.8,
+     "bottom": 2.41,
+     "top": 3.51,
+     "color": "#eee5d0",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
     }
    ]
   },
@@ -184,53 +186,42 @@
    "set_back": -0.3,
    "sidewalk_level": 32.38,
    "height": 12.62,
-   "wall": {"material": "wood_siding", "color": "#c5c0b1"},
-   "trim_color": "#e4e4e2",
-   "window_frame_color": "#b9b9b8",
-   "paint": [
-    {"left": -9, "right": 0.7, "bottom": -9, "top": 4.6, "color": "#dcdbd1"},
-    {"left": 0.7, "right": 999, "bottom": -9, "top": 4.6, "color": "#787272"},
-    {"left": -9, "right": 999, "bottom": 4.91, "top": 9.31, "color": "#cac9c1"},
-    {"left": -9, "right": 0.7, "bottom": 4.6, "top": 4.91, "color": "#dcdbd1"},
-    {"left": 0.7, "right": 3.79, "bottom": 4.6, "top": 4.91, "color": "#cac9c1"},
-    {"left": -9, "right": 0.4, "bottom": 9.31, "top": 99, "color": "#cac9c1"},
-    {"left": 0.4, "right": 2.3, "bottom": 9.31, "top": 99, "color": "#cac9c1"},
-    {"left": 3.79, "right": 999, "bottom": 4.6, "top": 4.91, "color": "#cac9c1"},
-    {"left": 2.3, "right": 999, "bottom": 9.31, "top": 99, "color": "#cac9c1"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "wood_siding", "color": "#eeeae1"},
+   "trim_color": "#faf7ee",
+   "window_frame_color": "#e1ded6",
+   "ground_floor": {"up_to": 3.0, "material": "tile", "color": "#39332e"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [],
    "bays": [
     {
-     "left": 0.91,
-     "right": 4.13,
-     "bottom": 3.19,
-     "top": 12.52,
-     "depth": 0.85,
-     "slant": 0.75,
-     "windows_across": 2,
-     "floors": [[6.0, 7.95], [9.41, 11.35]]
+     "left": 1.19,
+     "right": 4.35,
+     "bottom": 4.8,
+     "top": 12.4,
+     "depth": 0.9,
+     "slant": 0.8,
+     "windows_across": 4,
+     "floors": [[6.2, 8.1], [9.8, 11.6]],
+     "reaches_roof": 1
     }
    ],
    "street_level": [
-    {"type": "shop", "left": 2.66, "right": 4.27, "bottom": 0.18, "top": 2.71, "base": [0.4, "#c5c5c2"], "frame_color": "#49494b", "goods": "grocery"},
     {
-     "type": "entry",
-     "left": 0.59,
-     "right": 2.02,
-     "bottom": 0.1,
-     "top": 2.98,
-     "arched": 0,
-     "recess": 0.35,
-     "trim_width": 0.22,
-     "trim_material": 9,
-     "door_color": "#be7036",
-     "door_frame_color": "#ac6530"
+     "type": "shop",
+     "left": 0.89,
+     "right": 4.27,
+     "bottom": 0.097,
+     "top": 3.0,
+     "base": [0.689, "#39332e"],
+     "frame_color": "#50463e",
+     "door": [2.89, 3.89, 0.4, "g"],
+     "transom_height": 0.4,
+     "goods": "grocery"
     }
    ],
    "features": [
-    {"type": "cornice", "left": 0.417, "right": 4.393, "at": 12.67, "style": "cap", "size": 1},
-    {"type": "sign_traced", "mount": "box", "left": 2.83, "right": 4.39, "bottom": 3.06, "top": 4.11, "color": "#76797b", "art": "traced:1"}
+    {"type": "cornice", "left": 0.89, "right": 4.39, "at": 12.67, "style": "sm", "size": 0.5, "color": "#f7f3e9"},
+    {"type": "sign_traced", "mount": "box", "left": 2.83, "right": 4.39, "bottom": 3.06, "top": 4.11, "color": "#76797b", "art": "traced:2"}
    ],
    "wall_ends": {"left": 0.417, "right": 4.393, "joins_left": 1, "joins_right": 0}
   }

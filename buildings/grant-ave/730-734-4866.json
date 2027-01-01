@@ -165,43 +165,52 @@
    "set_back": -0.3,
    "sidewalk_level": 24.7,
    "height": 5.0,
-   "wall": {"material": "wood_siding", "color": "#392a36"},
-   "trim_color": "#3d2c3a",
-   "window_frame_color": "#392a36",
-   "paint": [
-    {"left": -9, "right": 3.93, "bottom": -9, "top": 3.0, "color": "#2e2430"},
-    {"left": 3.93, "right": 5.64, "bottom": -9, "top": 1.6, "color": "#35263f"},
-    {"left": 3.93, "right": 5.64, "bottom": 1.6, "top": 3.0, "color": "#262327"},
-    {"left": 5.64, "right": 999, "bottom": -9, "top": 3.0, "color": "#35263f"},
-    {"left": 0.81, "right": 5.24, "bottom": 4.1, "top": 4.8, "color": "#4b4035"},
-    {"left": 1.51, "right": 3.93, "bottom": 3.0, "top": 3.7, "color": "#2e2430"},
-    {"left": 3.93, "right": 5.64, "bottom": 3.0, "top": 3.6, "color": "#2c2b2a"},
-    {"left": 0.81, "right": 999, "bottom": 4.8, "top": 99, "color": "#4b4035"},
-    {"left": -9, "right": 1.51, "bottom": 3.0, "top": 4.1, "color": "#2c2b2a"},
-    {"left": 1.51, "right": 3.93, "bottom": 3.7, "top": 4.1, "color": "#2d242b"},
-    {"left": 5.64, "right": 999, "bottom": 3.0, "top": 4.1, "color": "#2c2b2a"},
-    {"left": 3.93, "right": 5.64, "bottom": 3.6, "top": 4.1, "color": "#2e2430"},
-    {"left": 5.24, "right": 999, "bottom": 4.1, "top": 4.8, "color": "#4b4035"},
-    {"left": -9, "right": 0.81, "bottom": 4.5, "top": 99, "color": "#4b4035"},
-    {"left": -9, "right": 0.81, "bottom": 4.1, "top": 4.5, "color": "#4b4035"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#603c6c"},
+   "trim_color": "#45264f",
+   "window_frame_color": "#29252b",
+   "window_style": {"frame": 3, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
      "left": 0.12,
-     "right": 3.25,
-     "bottom": 0.22,
-     "top": 2.92,
-     "base": [0.43, "#272626"],
-     "frame_color": "#29262b",
-     "goods": "office",
-     "blinds": 0.35
+     "right": 3.3,
+     "bottom": 0.21,
+     "top": 3.8,
+     "base": [0.927, "#53345e"],
+     "frame_color": "#34243b",
+     "door": [1.9, 2.9, 0.7, "g"],
+     "transom_height": 0.5,
+     "goods": "empty"
+    },
+    {
+     "type": "shop",
+     "left": 3.4,
+     "right": 5.1,
+     "bottom": 0.103,
+     "top": 3.7,
+     "base": [1.4, "#714b7b"],
+     "frame_color": "#402746",
+     "transom_height": 0.8,
+     "goods": "slats"
     }
    ],
-   "features": []
+   "features": [
+    {
+     "type": "mural",
+     "left": 5.1,
+     "right": 6.04,
+     "bottom": 0.9,
+     "top": 4.0,
+     "color_1": "#80c6d1",
+     "color_2": "#f2eee1",
+     "color_3": "#dba64a",
+     "color_4": "#392d46"
+    },
+    {"type": "canopy", "left": 0.0, "right": 6.04, "height": 4.7, "thickness": 0.12, "depth": 1.6, "color": "#b9ad98"},
+    {"type": "awning_traced", "left": 0.03, "right": 5.8, "bottom": 3.5, "top": 4.1, "depth": 0.9, "color": "#4d2b59", "art": [], "hanging_edge": 0}
+   ]
   }
  ]
 }

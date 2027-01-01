@@ -39,64 +39,89 @@
    "set_back": -0.8,
    "sidewalk_level": 25.11,
    "height": 5.49,
-   "wall": {"material": "stucco", "color": "#beafa3"},
-   "trim_color": "#c8b8ac",
-   "window_frame_color": "#beafa3",
-   "paint": [
-    {"left": -9, "right": 0.8, "bottom": -9, "top": 3.29, "color": "#5e5956"},
-    {"left": 0.8, "right": 13.5, "bottom": -9, "top": 3.29, "color": "#5e5956", "material": "brick"},
-    {"left": 13.5, "right": 13.9, "bottom": -9, "top": 2.5, "color": "#5e5956"},
-    {"left": 13.5, "right": 13.9, "bottom": 2.5, "top": 3.29, "color": "#674229"},
-    {"left": 13.9, "right": 999, "bottom": -9, "top": 3.29, "color": "#3b3125"},
-    {"left": 13.9, "right": 999, "bottom": 3.29, "top": 99, "color": "#151510"},
-    {"left": -9, "right": 12.4, "bottom": 3.29, "top": 99, "color": "#2e2e29"},
-    {"left": 12.9, "right": 13.4, "bottom": 3.29, "top": 99, "color": "#504038"},
-    {"left": 13.4, "right": 13.9, "bottom": 3.29, "top": 99, "color": "#674229"},
-    {"left": 12.4, "right": 12.9, "bottom": 3.29, "top": 3.69, "color": "#2e2e29"},
-    {"left": 12.4, "right": 12.9, "bottom": 3.69, "top": 99, "color": "#503323"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "paint", "color": "#413b32"},
+   "trim_color": "#c1a57d",
+   "window_frame_color": "#39362d",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
    "street_level": [
-    {"type": "shop", "left": 0.93, "right": 4.65, "bottom": 1.21, "top": 4.21, "base": [0.64, "#a89c93"], "frame_color": "#2f2522", "goods": "jewel"},
+    {
+     "type": "entry",
+     "left": 0.12,
+     "right": 1.5,
+     "bottom": 1.515,
+     "top": 4.33,
+     "arched": 0,
+     "recess": 0.8,
+     "trim_width": 0.16,
+     "door_color": "#302d28",
+     "door_kind": "g"
+    },
     {
      "type": "shop",
-     "left": 4.79,
-     "right": 12.42,
-     "bottom": 0.35,
-     "top": 3.93,
-     "base": [0.75, "#a89c93"],
-     "door": [11.27, 12.29, 0.65, "g"],
-     "frame_color": "#2c2d26",
-     "goods": "jewel"
+     "left": 1.6,
+     "right": 15.38,
+     "bottom": 0.036,
+     "top": 4.33,
+     "base": [1.23, "#584537"],
+     "frame_color": "#483a2c",
+     "door": [4.5, 6.3, 0.6, "g"],
+     "transom_height": 0.6,
+     "goods": "dine"
     }
    ],
    "features": [
-    {
-     "type": "awning",
-     "left": 5.19,
-     "right": 11.92,
-     "bottom": 4.93,
-     "top": 6.44,
-     "depth": 1.25,
-     "color": "#e7e2db",
-     "text": "IMPERIAL PALACE RESTAURANT",
-     "options": {"c": "#f3f3f3"}
-    },
     {"type": "cornice", "left": 0, "right": 15.5, "at": 5.54, "style": "cap", "size": 1},
+    {"type": "sign_traced", "mount": "box", "left": 12.56, "right": 15.5, "bottom": 5.17, "top": 5.59, "color": "#bf988f", "art": "traced:0"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.03,
+     "right": 4.7,
+     "bottom": 4.93,
+     "top": 5.43,
+     "color": "#f1e3cd",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 4.7,
+     "right": 10.4,
+     "bottom": 4.53,
+     "top": 5.53,
+     "color": "#b83e3c",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 6.0,
+     "right": 9.4,
+     "bottom": 3.83,
+     "top": 4.33,
+     "color": "#413b32",
+     "art": "traced:3",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "awning_traced", "left": 1.6, "right": 5.1, "bottom": 4.03, "top": 4.33, "depth": 0.6, "color": "#99342c", "art": [], "hanging_edge": 0},
     {
      "type": "awning_traced",
-     "left": 0.688,
-     "right": 11.692,
-     "bottom": 3.41,
-     "top": 4.82,
-     "depth": 1.25,
-     "color": "#100f0b",
-     "art": "traced:0",
-     "hanging_edge": 0.03
-    },
-    {"type": "sign_traced", "mount": "box", "left": 12.56, "right": 15.5, "bottom": 5.17, "top": 5.59, "color": "#bf988f", "art": "traced:1"}
+     "left": 10.1,
+     "right": 13.0,
+     "bottom": 3.13,
+     "top": 3.43,
+     "depth": 0.5,
+     "color": "#99342c",
+     "art": [],
+     "hanging_edge": 0
+    }
    ]
   }
  ]

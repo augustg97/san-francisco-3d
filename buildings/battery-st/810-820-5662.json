@@ -332,42 +332,40 @@
    "set_back": 0.25,
    "sidewalk_level": 5.81,
    "height": 11.29,
-   "wall": {"material": "stucco", "color": "#b2837e"},
-   "trim_color": "#bb8a85",
-   "window_frame_color": "#5a5861",
-   "paint": [
-    {"left": -9, "right": 1.7, "bottom": -9, "top": 4.6, "color": "#a07671"},
-    {"left": 1.7, "right": 5.0, "bottom": -9, "top": 4.6, "color": "#5c4f4b"},
-    {"left": 5.0, "right": 6.4, "bottom": -9, "top": 3.9, "color": "#5c4f4b"},
-    {"left": 5.0, "right": 6.4, "bottom": 3.9, "top": 4.6, "color": "#a07671"},
-    {"left": 6.4, "right": 8.0, "bottom": -9, "top": 4.6, "color": "#5c4f4b"},
-    {"left": 8.0, "right": 999, "bottom": -9, "top": 4.6, "color": "#928782"},
-    {"left": 8.0, "right": 13.21, "bottom": 4.6, "top": 99, "color": "#928782"},
-    {"left": 17.81, "right": 999, "bottom": 4.6, "top": 99, "color": "#928782"},
-    {"left": 13.21, "right": 17.81, "bottom": 4.6, "top": 99, "color": "#928782"},
-    {"left": -9, "right": 1.7, "bottom": 4.6, "top": 99, "color": "#a07671"},
-    {"left": 2.4, "right": 5.0, "bottom": 4.6, "top": 8.09, "color": "#928782"},
-    {"left": 6.4, "right": 8.0, "bottom": 4.6, "top": 99, "color": "#928782"},
-    {"left": 5.0, "right": 6.4, "bottom": 4.6, "top": 99, "color": "#a07671"},
-    {"left": 1.7, "right": 2.4, "bottom": 4.6, "top": 99, "color": "#928782"},
-    {"left": 2.4, "right": 3.4, "bottom": 8.09, "top": 99, "color": "#928782"},
-    {"left": 4.0, "right": 5.0, "bottom": 8.09, "top": 99, "color": "#928782"},
-    {"left": 3.4, "right": 4.0, "bottom": 8.09, "top": 99, "color": "#928782"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#5d6370", "kind": "dh", "recess": 0.1},
+   "wall": {"material": "concrete", "color": "#d7c9bb"},
+   "trim_color": "#c2b6a9",
+   "window_frame_color": "#4a5051",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [
-    {"left": 15.29, "right": 16.78, "bottom": 1.94, "top": 4.63, "across": 3},
-    {"left": 0.1, "right": 0.53, "bottom": 6.59, "top": 8.27, "across": 1},
-    {"left": 10.05, "right": 10.51, "bottom": 6.59, "top": 8.27, "across": 1},
-    {"left": 16.88, "right": 17.57, "bottom": 6.23, "top": 8.83, "across": 1},
-    {"left": 20.51, "right": 20.96, "bottom": 6.59, "top": 8.27, "across": 1},
-    {"left": 13.68, "right": 15.51, "bottom": 7.1, "top": 8.83, "across": 2},
-    {"left": 10.05, "right": 10.51, "bottom": 9.5, "top": 11.04, "across": 1},
-    {"left": 20.51, "right": 20.96, "bottom": 9.5, "top": 11.04, "across": 1}
+    {"left": 8.71, "right": 9.16, "bottom": 6.85, "top": 8.75, "across": 1},
+    {"left": 19.36, "right": 19.81, "bottom": 6.85, "top": 8.75, "across": 1},
+    {"left": 8.71, "right": 9.16, "bottom": 10.0, "top": 11.11, "across": 1},
+    {"left": 19.36, "right": 19.81, "bottom": 10.0, "top": 11.11, "across": 1},
+    {"left": 12.66, "right": 15.81, "bottom": 1.85, "top": 4.65, "across": 3}
    ],
-   "bays": [],
-   "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 21.61, "at": 11.34, "style": "cap", "size": 1}]
+   "bays": [
+    {
+     "left": 11.66,
+     "right": 16.56,
+     "bottom": 5.45,
+     "top": 11.34,
+     "depth": 0.65,
+     "slant": 0.0,
+     "windows_across": 4,
+     "floors": [[6.45, 9.05]],
+     "reaches_roof": 1,
+     "wall": ["#4e5354", 9]
+    }
+   ],
+   "street_level": [{"type": "garage", "left": 17.56, "right": 21.49, "bottom": 0.042, "top": 2.018, "color": "#879389", "kind": "roll"}],
+   "features": [
+    {"type": "patch", "left": 11.06, "right": 17.56, "bottom": 0.35, "top": 5.05, "color": "#505453", "material": 10},
+    {"type": "grooves", "left": 6.71, "right": 21.61, "bottom": 0.0, "top": 11.19, "spacing": 1.6, "kind": "hv"},
+    {"type": "pilaster", "left": 10.96, "right": 11.66, "bottom": 5.05, "top": 11.24, "color": "#c0b4a5"},
+    {"type": "pilaster", "left": 16.56, "right": 17.56, "bottom": 5.05, "top": 11.24, "color": "#c0b4a5"},
+    {"type": "wall_lamp", "at": 17.41, "height": 2.45, "color": "#e1ded3"},
+    {"type": "cornice", "left": 0, "right": 21.61, "at": 11.34, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

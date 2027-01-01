@@ -27,20 +27,32 @@
    "set_back": -0.3,
    "sidewalk_level": 47.97,
    "height": 6.53,
-   "wall": {"material": "stucco", "color": "#2d2a2b"},
-   "trim_color": "#2f2c30",
-   "window_frame_color": "#373838",
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.92, "color": "#1a1815"},
-    {"left": -9, "right": 5.36, "bottom": 3.92, "top": 99, "color": "#332e2d"},
-    {"left": 5.36, "right": 999, "bottom": 4.22, "top": 99, "color": "#646262"},
-    {"left": 5.36, "right": 999, "bottom": 3.92, "top": 4.22, "color": "#2a2728"}
-   ],
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [{"left": 1.48, "right": 1.99, "bottom": 4.12, "top": 5.17, "across": 1}],
+   "wall": {"material": "paint", "color": "#353433"},
+   "trim_color": "#403d3a",
+   "window_frame_color": "#282827",
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
+   "windows": [{"left": 0.42, "right": 5.47, "bottom": 4.12, "top": 5.22, "across": 8}],
    "bays": [],
-   "street_level": [{"type": "shop", "left": 1.85, "right": 4.16, "bottom": 0.24, "top": 2.31, "base": [0.77, "#232121"], "frame_color": "#1d1d1d", "goods": "bank"}],
-   "features": [{"type": "cornice", "left": 0, "right": 6.05, "at": 6.65, "style": "cl", "size": 0.58}]
+   "street_level": [
+    {
+     "type": "shop",
+     "left": 0.421,
+     "right": 5.577,
+     "bottom": 0.063,
+     "top": 2.87,
+     "base": [0.999, "#292928"],
+     "frame_color": "#282827",
+     "door": [0.684, 2.157, 0.65, "g"],
+     "goods": "paper"
+    }
+   ],
+   "features": [
+    {"type": "patch", "left": 0.21, "right": 6.05, "bottom": 2.87, "top": 4.02, "color": "#302f2e", "material": 9},
+    {"type": "cornice", "left": 0, "right": 6.05, "at": 6.58, "style": "cap", "size": 0.35, "color": "#403d3a"},
+    {"type": "canopy", "left": 0.0, "right": 6.05, "height": 5.87, "thickness": 0.25, "depth": 0.65, "color": "#353330"},
+    {"type": "pilaster", "left": 0.0, "right": 0.421, "bottom": -0.112, "top": 5.92, "color": "#393735"},
+    {"type": "pilaster", "left": 5.577, "right": 6.05, "bottom": 0.552, "top": 5.92, "color": "#393735"}
+   ]
   }
  ]
 }

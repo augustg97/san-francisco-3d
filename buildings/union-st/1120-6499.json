@@ -35,24 +35,34 @@
    "set_back": -0.1,
    "sidewalk_level": 85.77,
    "height": 15.63,
-   "wall": {"material": "stucco", "color": "#89949c"},
-   "trim_color": "#909ca5",
-   "window_frame_color": "#566873",
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#c4c6b9"},
+   "trim_color": "#e1dfce",
+   "window_frame_color": "#566069",
+   "ground_floor": {"up_to": 4.5, "material": "paint", "color": "#393b36"},
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [
-    {"left": 1.63, "right": 2.23, "bottom": 7.36, "top": 8.48, "across": 1},
-    {"left": 4.25, "right": 4.85, "bottom": 7.36, "top": 8.48, "across": 1},
-    {"left": 0.9, "right": 1.46, "bottom": 9.55, "top": 10.58, "across": 1},
-    {"left": 1.63, "right": 2.23, "bottom": 9.55, "top": 10.58, "across": 1},
-    {"left": 4.25, "right": 4.85, "bottom": 9.55, "top": 10.58, "across": 1},
-    {"left": 5.02, "right": 5.58, "bottom": 9.55, "top": 10.58, "across": 1}
+    {"left": 0.08, "right": 0.7, "bottom": 5.5, "top": 6.6, "across": 2},
+    {"left": 0.9, "right": 1.5, "bottom": 5.5, "top": 6.6, "across": 1},
+    {"left": 0.08, "right": 0.7, "bottom": 7.5, "top": 8.6, "across": 2},
+    {"left": 0.9, "right": 1.5, "bottom": 7.5, "top": 8.6, "across": 1},
+    {"left": 0.08, "right": 0.7, "bottom": 9.6, "top": 10.7, "across": 2},
+    {"left": 0.9, "right": 1.5, "bottom": 9.6, "top": 10.7, "across": 1}
    ],
-   "bays": [],
-   "street_level": [],
-   "features": [
-    {"type": "molding", "at": 8.85, "left": 0, "right": 6.48, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 6.48, "at": 15.68, "style": "cap", "size": 1}
-   ]
+   "bays": [
+    {
+     "left": 2.0,
+     "right": 4.6,
+     "bottom": 4.6,
+     "top": 12.0,
+     "depth": 0.65,
+     "slant": 0.55,
+     "windows_across": 3,
+     "floors": [[5.5, 6.6], [7.5, 8.6], [9.6, 10.7]],
+     "wall": ["#bfc4b9", 9]
+    }
+   ],
+   "street_level": [{"type": "door", "left": 0.7, "right": 6.2, "bottom": 0.044, "top": 3.9, "kind": "p", "color": "#303432"}],
+   "features": [{"type": "cornice", "left": 0, "right": 6.48, "at": 11.8, "style": "sm", "size": 0.35, "color": "#e1dfce"}]
   }
  ]
 }

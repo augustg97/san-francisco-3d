@@ -75,35 +75,36 @@
    "set_back": -0.2,
    "sidewalk_level": 83.89,
    "height": 12.01,
-   "wall": {"material": "wood_siding", "color": "#a7a291"},
-   "trim_color": "#a8ada4",
-   "window_frame_color": "#525250",
-   "paint": [
-    {"left": -9, "right": 2.91, "bottom": -9, "top": 4.0, "color": "#a6aa9d"},
-    {"left": -9, "right": 2.91, "bottom": 4.0, "top": 4.6, "color": "#9b8d6f"},
-    {"left": 2.91, "right": 999, "bottom": -9, "top": 4.6, "color": "#90826d"},
-    {"left": 0.7, "right": 2.91, "bottom": 4.6, "top": 99, "color": "#b2b1a5"},
-    {"left": -9, "right": 0.7, "bottom": 4.6, "top": 99, "color": "#b2b1a5"},
-    {"left": 2.91, "right": 999, "bottom": 4.6, "top": 99, "color": "#b2b1a5"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.55, "right": 1.1, "bottom": 2.46, "top": 3.97, "across": 1}, {"left": 1.63, "right": 2.84, "bottom": 2.46, "top": 3.97, "across": 1}],
+   "wall": {"material": "stucco", "color": "#bdb9a0"},
+   "trim_color": "#e5dfca",
+   "window_frame_color": "#e5e2d6",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 0.11, "right": 0.91, "bottom": 2.45, "top": 4.05, "across": 1}, {"left": 1.51, "right": 2.51, "bottom": 2.45, "top": 4.05, "across": 1}],
    "bays": [
     {
-     "left": 0.61,
-     "right": 3.39,
-     "bottom": 4.09,
-     "top": 11.0,
+     "left": 0.31,
+     "right": 3.37,
+     "bottom": 4.35,
+     "top": 10.9,
      "depth": 0.85,
-     "slant": 0.52,
-     "windows_across": 2,
-     "floors": [[5.26, 6.91], [8.13, 9.61]],
-     "reaches_roof": 1,
-     "cap": 0
+     "slant": 0.8,
+     "windows_across": 3,
+     "floors": [[5.45, 7.15], [8.45, 10.15]]
     }
    ],
    "street_level": [],
-   "features": [{"type": "cornice", "left": 0, "right": 3.41, "at": 12.13, "style": "cl", "size": 0.79}]
+   "features": [
+    {
+     "type": "molding",
+     "at": 1.45,
+     "left": 0.0,
+     "right": 3.41,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#ded6bb"
+    },
+    {"type": "cornice", "left": 0, "right": 3.41, "at": 12.06, "style": "cl", "size": 0.35, "color": "#b2a48b"},
+    {"type": "pent_roof", "left": 0.16, "right": 3.41, "bottom": 10.7, "top": 11.3, "depth": 0.55, "kind": "tile", "color": "#825f49"}
+   ]
   }
  ]
 }

@@ -26,49 +26,100 @@
    "set_back": -0.3,
    "sidewalk_level": 10.8,
    "height": 9.015,
-   "wall": {"material": "brick", "color": "#bbc7d5"},
-   "trim_color": "#c4d1e0",
-   "window_frame_color": "#788188",
-   "ground_floor": {"up_to": 4.8, "material": "paint", "color": "#98a0a5"},
-   "paint": [
-    {"left": -9, "right": 0.5, "bottom": -9, "top": 4.8, "color": "#393535"},
-    {"left": 0.5, "right": 999, "bottom": -9, "top": 1.8, "color": "#7c7264"},
-    {"left": 0.5, "right": 999, "bottom": 1.8, "top": 2.5, "color": "#393535"},
-    {"left": 0.5, "right": 999, "bottom": 2.5, "top": 4.8, "color": "#a8a3b7"},
-    {"left": 0.5, "right": 999, "bottom": 5.5, "top": 99, "color": "#a3a4a0"},
-    {"left": -9, "right": 0.5, "bottom": 4.8, "top": 5.6, "color": "#9ca5b3"},
-    {"left": 0.5, "right": 999, "bottom": 4.8, "top": 5.5, "color": "#a8a3b7"},
-    {"left": -9, "right": 0.5, "bottom": 5.6, "top": 99, "color": "#a3a4a0"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
-   "windows": [{"left": 0.92, "right": 1.9, "bottom": 5.65, "top": 6.66, "across": 1}, {"left": 2.58, "right": 3.58, "bottom": 5.65, "top": 6.66, "across": 1}],
+   "wall": {"material": "stucco", "color": "#e5e4df"},
+   "trim_color": "#d4d4cf",
+   "window_frame_color": "#a7a7a0",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
+   "windows": [{"left": 1.02, "right": 1.94, "bottom": 5.51, "top": 6.46, "across": 1}, {"left": 2.57, "right": 3.5, "bottom": 5.51, "top": 6.46, "across": 1}],
    "bays": [],
    "street_level": [
     {
      "type": "shop",
-     "left": 0.56,
-     "right": 3.54,
-     "bottom": 0.08,
-     "top": 3.21,
-     "base": [1.0, "#858c91"],
-     "frame_color": "#1d1d1d",
-     "goods": "bank",
-     "blinds": 0.35
+     "left": 0.68,
+     "right": 2.622,
+     "bottom": 0.073,
+     "top": 3.16,
+     "base": [0.606, "#252b2d"],
+     "frame_color": "#343838",
+     "goods": "bank"
+    },
+    {
+     "type": "entry",
+     "left": 2.622,
+     "right": 3.836,
+     "bottom": 0.179,
+     "top": 3.16,
+     "arched": 0,
+     "recess": 0.65,
+     "trim_width": 0.16,
+     "steps": 3,
+     "door_color": "#b5b4ac",
+     "door_kind": "gp"
     }
    ],
    "features": [
-    {"type": "molding", "at": 4.95, "left": 0, "right": 4.37, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "cornice", "left": 0, "right": 4.37, "at": 9.065, "style": "cap", "size": 1},
+    {"type": "cornice", "left": 0, "right": 4.37, "at": 9.065, "style": "cap", "size": 0.3, "color": "#d1d2d0"},
     {
-     "type": "awning_traced",
-     "left": 0.008,
-     "right": 4.352,
-     "bottom": 3.65,
-     "top": 4.72,
-     "depth": 1.02,
-     "color": "#0a090a",
+     "type": "molding",
+     "at": 3.76,
+     "left": 0.0,
+     "right": 4.37,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#c6c6c1"
+    },
+    {"type": "ornament", "at": 0.437, "height": 4.21, "size": 0.52, "kind": "round", "color": "#b54c50"},
+    {"type": "wall_lamp", "at": 0.583, "height": 3.46, "color": "#343635"},
+    {"type": "wall_lamp", "at": 3.836, "height": 3.46, "color": "#343635"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.049,
+     "right": 4.321,
+     "bottom": 4.96,
+     "top": 5.51,
+     "color": "#f1f1ee",
      "art": "traced:0",
-     "hanging_edge": 0.112
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.049,
+     "right": 4.321,
+     "bottom": 4.61,
+     "top": 4.96,
+     "color": "#f1f1ee",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 0.049,
+     "right": 4.321,
+     "bottom": 4.16,
+     "top": 4.61,
+     "color": "#222523",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "blade_sign",
+     "at": 0.049,
+     "bottom": 4.66,
+     "top": 8.26,
+     "width": 1.0,
+     "color": "#a42d27",
+     "lines": [
+      ["美", 0.5, 0.1, 0.172, "#f1dfc6", 0],
+      ["國", 0.5, 0.3, 0.172, "#f1dfc6", 0],
+      ["潮", 0.5, 0.5, 0.172, "#f1dfc6", 0],
+      ["商", 0.5, 0.7, 0.172, "#f1dfc6", 0],
+      ["會", 0.5, 0.9, 0.172, "#f1dfc6", 0]
+     ]
     }
    ]
   }

@@ -29,33 +29,26 @@
    "set_back": -0.3,
    "sidewalk_level": 47.4,
    "height": 9.2,
-   "wall": {"material": "stucco", "color": "#5e615d"},
-   "trim_color": "#5e5e5c",
-   "window_frame_color": "#272727",
-   "ground_floor": {"up_to": 3.46, "material": "stucco", "color": "#35332e"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 3.46, "color": "#6b685e"},
-    {"left": 2.33, "right": 999, "bottom": 3.46, "top": 99, "color": "#7b858a"},
-    {"left": -9, "right": 2.33, "bottom": 3.46, "top": 99, "color": "#7b858a"}
-   ],
-   "window_style": {"frame": 0, "kind": "dh", "recess": 0.1},
-   "windows": [{"left": 0.1, "right": 2.27, "bottom": 3.47, "top": 5.5, "across": 2}],
+   "wall": {"material": "stucco", "color": "#a39d8e"},
+   "trim_color": "#56534a",
+   "window_frame_color": "#302e2a",
+   "window_style": {"frame": 3, "kind": "grid", "recess": 0.13},
+   "windows": [{"left": 0.3, "right": 2.7, "bottom": 3.5, "top": 5.45, "across": 4, "arched": 1}],
    "bays": [],
-   "street_level": [
+   "street_level": [{"type": "garage", "left": 0.25, "right": 3.02, "bottom": 0.046, "top": 2.55, "color": "#39342e"}],
+   "features": [
+    {"type": "pent_roof", "left": 0.0, "right": 3.14, "bottom": 6.0, "top": 6.95, "depth": 0.45, "kind": "shingle", "color": "#514d46"},
     {
-     "type": "entry",
-     "left": 0.12,
-     "right": 2.72,
-     "bottom": 0.15,
-     "top": 2.54,
-     "arched": 0,
-     "recess": 1.1,
-     "trim_width": 0,
-     "trim_material": 9,
-     "steps": 2
-    }
-   ],
-   "features": [{"type": "cornice", "left": 0, "right": 3.14, "at": 9.32, "style": "cl", "size": 0.65}]
+     "type": "molding",
+     "at": 6.0,
+     "left": 0.0,
+     "right": 3.14,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#393834"
+    },
+    {"type": "balcony", "left": 0.2, "right": 2.85, "floor": 3.35, "depth": 0.45, "kind": "bars", "color": "#292a28"},
+    {"type": "cornice", "left": 0, "right": 3.14, "at": 9.25, "style": "cap", "size": 1}
+   ]
   }
  ]
 }

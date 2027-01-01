@@ -248,14 +248,20 @@ HAND={'1305s','2136','2136L','2136R','2487','2469'}   # fronts modelled by hand
 SG={'sg','cl','let','sign','blade','aw'}; at_=lambda x:(x[2],x[3],x[4],x[5]) if x[0]=='sg' else (x[1]-.3,x[1]+.3,x[2],x[3]) if x[0]=='blade' else (x[1],x[2],x[3],x[4])
 def signs(f,q):   # signs already set in type from sharp photo pieces stay; the new reading adds those that were missed
     X=[x for x in q['x'] if x[0] not in SG]; old=[x for x in f['x'] if x[0] in SG]; new=[x for x in q['x'] if x[0] in SG]; L=math.dist(f['a'],f['e']); S=q['g']; keep=[]
+    flat=lambda x:x[0] in('cl','aw') and not any(y[0]=='cl' and y[1]<x[2]-.1 and y[2]>x[1]+.1 and min(y[4],x[4])-max(y[3],x[3])>.3*(x[4]-x[3]) for y in new) and any(y[0]=='sg' and min(y[3],x[2])-max(y[2],x[1])>.5*(y[3]-y[2]) and y[4]<x[4]+.6 and y[5]>x[3]-.6 for y in new)
+    n_=sum(map(flat,old)); BAD['awning that is a flat sign']+=n_; old=[x for x in old if not flat(x)]   # read once as an awning, now seen as letters on the wall
     for x in old:
         l,r,b,t=at_(x); lit=x[0]!='sg' or x[1] in('box','let')
         if not lit:   # lettering on glass needs the glass
             if not any(g[0] in 'sn' and g[1]<l+.1 and g[2]>r-.1 and g[3]<b+.1 and g[4]>t-.1 for g in S): continue
         keep.append(x)
+    n0=len(keep)
     for x in new:
         l,r,b,t=at_(x)
-        if not any(o[0]<r+.1 and o[1]>l-.1 and o[2]<t+.6 and o[3]>b-.6 and (x[0]!='blade' or y[0]=='blade') for y in keep for o in[at_(y)]): keep.append(x)
+        def stands(y,own):   # in the way: covers a good part of the new one; two new ones only when they truly overlap
+            o=at_(y); g=-.06 if own else .6; w=min(o[1],r)-max(o[0],l)
+            return w>.35*(r-l) and o[2]<t+g and o[3]>b-g and (x[0]!='blade' or y[0]=='blade')
+        if not any(stands(y,i>=n0) for i,y in enumerate(keep)): keep.append(x)
     q['x']=X+keep; return q
 def good(f,a,q):   # is the new reading at least as full as what stands there?
     n=len(q['W'])+3*len(q['co'])+len(q['g']); o=len(f['W'])+3*len(f['co'])+len(f['g']); c=a.get('conf') or 0

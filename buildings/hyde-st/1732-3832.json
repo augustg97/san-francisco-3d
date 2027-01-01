@@ -64,27 +64,39 @@
    "set_back": -0.3,
    "sidewalk_level": 65.79,
    "height": 9.01,
-   "wall": {"material": "stucco", "color": "#64594d"},
-   "trim_color": "#a99482",
-   "window_frame_color": "#a18d7b",
-   "paint": [
-    {"left": -9, "right": 0.41, "bottom": -9, "top": 4.6, "color": "#847e76"},
-    {"left": 0.41, "right": 2.03, "bottom": -9, "top": 3.5, "color": "#847e76"},
-    {"left": 0.41, "right": 2.03, "bottom": 3.5, "top": 4.6, "color": "#343239"},
-    {"left": 2.03, "right": 999, "bottom": -9, "top": 4.6, "color": "#847e76"},
-    {"left": 0.41, "right": 2.03, "bottom": 4.6, "top": 6.01, "color": "#343239"},
-    {"left": 2.43, "right": 999, "bottom": 4.6, "top": 99, "color": "#847e76"},
-    {"left": 0.61, "right": 2.43, "bottom": 6.01, "top": 7.41, "color": "#6d6158"},
-    {"left": -9, "right": 0.61, "bottom": 6.01, "top": 99, "color": "#6d6158"},
-    {"left": -9, "right": 0.41, "bottom": 4.6, "top": 6.01, "color": "#343239"},
-    {"left": 2.03, "right": 2.43, "bottom": 4.6, "top": 6.01, "color": "#6d6158"},
-    {"left": 0.61, "right": 2.43, "bottom": 7.41, "top": 99, "color": "#6d6158"}
-   ],
-   "window_style": {"frame": 0, "kind": "fx", "recess": 0.1},
-   "windows": [],
+   "wall": {"material": "stucco", "color": "#b6a18a"},
+   "trim_color": "#e1d4bd",
+   "window_frame_color": "#d8cbb5",
+   "ground_floor": {"up_to": 3.45, "material": "stucco", "color": "#a3846c"},
+   "window_style": {"frame": 3, "kind": "sl", "recess": 0.13},
+   "windows": [{"left": 0.55, "right": 3.06, "bottom": 6.2, "top": 8.83, "across": 2}],
    "bays": [],
-   "street_level": [{"type": "garage", "left": 0.12, "right": 3.02, "bottom": 0.02, "top": 2.0, "color": "#403d47"}],
+   "street_level": [
+    {"type": "garage", "left": 0.12, "right": 0.7, "bottom": 0.044, "top": 1.957, "color": "#563b30"},
+    {
+     "type": "entry",
+     "left": 2.0,
+     "right": 3.02,
+     "bottom": 0.119,
+     "top": 2.038,
+     "arched": 0,
+     "recess": 0.5,
+     "trim_width": 0.16,
+     "door_color": "#49352c",
+     "door_kind": "w"
+    }
+   ],
    "features": [
+    {
+     "type": "molding",
+     "at": 5.15,
+     "left": 0.0,
+     "right": 3.14,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#9a8873"
+    },
+    {"type": "balcony", "left": 0.0, "right": 3.14, "floor": 5.2, "depth": 0.8, "kind": "bars", "color": "#594c40"},
+    {"type": "cornice", "left": 0, "right": 3.14, "at": 9.06, "style": "cap", "size": 1},
     {
      "type": "awning",
      "left": -0.05,
@@ -95,8 +107,7 @@
      "color": "#39333f",
      "text": "",
      "options": {"c": "#5b5762"}
-    },
-    {"type": "cornice", "left": 0, "right": 3.14, "at": 9.06, "style": "cap", "size": 1}
+    }
    ]
   }
  ]

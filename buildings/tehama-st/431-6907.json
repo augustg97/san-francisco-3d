@@ -27,47 +27,57 @@
    "set_back": -0.2,
    "sidewalk_level": 6.1,
    "height": 10.365,
-   "wall": {"material": "stucco", "color": "#575a68"},
-   "trim_color": "#616b7f",
-   "window_frame_color": "#5b646b",
-   "ground_floor": {"up_to": 5.15, "material": "paint", "color": "#2f3239"},
-   "paint": [
-    {"left": -9, "right": 999, "bottom": -9, "top": 5.15, "color": "#4d4543"},
-    {"left": 5.79, "right": 13.77, "bottom": 5.15, "top": 5.5, "color": "#4d4543"},
-    {"left": 14.76, "right": 15.66, "bottom": 5.15, "top": 6.0, "color": "#392d2f"},
-    {"left": -9, "right": 13.77, "bottom": 5.5, "top": 8.2, "color": "#2f2b31"},
-    {"left": 15.66, "right": 999, "bottom": 5.15, "top": 6.0, "color": "#2c2229"},
-    {"left": -9, "right": 5.79, "bottom": 5.15, "top": 5.5, "color": "#312e30"},
-    {"left": 14.76, "right": 999, "bottom": 6.0, "top": 99, "color": "#2f2b31"},
-    {"left": 13.77, "right": 14.76, "bottom": 5.15, "top": 99, "color": "#2f2b31"},
-    {"left": -9, "right": 13.77, "bottom": 8.2, "top": 99, "color": "#6e6360"}
-   ],
-   "window_style": {"frame": 3, "surround": 0.12, "surround_color": "#383c51", "kind": "dh", "recess": 0.1},
+   "wall": {"material": "brick", "color": "#454448"},
+   "trim_color": "#59585b",
+   "window_frame_color": "#24282b",
+   "window_style": {"frame": 1, "kind": "grid", "recess": 0.13},
    "windows": [
-    {"left": 4.49, "right": 6.02, "bottom": 1.98, "top": 4.24, "across": 1},
-    {"left": 6.12, "right": 7.47, "bottom": 1.98, "top": 4.24, "across": 1},
-    {"left": 15.97, "right": 16.66, "bottom": 3.36, "top": 4.93, "across": 1, "arched": 1},
-    {"left": 2.48, "right": 6.9, "bottom": 6.0, "top": 8.5, "across": 4},
-    {"left": 7.9, "right": 14.91, "bottom": 6.0, "top": 8.5, "across": 5},
-    {"left": 15.97, "right": 16.66, "bottom": 6.0, "top": 7.89, "across": 1}
+    {"left": 0.28, "right": 7.88, "bottom": 5.82, "top": 8.07, "across": 5},
+    {"left": 8.72, "right": 16.03, "bottom": 5.82, "top": 8.07, "across": 5},
+    {"left": 0.28, "right": 7.88, "bottom": 2.02, "top": 4.17, "across": 5}
    ],
    "bays": [],
    "street_level": [
-    {
-     "type": "shop",
-     "left": 1.1,
-     "right": 3.89,
-     "bottom": 0.07,
-     "top": 3.93,
-     "base": [0.27, "#5e5c53"],
-     "frame_color": "#5e5c53",
-     "transom_height": 0.95,
-     "goods": "empty"
-    },
-    {"type": "garage", "left": 11.36, "right": 13.99, "bottom": 0.07, "top": 2.62, "color": "#272a2e"},
-    {"type": "garage", "left": 8.21, "right": 11.24, "bottom": 0.05, "top": 3.55, "color": "#444a4f"}
+    {"type": "garage", "left": 8.715, "right": 11.676, "bottom": 0.081, "top": 3.42, "color": "#38383a", "kind": "roll"},
+    {"type": "door", "left": 12.123, "right": 13.073, "bottom": 0.104, "top": 2.47, "kind": "p", "color": "#29292b"}
    ],
-   "features": [{"type": "cornice", "left": 0, "right": 16.76, "at": 10.485, "style": "cl", "size": 0.62}]
+   "features": [
+    {"type": "cornice", "left": 0, "right": 16.76, "at": 10.415, "style": "cap", "size": 0.3, "color": "#55565a"},
+    {
+     "type": "molding",
+     "at": 8.32,
+     "left": 0.0,
+     "right": 16.76,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#57575a"
+    },
+    {"type": "pilaster", "left": 7.933, "right": 8.659, "bottom": -0.07, "top": 8.32, "color": "#4d4c50"},
+    {"type": "pilaster", "left": 16.034, "right": 16.76, "bottom": -0.043, "top": 8.32, "color": "#4d4c50"},
+    {
+     "type": "molding",
+     "at": 5.62,
+     "left": 0.279,
+     "right": 7.877,
+     "profile": [[0, 0], [0.05, 0.017], [0.07, 0.07], [0.12, 0.092], [0.14, 0.133], [0, 0.14]],
+     "color": "#303034"
+    },
+    {
+     "type": "molding",
+     "at": 5.62,
+     "left": 8.715,
+     "right": 16.034,
+     "profile": [[0, 0], [0.05, 0.017], [0.07, 0.07], [0.12, 0.092], [0.14, 0.133], [0, 0.14]],
+     "color": "#303034"
+    },
+    {
+     "type": "molding",
+     "at": 1.97,
+     "left": 0.279,
+     "right": 7.877,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#656568"
+    }
+   ]
   }
  ]
 }

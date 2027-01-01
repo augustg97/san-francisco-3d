@@ -209,26 +209,31 @@
    "set_back": -0.3,
    "sidewalk_level": 28.05,
    "height": 4.44,
-   "wall": {"material": "stucco", "color": "#726b54"},
-   "trim_color": "#b6cddf",
-   "window_frame_color": "#a1b1c1",
-   "paint": [
-    {"left": -9, "right": 1.99, "bottom": -9, "top": 2.66, "color": "#909490"},
-    {"left": 1.99, "right": 4.58, "bottom": -9, "top": 1.72, "color": "#3a313b"},
-    {"left": 1.99, "right": 4.58, "bottom": 1.72, "top": 2.66, "color": "#778488"},
-    {"left": 4.58, "right": 999, "bottom": -9, "top": 2.66, "color": "#3a313b"},
-    {"left": -9, "right": 999, "bottom": 3.23, "top": 99, "color": "#909490"},
-    {"left": -9, "right": 1.59, "bottom": 2.66, "top": 3.23, "color": "#909490"},
-    {"left": 1.99, "right": 999, "bottom": 2.66, "top": 3.23, "color": "#778488"},
-    {"left": 1.59, "right": 1.99, "bottom": 2.66, "top": 3.23, "color": "#909490"}
-   ],
-   "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
+   "wall": {"material": "stucco", "color": "#e1ded5"},
+   "trim_color": "#eeeae1",
+   "window_frame_color": "#4e4b45",
+   "window_style": {"frame": 3, "kind": "dh", "recess": 0.13},
    "windows": [],
    "bays": [],
-   "street_level": [{"type": "entry", "left": 2.3, "right": 4.13, "bottom": 0.04, "top": 3.19, "arched": 0, "recess": 1.1, "trim_width": 0.22, "trim_material": 9}],
+   "street_level": [
+    {"type": "door", "left": 0.12, "right": 2.111, "bottom": 0.065, "top": 1.97, "kind": "p", "color": "#262c30"},
+    {
+     "type": "entry",
+     "left": 2.273,
+     "right": 4.06,
+     "bottom": 0.065,
+     "top": 3.05,
+     "arched": 1,
+     "recess": 0.3,
+     "trim_width": 0.16,
+     "door_color": "#633c2d",
+     "door_kind": "p"
+    }
+   ],
    "features": [
-    {"type": "molding", "at": 3.34, "left": 0, "right": 4.98, "profile": [[0, 0], [0.06, 0.03], [0.08, 0.1], [0.16, 0.16], [0.18, 0.24], [0, 0.29]]},
-    {"type": "molding", "at": 4.1, "left": 0, "right": 4.98, "profile": [[0, 0], [0.05, 0.03], [0.07, 0.1], [0.14, 0.16], [0.16, 0.24], [0.02, 0.34]]}
+    {"type": "pilaster", "left": 4.818, "right": 4.98, "bottom": -0.102, "top": 4.39, "color": "#d1cec6"},
+    {"type": "panel", "left": 0.595, "right": 0.92, "bottom": 4.0, "top": 4.39, "color": "#c1aa9e"},
+    {"type": "wall_lamp", "at": 0.325, "height": 3.45, "color": "#45443d"}
    ],
    "more": {"cut": 4.44}
   }
