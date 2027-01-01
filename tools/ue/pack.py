@@ -7,7 +7,8 @@ I, O, TAG = sys.argv[1], sys.argv[2], (sys.argv[3] if len(sys.argv) > 3 else '')
 def read(f):
     b = open(f'{I}/{f}.bin', 'rb').read(); n, m = struct.unpack_from('<2I', b); o = 8; r = []
     for k in (3, 3, 2, 3, 3): r.append(np.frombuffer(b, '<f4', n * k, o).reshape(-1, k)); o += n * k * 4
-    return r + [np.frombuffer(b, '<u4', m, o).reshape(-1, 3)]
+    ix = np.frombuffer(b, '<u4', m, o).reshape(-1, 3).copy(); q = r[0][ix]; g = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); back = (g * r[1][ix].sum(1)).sum(1) < 0
+    ix[back] = ix[back][:, [0, 2, 1]]; return r + [ix] # the page draws both sides; Unreal wants every triangle wound the way its normal points
 class Glb:
     def __init__(s): s.b = io.BytesIO(); s.j = dict(asset={'version': '2.0', 'generator': 'sf3d'}, scene=0, scenes=[{'nodes': []}], nodes=[], meshes=[], materials=[], accessors=[], bufferViews=[]); s.m = {}; s.t = {}
     def view(s, raw, target=None):
