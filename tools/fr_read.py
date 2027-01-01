@@ -300,4 +300,5 @@ if __name__=='__main__':
         else: c['varied']+=1
         out[i]=q
     [f.pop('_u',0) for f in out]
+    from fr_tidy import tidy; tidy(out,HAND)
     b=json.dumps(out,separators=(',',':'),ensure_ascii=False).encode(); json.dump({'z':base64.b64encode(gzip.compress(b,9,mtime=0)).decode()},open(P,'w')); print(dict(c),BAD,os.path.getsize(P)//1000,'KB')
