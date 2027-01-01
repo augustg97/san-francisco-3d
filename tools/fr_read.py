@@ -55,8 +55,16 @@ def lift(a,dz):   # the sheets count from the sidewalk at the front's start, the
                 for i in TWO.get(q[0],(3,4)):
                     if len(q)>i: q[i]=Z(q[i])
     return a
+PAR=json.load(open(R+'par.json')) if os.path.exists(R+'par.json') else {}   # laser heights of the wall's top edge above the front's top, just inside the wall (tools/fr_par.py)
+def raised(f):   # a front ends where the laser sees its parapet end; its cornice goes up with it
+    p=PAR.get(str(f['k']))
+    if f.get('cut') or not p or not(p[0]>.3 and p[2]<2.6 and p[2]-p[0]<.5): return f
+    d=r2(p[1]); f=json.loads(json.dumps(f)); H=f['top']; f['top']=r2(H+d); f['_u']=d
+    for x in f.get('x') or []:
+        if x[0]=='crown' and abs(x[3]-H)<.4: x[3]=r2(x[3]+d)
+    return f
 def build(f,a):
-    g=G[int(f['k'])]; L=g['l']; a=lift(settle(a,L),g['g0']-f['z0']); H=f['top']; A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=f['z0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
+    g=G[int(f['k'])]; L=g['l']; a=lift(settle(a,L),g['g0']-f['z0']); H=f['top']; H0=H-f.get('_u',0); A,E=np.array(g['a']),np.array(g['e']); t=(E-A)/L; n=np.array([t[1],-t[0]]); z0=f['z0']; gu=lambda u:(lambda p:float(ground(np.float32([[p[0]]]),np.float32([[p[1]]]))[0,0]))(A+t*float(np.clip(u,.2,L-.2))+n*1.2)-z0
     W_=a.get('wall') or ['stucco','#b8b0a2']; q=dict(k=f['k'],b=f['b'],a=f['a'],e=f['e'],d=f['d'],z0=f['z0'],top=f['top'],m=[MAT.get(W_[0],1),hx(W_[1])],t=hx(a.get('trim'),'#d8d2c4'),sc=hx(a.get('sash'),'#3a3a38')); q['m'][1]=tame(q['m'][1])
     w=a.get('win') or {}; q['w']={'st':int(w.get('frame',1)) if w.get('frame',1) in range(6) else 1,'k':w.get('kind') if w.get('kind') in('dh','fx','sl','tr','grid') else 'dh','r':.13}
     big=L>31; rep=lambda X,i,j:X
@@ -107,15 +115,15 @@ def build(f,a):
         while top_ and z+up[2]<H-.5 and len(W)<900:
             W+=[[w[0],w[1],round(z*100),round((z+up[2])*100),w[4],0] for w in top_ if not hit(w[0]/100,w[1]/100,z,z+up[2],CB)]; z+=up[1]
     elif W and not co and len({round(w[2]/60) for w in W if w[2]>250})>3:
-        f_=[x for x in a.get('F') or [] if isinstance(x,list) and x and x[0] not in('cornice','fire_escape')]; hi=[w[2] for w in W if w[2]>250]; z0=min(hi)/100; pitch=(max(hi)/100-z0)/max(1,len({round(v/60) for v in hi})-1); gap=H-W0
-        if gap>max(2.6,pitch*.85) and gap<pitch*1.5: k_=min(1.08,(H-1.9-z0)/(W0-z0)); W[:]=[w if w[2]<250 else [w[0],w[1],round((z0+(w[2]/100-z0)*k_)*100),round((z0+(w[2]/100-z0)*k_)*100)+w[3]-w[2],*w[4:]] for w in W]
+        f_=[x for x in a.get('F') or [] if isinstance(x,list) and x and x[0] not in('cornice','fire_escape')]; hi=[w[2] for w in W if w[2]>250]; z0=min(hi)/100; pitch=(max(hi)/100-z0)/max(1,len({round(v/60) for v in hi})-1); gap=H0-W0
+        if gap>max(2.6,pitch*.85) and gap<pitch*1.5: k_=min(1.08,(H0-1.9-z0)/(W0-z0)); W[:]=[w if w[2]<250 else [w[0],w[1],round((z0+(w[2]/100-z0)*k_)*100),round((z0+(w[2]/100-z0)*k_)*100)+w[3]-w[2],*w[4:]] for w in W]
     for x in a.get('F') or []:
         try:
             k=x[0]
             if k=='cornice':
                 l,r=max(0,x[1]),min(L,x[2]); 
                 if r-l<1 or not num(x[3]): continue
-                top=x[3] if x[3]<H-1.2 else H+.05; X.append(['crown',0 if l<.5 else r2(l),r2(L if r>L-.5 else r),r2(top),x[4] if x[4] in('cl','sm','cap') else 'sm',r2(np.clip(x[5] if num(x[5]) else .7,.3,1.4)),*([hx(x[6])] if len(x)>6 and hx(x[6],'') else [])])
+                top=x[3] if x[3]<H0-1.2 else H+.05; X.append(['crown',0 if l<.5 else r2(l),r2(L if r>L-.5 else r),r2(top),x[4] if x[4] in('cl','sm','cap') else 'sm',r2(np.clip(x[5] if num(x[5]) else .7,.3,1.4)),*([hx(x[6])] if len(x)>6 and hx(x[6],'') else [])])
             elif k=='band':
                 z=x[3]; h=float(np.clip(x[4],.08,.7)); 
                 if 1<z<H-.5 and not hit(x[1]+.1,x[2]-.1,z,z+h,CB): X.append(['run',r2(z),r2(max(0,x[1])),r2(min(L,x[2])),[[0,0],[.05,r2(h*.12)],[.07,r2(h*.5)],[.12,r2(h*.66)],[.14,r2(h*.95)],[0,r2(h)]],*([hx(x[5])] if len(x)>5 and hx(x[5],'') else [])])
@@ -252,7 +260,7 @@ if __name__=='__main__':
         try: a=json.loads(l); A[str(a['id'])]=a
         except Exception: BAD['line']+=1
     out=[]; c=collections.Counter(); own={}
-    for f in FR:
+    for f in map(raised,FR):
         a=N3.get(str(f['k']))
         if a and a.get('v')=='ok' and f['k'] not in HAND:
             try: q=build(f,a)
@@ -274,4 +282,5 @@ if __name__=='__main__':
         elif a and a.get('wall') and hx(a['wall'][1],''): q['m']=[MAT.get(a['wall'][0],q['m'][0]),tame(hx(a['wall'][1]))]; c['color read']+=1
         else: c['varied']+=1
         out[i]=q
+    [f.pop('_u',0) for f in out]
     b=json.dumps(out,separators=(',',':'),ensure_ascii=False).encode(); json.dump({'z':base64.b64encode(gzip.compress(b,9,mtime=0)).decode()},open(P,'w')); print(dict(c),BAD,os.path.getsize(P)//1000,'KB')
