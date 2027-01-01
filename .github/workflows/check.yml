@@ -1,0 +1,48 @@
+name: check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Packed data stays out of building changes
+        env: { BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: |
+          if git diff --name-only "$BASE"...HEAD | grep -q '^buildings/\|^art/' && git diff --name-only "$BASE"...HEAD | grep -v '^buildings/\|^art/' ; then
+            echo "A pull request that changes building files may change nothing else."; exit 1
+          fi
+      - name: Sizes, overlaps, colors, sources, private names
+        env: { BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: python3 tools/check_city.py --since "$BASE"
+      - name: Packs and opens again without loss
+        run: python3 tools/cityfile.py close && python3 tools/cityfile.py test
+      - name: Every front can be built
+        run: T3="$PWD/tools/three.min.js" node tools/front_test.js
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.66 && npx playwright install --with-deps chromium
+      - name: Pictures of up to four changed buildings, before and after
+        env: { BASE: "${{ github.event.pull_request.base.sha }}" }
+        run: |
+          mkdir -p pictures
+          git diff --name-only --diff-filter=d "$BASE"...HEAD -- buildings art | sed 's#^art/#buildings/#' | sort -u | head -4 > /tmp/list
+          if [ ! -s /tmp/list ]; then echo "no building changed"; exit 0; fi
+          python3 tools/cityfile.py close
+          xargs -a /tmp/list node tools/picture.js out=pictures/after
+          git checkout -q "$BASE" -- buildings art && python3 tools/cityfile.py close
+          xargs -a /tmp/list node tools/picture.js out=pictures/before
+      - uses: actions/upload-artifact@v4
+        with: { name: pictures, path: pictures, if-no-files-found: ignore }

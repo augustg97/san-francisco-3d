@@ -1,0 +1,400 @@
+// Story content for the walk. Facts carry a facet (f), text (t) and source keys (s).
+// Facets: past, design, money, city, now, screen
+const SRC = {
+  roll:['San Francisco Assessor, 2025 secured property tax roll (DataSF)','https://data.sfgov.org/d/wv5m-vpq2'],
+  foot:['Building footprints and measured heights (DataSF)','https://data.sfgov.org/d/ynuv-fyni'],
+  filmloc:['Film locations in San Francisco (DataSF)','https://data.sfgov.org/d/yitu-d5am'],
+  lidar:['Laser scan of San Francisco, 2023 (U.S. Geological Survey 3DEP)','https://www.usgs.gov/3d-elevation-program'],
+  trees:['Street tree list (DataSF)','https://data.sfgov.org/d/tkzw-k3nq'],
+  lm:['Designated landmarks (DataSF)','https://data.sfgov.org/d/rzic-39gi'],
+  osm:['Parks, paths and newer outlines © OpenStreetMap contributors, through Overture Maps','https://www.openstreetmap.org/copyright'],
+  names:['San Francisco place name etymologies, Wikipedia','https://en.wikipedia.org/wiki/List_of_San_Francisco_placename_etymologies'],
+  names2:['Streets named for pioneers, Museum of the City of San Francisco','http://sfmuseum.org/street/stnames4.html'],
+  lnh:['Lower Nob Hill Apartment Hotel District, NoeHill (from the 1991 National Register nomination)','https://noehill.com/sf/landmarks/nat1991000957.aspx'],
+  sutrr:['Sutter Street Railroad, Cable Car Museum','https://www.cablecarmuseum.org/co-sutter-st.html'],
+  muni2:['2 Sutter, SFMTA','https://www.sfmta.com/routes/2-sutter'],
+  reel:['Vertigo: Empire Hotel, ReelSF','https://reelsf.com/reelsf/vertigo-empire-hotel'],
+  julian:['Hotel Julian, NewHotels','https://www.newhotels.io/hotels/hotel-julian-san-francisco'],
+  lyc:['Liholiho Yacht Club, hours','https://lycsf.com/pages/contact-us'],
+  resid:['Illegal former Academy of Art dorms are being turned into tech hostels, SF Standard, Oct 9, 2026','https://sfstandard.com/2026/10/09/academy-art-university-the-residency/'],
+  commodore:['Frontier Tower founders buy hotel-turned-dorm, SF Business Times, Oct 13, 2025','https://www.bizjournals.com/sanfrancisco/news/2025/10/13/commodore-hotel-frontier-tower-academy-of-art.html'],
+  equity:['Startup founders can swap equity for rent, Traded, Oct 2026','https://traded.co/blog/startup-founders-can-swap-equity-for-rent-at-former-academy-of-art-buildings/'],
+  f777:['Permits filed for tower at 777 Sutter, SF YIMBY, Nov 25, 2025','https://sfyimby.com/2025/11/new-building-permits-filed-for-26-story-tower-in-lower-nob-hill-san-francisco.html'],
+  fdl:['Fleur de Lys (restaurant), Wikipedia','https://en.wikipedia.org/wiki/Fleur_de_Lys_(restaurant)'],
+  boh:['Bohemian Club, NoeHill','https://noehill.com/sf/landmarks/poi_bohemian_club.asp'],
+  boh2:['Bohemian Club, Wikipedia','https://en.wikipedia.org/wiki/Bohemian_Club'],
+  met:['Metropolitan Club timeline, 640 Heritage Preservation Foundation','https://640hpf.org/history/timeline/'],
+  ywca:['640 Sutter National Register nomination','https://640hpf.org/wp-content/uploads/2013/11/National-Register-Final.pdf'],
+  aau:['Academy of Art to sell $130 million portfolio, The Real Deal, Oct 22, 2025','https://therealdeal.com/san-francisco/2025/10/22/san-francisco-art-academy-to-sell-130-million-portfolio/'],
+  marines:["Marines' Memorial Club, Wikipedia","https://en.wikipedia.org/wiki/Marines%27_Memorial_Club"],
+  marines2:["Marines' Memorial Club, Historical Marker Database",'https://www.hmdb.org/m.asp?m=186372'],
+  fran:['Francisca Club, Wikipedia','https://en.wikipedia.org/wiki/Francisca_Club'],
+  emblem:['Hotel Emblem, formerly Hotel Rex','https://www.hauntedrooms.com/california/san-francisco/haunted-places/haunted-hotels/hotel-emblem'],
+  emblem2:['Hotel Emblem, Stanton Architecture','https://www.stantonarchitecture.com/hotelemblem'],
+  phys:["Physicians' Building, photographed by sftrajan",'https://www.flickr.com/photos/sftrajan/14330027804/'],
+  bus:['Bus fight locations, MCU Location Scout','https://mculocationscout.com/2021/09/05/bus-fight-san-francisco-mcu-location-scout/'],
+  beacon:['Beacon Grand Hotel, Wikipedia','https://en.wikipedia.org/wiki/Beacon_Grand_Hotel'],
+  s450:['450 Sutter Street, Wikipedia','https://en.wikipedia.org/wiki/450_Sutter_Street'],
+  temple:['Temple Emanu-El: a closer look, OpenSFHistory','https://www.opensfhistory.org/osfhcrucible/2017/10/23/temple-emanu-el-a-closer-look/'],
+  usq:["Union Square had its best year since the pandemic, SF Chronicle, Dec 25, 2026",'https://www.sfchronicle.com/sf/article/union-square-retail-rebound-2026-22591833.php'],
+  asawa:['San Francisco Fountain, Wikipedia','https://en.wikipedia.org/wiki/San_Francisco_Fountain'],
+  tunnel:['Stockton Street Tunnel, Wikipedia','https://en.wikipedia.org/wiki/Stockton_Street_Tunnel'],
+  archer:['The Stockton Tunnel corner in the movies, SFGATE','https://www.sfgate.com/sf-culture/article/San-Francisco-movies-corner-stockton-tunnel-set-15731920.php'],
+  hammer:['Landmark 117, Hammersmith Building, NoeHill','https://noehill.com/sf/landmarks/sf117.asp'],
+  dragon:['Dragon Gate, Wikipedia','https://en.wikipedia.org/wiki/Dragon_Gate_(San_Francisco)'],
+  white:['The White House department store, Wikipedia','https://en.wikipedia.org/wiki/The_White_House_(department_store)'],
+  goldberg:['Goldberg Bowen Building, John King, SFGATE','https://www.sfgate.com/bayarea/article/Goldberg-Bowen-Building-a-bouquet-from-the-past-2480153.php'],
+  sloane:['W. & J. Sloane, Wikipedia','https://en.wikipedia.org/wiki/W._%26_J._Sloane'],
+  s222:['222 Sutter Street to market, The Registry','https://news.theregistrysf.com/harrigan-weidenmuller-brings-135000-sqft-222-sutter-street-to-market-with-roughly-40mm-pricing-guidance/'],
+  gpark:['Galleria Park Hotel, history','https://www.galleriapark.com/history/'],
+  jsutter:['John Sutter, Wikipedia','https://en.wikipedia.org/wiki/John_Sutter'],
+  crocker:["Crocker Galleria, downtown's other empty mall, SF Standard, Oct 2023",'https://sfstandard.com/2023/10/21/crocker-galleria-downtown-san-francisco-empty-mall/'],
+  crocker2:['50 Post design, Archengine','https://archengine.com/50-post-m'],
+  hall:['Hallidie Building, Wikipedia','https://en.wikipedia.org/wiki/Hallidie_Building'],
+  s110:['110 Sutter Street, Art and Architecture SF','https://artandarchitecture-sf.com/caduceus.html'],
+  hunter:['Hunter–Dulin Building, Wikipedia','https://en.wikipedia.org/wiki/Hunter%E2%80%93Dulin_Building'],
+  m100:['100 Montgomery Street, Wikipedia','https://en.wikipedia.org/wiki/100_Montgomery_Street'],
+  m100b:['Updated 1955 tower respects the past, SFGATE','https://www.sfgate.com/entertainment/article/Updated-1955-tower-respects-the-past-present-3245572.php'],
+  court:['Inside the last day of 100 Montgomery, Mission Local, May 4, 2026','https://missionlocal.org/2026/05/san-francisco-immigration-court-now-closed-montgomery/'],
+  m44:['44 Montgomery, Wikipedia','https://en.wikipedia.org/wiki/44_Montgomery'],
+  matrix:['Keanu Reeves on jumping from 44 Montgomery, SFist, Dec 2021','https://sfist.com/2021/12/16/keanu-reeves-says-he-and-carrie-ann-moss-jumped-from-this-sf-building-19-or-20-times-for-the-matrix-r'],
+  sans:['One Sansome, NoeHill','https://noehill.com/sf/landmarks/poi_one_sansome.asp'],
+  flat:['Flatiron Building (San Francisco), Wikipedia','https://en.wikipedia.org/wiki/Flatiron_Building_(San_Francisco)'],
+  hobart:['Hobart Building, Wikipedia','https://en.wikipedia.org/wiki/Hobart_Building'],
+  gold:['Landmark 200, Path of Gold light standards, NoeHill','https://noehill.com/sf/landmarks/sf200.asp'],
+  bush1:['One Bush Plaza, Wikipedia','https://en.wikipedia.org/wiki/One_Bush_Plaza'],
+  mc:['Market Center, Wikipedia','https://en.wikipedia.org/wiki/Market_Center_(San_Francisco)'],
+  mc2:['Greg Flynn buys Market Center for $177M, SF Standard, May 30, 2025','https://sfstandard.com/2025/05/30/greg-flynn-san-francisco-market-center-sale/'],
+  m525:['First Market Tower, Wikipedia','https://en.wikipedia.org/wiki/525_Market_Street'],
+  amz:['Amazon extends at 525 Market, The Real Deal, Aug 7, 2026','https://therealdeal.com/san-francisco/2026/08/07/amazon-inks-lease-for-more-san-francisco-office-space/'],
+  mech:['Mechanics Monument, Wikipedia','https://en.wikipedia.org/wiki/Mechanics_Monument'],
+  shore:['California Historical Landmark 83, shoreline markers, NoeHill','https://noehill.com/sf/landmarks/cal0083.asp'],
+  ships:['Buried ships of San Francisco, National Park Service','https://www.nps.gov/safr/learn/historyculture/buried-ships-of-san-francisco.htm'],
+  slot:['California Historical Landmark 937, State Parks','https://parks.ca.gov/ListedResources/Detail/937'],
+  slot2:['Liberty Bell slot machine plaque, Historical Marker Project','https://historicalmarkerproject.com/markers/HMJE3_liberty-bell-slot-machine_San-Francisco-CA.html'],
+  cars:['Waymo and rideshare cars back on Market Street, SF Standard, Aug 21, 2025','https://sfstandard.com/2025/08/21/waymo-lyft-uber-back-on-market-street/'],
+  ow:['Oceanwide Center, Wikipedia','https://en.wikipedia.org/wiki/Oceanwide_Center'],
+  fifty:['New renderings for First Street tower, SFist, Sept 15, 2026','https://sfist.com/2026/09/15/new-renderings-revealed-for-long-stalled-tower-on-sfs-first-street/'],
+  fifty2:['Oceanwide Center and Fifty at First, Highnote360, Oct 13, 2026','https://www.highnote360.com/blog/oceanwide-center-fifty-at-first-50-first-street/'],
+  apt45:['45-story residential tower proposed at First and Mission, SFist, Dec 9, 2026','https://sfist.com/2026/12/09/remainder-of-former-oceanwide-property-could-become-45-story-residential-tower/'],
+  m440:['Salesforce buys building next to its tower, SF Chronicle, 2020','https://www.sfchronicle.com/business/article/Salesforce-buys-building-next-to-Salesforce-Tower-15216667.php'],
+  don:['Peter Donahue: the Union Works, Maritime Heritage Project','https://www.maritimeheritage.org/vips/Peter-Donahue.html'],
+  sft:['Salesforce Tower, Wikipedia','https://en.wikipedia.org/wiki/Salesforce_Tower'],
+  bxp:['BXP on Salesforce Tower rents, The Registry, Q3 2026','https://news.theregistrysf.com/bxp-eyes-30-60-rent-gains-at-salesforce-tower-as-san-francisco-occupancy-climbs-to-81-4/'],
+  bxp2:['BXP third quarter 2026 supplemental','https://investors.bxp.com/static-files/240aa097-2c3f-46c5-8689-228837b214ff'],
+  first100:['100 First Plaza, Wikipedia','https://en.wikipedia.org/wiki/100_First_Plaza'],
+  tc:['Salesforce Transit Center, Wikipedia','https://en.wikipedia.org/wiki/Salesforce_Transit_Center'],
+  portal:['California funds $750M for San Francisco rail extension, ENR, Dec 1, 2026','https://www.enr.com/articles/64419-california-funds-750m-for-825b-san-francisco-rail-extension'],
+  tar:['Tar Flat, FoundSF','https://www.foundsf.org/TAR_FLAT'],
+  fsq:['Foundry Square, Wikipedia','https://en.wikipedia.org/wiki/Foundry_Square'],
+  anth:['Anthropic signs third lease in a month, The Real Deal, Apr 7, 2026','https://therealdeal.com/san-francisco/2026/04/07/anthropic-signs-another-san-francisco-office-lease'],
+  anth2:['How Anthropic is growing its office empire, CoStar, Apr 7, 2026','https://www.costar.com/article/390354131'],
+  a181:['Two more floors at 181 Fremont, Highnote360, Oct 27, 2026','https://www.highnote360.com/blog/anthropic-takes-two-more-floors-at-181-fremont-from-meta/'],
+  f181:['181 Fremont, Wikipedia','https://en.wikipedia.org/wiki/181_Fremont'],
+  mill:['Is Millennium Tower still sinking?, Highnote360, Nov 17, 2026','https://www.highnote360.com/blog/is-millennium-tower-still-sinking/'],
+  tap:['Transamerica Pyramid sale, Bisnow, Apr 6, 2026','https://www.bisnow.com/news/san-francisco/office/transamerica-pyramid-changes-hands-at-steep-discount-133970'],
+  tap2:['Tiger Global signs $300 per square foot lease, SF Business Times, Feb 3, 2026','https://www.bizjournals.com/sanfrancisco/news/2026/02/03/tiger-global-transamerica-lease.html'],
+  c555:['Vornado reports highest-ever rents, SF Business Times, Nov 12, 2026','https://www.bizjournals.com/sanfrancisco/news/2026/11/12/vornado-555-california-office-rent-view-space.html'],
+  c555b:['555 California Street, Wikipedia','https://en.wikipedia.org/wiki/555_California_Street'],
+  meta:['Meta considers subleasing, The Real Deal, Nov 24, 2026','https://therealdeal.com/san-francisco/2026/11/24/meta-considers-subleasing-san-francisco-offices/'],
+  cw:['San Francisco office MarketBeat Q3 2026, Cushman & Wakefield','https://www.cushmanwakefield.com/en/united-states/insights/us-marketbeats/san-francisco-marketbeats/office'],
+  cbre:['San Francisco office figures Q3 2026, CBRE','https://www.cbre.com/insights/figures/san-francisco-office-figures-q3-2026'],
+  coll:['San Francisco office report Q3 2026, Colliers','https://www.colliers.com/en/research/san-francisco/colliers-san-francisco-office-market-report-2026-q3'],
+  russ:['Russ Building, Wikipedia','https://en.wikipedia.org/wiki/Russ_Building'],
+  pac:['140 New Montgomery, Wikipedia','https://en.wikipedia.org/wiki/140_New_Montgomery'],
+  c345:['345 California Center, Wikipedia','https://en.wikipedia.org/wiki/345_California_Center'],
+  shell:['Shell Building, Wikipedia','https://en.wikipedia.org/wiki/Shell_Building_(San_Francisco)'],
+  front:['One Front Street, Wikipedia','https://en.wikipedia.org/wiki/One_Front_Street'],
+  m425:['425 Market Street, Wikipedia','https://en.wikipedia.org/wiki/425_Market_Street'],
+  f50:['Salesforce West, Wikipedia','https://en.wikipedia.org/wiki/50_Fremont_Center'],
+  c101:['101 California Street, Wikipedia','https://en.wikipedia.org/wiki/101_California_Street'],
+  grace:['Grace Cathedral, Wikipedia','https://en.wikipedia.org/wiki/Grace_Cathedral,_San_Francisco'],
+  mark:['Mark Hopkins Hotel, Wikipedia','https://en.wikipedia.org/wiki/Mark_Hopkins_Hotel'],
+  park:['Park Tower at Transbay, Wikipedia','https://en.wikipedia.org/wiki/Park_Tower_at_Transbay']
+};
+
+const CM='https://commons.wikimedia.org/wiki/File:';
+const PH = {
+  hyde:['North side of Sutter between Hyde and Leavenworth, 2012','Sanfranman59','CC BY-SA 3.0','North_side_of_Sutter_St._between_Hyde_%26_Leavenworth,_Lower_Nob_Hill_Apartment_Hotel_District,_San_Francisco,_CA_9-3-2012_3-55-53_PM.JPG'],
+  nob1906:['Nob Hill looking south after the fire, 1906. The dome is old City Hall.','SMU Central University Libraries','No known restrictions','Nob_Hill_Looking_South_(6351468962).jpg'],
+  air1906:['The burned city from a kite-borne camera, spring 1906','George R. Lawrence','Public domain','Detail_of_panorama_from_Lawrence_Captive_Airship_1906.jpg'],
+  jones:['Sutter and Jones, 2007','Osbornb','CC BY 2.0','Bus_stop,_Sutter_%26_Jones_streets_(1443755010).jpg'],
+  marines:["Marines' Memorial Club, 2010",'BrokenSphere','CC BY-SA 3.0',"Marines'_Memorial_Hotel_exterior_3.JPG"],
+  sutter1870:['Sutter Street from Mason, half of a stereo card, undated 19th century','Unknown; Robert N. Dennis collection, NYPL','Public domain','San_Francisco_-_Sutter_Street,_from_Mason,_from_Robert_N._Dennis_collection_of_stereoscopic_views.jpg'],
+  powell:['A Powell Street cable car at Sutter, 2011','Itssoyellow','CC BY-SA 3.0','Powell.jpg'],
+  beacon:['The star on the Beacon Grand, 2023','The wub','CC BY-SA 4.0','Top_of_Beacon_Grand_Hotel,_San_Francisco_2023-07-13.jpg'],
+  s450:['The entrance at 450 Sutter, 2023','The wub','CC BY-SA 4.0','450_Sutter_Street,_San_Francisco_2023-07-20_(1).jpg'],
+  lobby450:['The lobby at 450 Sutter, 2023','The wub','CC BY-SA 4.0','450_Sutter_Street_lobby,_San_Francisco_2023-07-20_(1).jpg'],
+  habs450:['Sutter from Grant, looking back up to 450 Sutter. Historic American Buildings Survey, undated','HABS, Library of Congress','Public domain','DISTANT_VIEW,_LOOKING_DOWN_SUTTER_ST._-_Medical-Dental_Building,_450_Sutter_Street,_San_Francisco,_San_Francisco_County,_CA_HABS_CAL,38-SANFRA,158-1.tif'],
+  stockton:['Stockton Street at Sutter, February 2022','BriefEdits','CC BY-SA 4.0','Stockton_Street_at_Sutter_Street,_San_Francisco_(February_2022).jpg'],
+  dragon:['Dragon Gate at Grant and Bush, 2017','Beyond My Ken','CC BY-SA 4.0','2017_Dragon_Gate_San_Francisco.jpg'],
+  post1906:['Post and Grant, one block south of Sutter, April 1906','H. D. Chadwick','Public domain','Post-and-Grant-Avenue-Look.jpg'],
+  s250:['The cornice at 250 Sutter, 2015','Daderot','CC0','250_Sutter_Street,_San_Francisco,_CA_-_DSC03365.jpg'],
+  kearny1974:['Kearny crossing Sutter, July 1974, with 555 California behind','Miranda.Kopetzky','CC BY-SA 4.0','Kearny_St_crossing_Sutter_St,_San_Francisco,_1974.jpg'],
+  hallidie:['Hallidie Building, July 2026','Daniel Lu (dllu)','CC BY-SA 4.0','Hallidie_Building_facade_2026_San_Francisco_dllu.jpg'],
+  s110:['110 Sutter with the Hallidie Building beyond, 2023','The wub','CC BY-SA 4.0','110_Sutter_Street,_San_Francisco_2023-07-18.jpg'],
+  galleria:['Looking into Crocker Galleria from Sutter, February 2020','Stilfehler','CC BY-SA 4.0','View_into_Crocker_Galleria_from_Sutter_Street.jpg'],
+  hunter:['Hunter–Dulin Building, 2023','The wub','CC BY-SA 4.0','Hunter%E2%80%93Dulin_Building,_San_Francisco_2023-07-18.jpg'],
+  lick:['Lick House, Sutter Street front, half of a stereo card, 1861 to 1873','Carleton Watkins','Public domain','Lick_House,_Sutter_Street_Front,_S.F,_by_Watkins,_Carleton_E.,_1829-1916.jpg'],
+  sansome:['Sutter from Sansome at night, January 2023','Frank Schulenburg','CC BY-SA 4.0','San_Francisco,_Sansome_and_Sutter_at_night-L1001271.jpg'],
+  onesansome:['One Sansome, with the One Bush pavilion roof in front, 2013','Minesweeper','CC BY-SA 3.0','One_Sansome_Street,_San_Francisco.jpg'],
+  flatiron:['Flatiron Building, 2013','Jared Zimmerman','CC BY-SA 3.0','Flatiron_Building_540_Market_St._San_Francisco.jpeg'],
+  onebush:['One Bush and the Shell Building','Burntorange72','CC BY 3.0','OneBushStreet.JPG'],
+  mech:['Mechanics Monument, 2023','The wub','CC BY-SA 4.0','Mechanics_Monument,_San_Francisco.jpg'],
+  mech1906:['The same monument, Market and Bush, April 1906','H. D. Chadwick, National Archives','Public domain','San_Francisco_Earthquake_of_1906,_Market_and_Bush_Streets._(Mechanics_Monument)_-_NARA_-_524405.tif'],
+  cove:['Ships in Yerba Buena Cove, about 1852','William Shew','Public domain','Ships-abandoned-in-Yerba-Buena-Cove-San-Francisco-during-the-California-gold-rush.-1849.jpg'],
+  dummy:['A Sutter Street grip car and trailer, Cable Car Museum','Daderot','CC0','Sutter_Street_Dummy_No._46_and_Trailer_No._54_-_San_Francisco_Cable_Car_Museum_-_San_Francisco,_CA_-_DSC04013.jpg'],
+  first1866:['First Street looking north from Rincon Hill, half of a stereo card copyrighted 1866','Lawrence & Houseworth; Robert N. Dennis collection, NYPL','Public domain','First_Street,_San_Francisco,_looking_north._Telegraph_Hill_in_the_distance,_from_Robert_N._Dennis_collection_of_stereoscopic_views.jpg'],
+  sft:['Salesforce Tower, 100 First and Millennium Tower from the park, 2018','Dawn Endico','CC BY-SA 2.0','Salesforce_Tower_(43950927252).jpg'],
+  park:['Salesforce Park, 2023','The wub','CC BY-SA 4.0','Salesforce_Park,_San_Francisco_2023-07-18.jpg'],
+  terminal:['The 1939 Transbay Terminal in 2008','Binksternet','Public domain','1939TransbayTerminal-in-2008.jpg'],
+  f181:['181 Fremont from the park on opening day, 2018','Dawn Endico','CC BY-SA 2.0','181_Fremont_(29062047077).jpg'],
+  foundry:['Two of the four Foundry Square buildings, 2013','Jdlrobson','CC BY-SA 3.0','Lead_Photo_For_Foundry_Square0-8539623124524951.jpg'],
+  skyline:['Transamerica Pyramid and 555 California from the bay, 2015','Mario Roberto Durán Ortiz','CC BY-SA 4.0','Transamerica_Pyramid_04_2015_SFO_2231.JPG']
+};
+
+const BLOCKS = [
+ {a:0,z:137,from:'Hyde',to:'Leavenworth',st:'Sutter',no:'900 block',zone:'Lower Nob Hill',ph:['hyde','nob1906'],
+  t:'Everything here burned in April 1906, and nearly everything you see went up in the twenty years after. The National Register district around you counts 296 contributing buildings, most of them three to seven stories and built between 1906 and 1925.',s:['lnh'],
+  n:['Hyde Street','George Hyde, mayor of San Francisco in 1847 and 1848.'],ns:['names']},
+ {a:137,z:284,from:'Leavenworth',to:'Jones',st:'Sutter',no:'800 block',zone:'Lower Nob Hill',ph:['air1906'],
+  t:'Apartments and residential hotels march along at nearly even cornice lines, with bay windows and iron fire escapes above the storefronts. One of the old hotels now courts startup founders with offers to trade equity for rent.',s:['lnh','equity'],
+  n:['Leavenworth Street','Thaddeus Leavenworth, mayor from October 1848 to August 1849. He had arrived as a military chaplain.'],ns:['names','names2']},
+ {a:284,z:430,from:'Jones',to:'Taylor',st:'Sutter',no:'700 block',zone:'Lower Nob Hill',ph:['jones'],
+  t:'The street starts its long drop toward downtown. The next big change to the district is on your right at 777 Sutter, where a 251-foot tower is approved on the lot of a one-story restaurant.',s:['f777'],
+  n:['Jones Street','Elbert P. Jones, editor of the California Star and secretary of the town council.'],ns:['names']},
+ {a:430,z:576,from:'Taylor',to:'Mason',st:'Sutter',no:'600 block',zone:'Clubland',ph:['marines'],
+  t:"San Francisco's club block. The Bohemian Club still admits only men; three of its neighbors were built by and for women: the Woman's Athletic Club, the YWCA and the Western Women's Club.",s:['boh2','met','ywca','marines'],
+  n:['Taylor Street','Zachary Taylor, president from 1849 to 1850.'],ns:['names']},
+ {a:576,z:723,from:'Mason',to:'Powell',st:'Sutter',no:'500 block',zone:'Union Square',ph:['sutter1870'],
+  t:'Homes give way to shops. In the 19th-century view from Mason, the tall tower on the left appears to be Temple Emanu-El, which stood where 450 Sutter is now.',s:['temple'],
+  n:['Mason Street','Richard Barnes Mason, who took over command in California from Stephen Kearny in 1847.'],ns:['names','names2']},
+ {a:723,z:869,from:'Powell',to:'Stockton',st:'Sutter',no:'400 block',zone:'Union Square',ph:['powell','lobby450'],
+  t:'The first towers of the walk. The Sir Francis Drake opened in 1928 and 450 Sutter in 1929, a year apart and diagonally across the street.',s:['beacon','s450'],
+  n:['Powell Street','Dr. William J. Powell, surgeon of the sloop of war Warren.'],ns:['names']},
+ {a:869,z:1007,from:'Stockton',to:'Grant',st:'Sutter',no:'300 block',zone:'Union Square',ph:['stockton','dragon'],
+  t:'Two exits to other neighborhoods. Look left up Stockton for the 1914 tunnel to Chinatown, then left up Grant for the green roofs of the Dragon Gate, one block away at Bush.',s:['tunnel','dragon'],
+  n:['Stockton Street','Robert F. Stockton, the naval commodore.'],ns:['names']},
+ {a:1007,z:1145,from:'Grant',to:'Kearny',st:'Sutter',no:'200 block',zone:'The old department stores',ph:['post1906','s250'],
+  t:'Three stores rebuilt within two years of each other on this block: the White House, Goldberg Bowen and W. & J. Sloane. All three businesses are gone and all three buildings are here.',s:['white','goldberg','sloane'],
+  n:['Grant Avenue','Ulysses S. Grant. It was Dupont Street before that, and Calle de la Fundación before that.'],ns:['names']},
+ {a:1145,z:1292,from:'Kearny',to:'Montgomery',st:'Sutter',no:'100 block',zone:'Financial District',ph:['hallidie','kearny1974','lick'],
+  t:"The best architecture of the walk. A 1979 survey called this one of the finest rows of buildings downtown, a short history of the city's architecture in one block.",s:['s110'],
+  n:['Kearny Street','Stephen W. Kearny, the general. The labor agitator Denis Kearney has nothing to do with it.'],ns:['names']},
+ {a:1292,z:1437,from:'Montgomery',to:'Sansome',st:'Sutter',no:'Unit block',zone:'Financial District',ph:['sansome','flatiron'],
+  t:'Sutter runs out of room. The street grid north of Market meets the diagonal one south of it, which leaves the wedge-shaped lots that gave the city its Flatiron.',s:['flat'],
+  n:['Montgomery Street','John B. Montgomery, captain of the USS Portsmouth, who raised the American flag here in 1846.'],ns:['names']},
+ {a:1437,z:1593,from:'Sansome',to:'First',st:'Market',no:'500 block',zone:'Market Street',ph:['mech','mech1906'],
+  t:"Jasper O'Farrell named Market Street after Philadelphia's. You are about to reach the water: two bronze markers near First Street show where San Francisco Bay began in January 1848.",s:['names','shore'],
+  n:['Sansome Street','Sansom Street in Philadelphia, with an extra letter.'],ns:['names']},
+ {a:1593,z:1801,from:'Market',to:'Mission',st:'First',no:'Unit block',zone:'The old shoreline',ph:['first1866','cove'],
+  t:'First Street ran close to the beach, and by the 1850s Peter Donahue’s iron foundry stood on it. Today it holds the best-known hole in the ground downtown, where a tower stalled in 2020 and is now being revived.',s:['shore','don','ow'],
+  n:['First Street','In 1848 it met the water. A shoreline plaque sits at its corner with Market.'],ns:['shore']},
+ {a:1801,z:1950,from:'Mission',to:'Natoma',st:'First',no:'100 block',zone:'The East Cut',ph:['sft','park','terminal'],
+  t:'You pass under a park. The Salesforce Transit Center carries buses and 5.4 acres of garden across First Street on its roof, and the walk ends on the far side at Foundry Square.',s:['tc'],
+  n:['Mission Street','Mission Dolores, at the other end of the road.'],ns:['names']}
+];
+
+// at: tax parcel of the building, or [x,y] metres; d: position on the route; side: L or R
+const PLACES = [
+ {id:'julian',name:'Hotel Julian',ad:'940 Sutter',at:'0280009',ph:['hyde'],f:[
+  ['screen','In Vertigo (1958) this is the Empire Hotel, where James Stewart finds Judy Barton. Hitchcock matched her window to what is now room 401.',['reel','filmloc']],
+  ['past','It has been the Empire, the York, the Hotel Vertigo and, since October 2024, the Hotel Julian.',['reel','julian']]]},
+ {id:'prop13',name:'895 and 861 Sutter',ad:'A lesson in Proposition 13',at:'0299019',ph:[],f:[
+  ['money','Two apartment buildings on the same side of the same block, from 1920 and 1913, with 36,025 and 39,995 square feet. The tax roll values them at $2.65 million and $38.7 million.',['roll']],
+  ['money','The difference is the last recorded sale: 1997 for one, 2018 for the other. Proposition 13 resets assessed value on a sale and otherwise caps its growth at 2 percent a year, so the roll measures how long an owner has held on as much as what a building is worth.',['roll']]]},
+ {id:'lyc',name:'Liholiho Yacht Club',ad:'871 Sutter',at:'0299018',ph:[],f:[
+  ['city','Hawaiian-leaning restaurant, open from 5 p.m. It closes January 1 to 6 and reopens on January 7.',['lyc']],
+  ['money','A 5,195-square-foot building from 1916, on the roll at $343,225.',['roll']]]},
+ {id:'commodore',name:'The former Commodore Hotel',ad:'825 Sutter',at:'0299021',ph:['air1906'],f:[
+  ['now','Now the Superhero Hotel, which rents to startup founders and has offered packages that trade equity for rent.',['equity','resid']],
+  ['money','Academy of Art University sold it on October 3, 2025 for $13.1 million. The 2025 roll still carries it at $19.8 million.',['commodore','roll']],
+  ['past','Built in 1924. It was one of the properties named when the city sued the Academy in 2016 over housing converted to school use; the case settled for $58 million.',['roll','resid']]]},
+ {id:'f777',name:'Fleur de Lys site',ad:'777 Sutter',at:'0298029A',ph:[],ghost:77,f:[
+  ['now','A 27-story, 251-foot tower with 36 large apartments is approved here. Fifteen of them have five bedrooms. The plans print the fleur-de-lis pattern on the facade in tribute.',['f777']],
+  ['past','The restaurant opened in 1957 and closed in June 2014, the last 28 years with Hubert Keller.',['fdl']]]},
+ {id:'belgravia',name:'Belgravia Apartments',ad:'795 Sutter',at:'0298039',ph:['jones'],f:[
+  ['screen','A location for the 1947 film noir Nora Prentiss.',['filmloc']]]},
+ {id:'bohemian',name:'Bohemian Club',ad:'624 Taylor',at:'0297007',d:432,side:'R',ph:[],f:[
+  ['past','Founded in 1872 by journalists, artists and musicians, who soon let in businessmen. Membership is still men only.',['boh2']],
+  ['design','Lewis P. Hobart designed the 1934 clubhouse, five stories sheathed in brick.',['boh']],
+  ['money','118,969 square feet at Taylor and Post, assessed at $5.4 million.',['roll']]]},
+ {id:'metropolitan',name:'Metropolitan Club',ad:'640 Sutter',at:'0283022',ph:[],f:[
+  ['past',"Opened February 4, 1917 as the Woman's Athletic Club, with membership at 1,000. A contract with the Olympic Salt Water Company piped the Pacific from Ocean Beach to its pool.",['met']],
+  ['past','A $500,000 bond issue paid for the 1923 expansion. Thirty-four members later forgave their bonds and wiped out the debt.',['met']],
+  ['money','101,662 square feet on the roll at $2.4 million, about $24 a square foot.',['roll']]]},
+ {id:'ywca',name:'Former YWCA',ad:'620 Sutter',at:'0283004A',ph:[],f:[
+  ['design','Lewis Hobart designed it in 1918, right beside the athletic club.',['ywca']],
+  ['now','Academy of Art University, which has several buildings on these blocks, put ten San Francisco properties up for sale in October 2025 for roughly $130 million.',['aau','osm']]]},
+ {id:'marinesclub',name:"Marines' Memorial Club",ad:'609 Sutter',at:'0297001',ph:['marines'],f:[
+  ['past',"Built in 1926 as the Western Women's Club, and dedicated to the Marines on November 10, 1946 as a living memorial.",['marines','marines2']],
+  ['past','Bob Hope and Jack Benny broadcast national radio shows from the theater inside.',['marines']]]},
+ {id:'francisca',name:'Francisca Club',ad:'595 Sutter',at:'0296012B',ph:[],f:[
+  ['past',"Apparently the city's oldest surviving private women's club, here since the 1920s.",['fran']],
+  ['money','12,270 square feet, assessed at $796,812.',['roll']]]},
+ {id:'emblem',name:'Hotel Emblem',ad:'562 Sutter',at:'0284010',ph:[],f:[
+  ['past','A 1907 hotel, one of the first back after the fire. It was the Hotel Rex, named for the poet Kenneth Rexroth, until 2019.',['emblem','emblem2']]]},
+ {id:'seven',name:'7-Eleven',ad:'527 Sutter',at:'0296013D',ph:[],f:[
+  ['screen','The long take in the Shang-Chi (2021) bus fight starts as the bus passes this 7-Eleven and runs to about 567 Sutter. The street is real and the actors were not here: they fought on a soundstage with footage of Sutter outside the windows.',['bus']]]},
+ {id:'guess',name:'Sutter between Powell and Mason',ad:'Street scene',at:[-150,-60],d:690,side:'L',ph:['sutter1870'],f:[
+  ['screen',"A location in Guess Who's Coming to Dinner (1967).",['filmloc']]]},
+ {id:'physicians',name:"Physicians' Building",ad:'500 Sutter',at:'0284004',ph:[],f:[
+  ['design','Frederick H. Meyer, 1914. Doctors were already clustering at Powell and Sutter fifteen years before the medical tower across the street.',['phys']]]},
+ {id:'cable',name:'Powell Street cable cars',ad:'Powell at Sutter',at:[-142,-30],d:723,side:'L',ph:['powell','dummy'],f:[
+  ['past',"Sutter had cable cars first. Henry Casebolt's Sutter Street Railroad opened on January 27, 1877 and carried 962,000 more riders in its first year than the horsecars had.",['sutrr']],
+  ['design','Casebolt gripped the cable from the side with a lever. Andrew Hallidie had used a screw from below. Hallidie got a building named for him, a few blocks ahead.',['sutrr','hall']],
+  ['now','An 11-month rebuild of Powell Street is about to start: wider sidewalks, new lighting and an overhead chandelier at the turnaround.',['usq']]]},
+ {id:'beacon',name:'Beacon Grand',ad:'450 Powell',at:'0295008',ph:['beacon'],f:[
+  ['past','Opened October 23, 1928 as the Sir Francis Drake, with an indoor golf course, ice water on tap and a radio in every room. Ten thousand people came to the open house.',['beacon']],
+  ['past','Conrad Hilton bought it in 1938, his first hotel outside Texas.',['beacon']],
+  ['money','On the roll at $164.7 million after a 2021 sale.',['roll']]]},
+ {id:'s450',name:'450 Sutter',ad:'450 Sutter',at:'0285006',ph:['s450','lobby450','habs450'],f:[
+  ['design',"Timothy Pflueger's 1929 medical tower, dressed in Mayan-inspired terra cotta. Its folded walls influenced the faceted face of 555 California forty years later.",['s450']],
+  ['past','Temple Emanu-El stood here from 1866. Its two 160-foot towers were a landmark for ships entering the Golden Gate, and the frame survived the 1906 fire.',['temple']],
+  ['screen',"Tim Schafer's dentist had an office upstairs. He modeled the Department of Death in the 1998 game Grim Fandango on this building.",['s450']],
+  ['money','294,416 square feet, assessed at $147.8 million.',['roll']]]},
+ {id:'hyatt',name:"Grand Hyatt and Asawa's fountain",ad:'345 Stockton',at:'0295016',d:855,side:'R',ph:[],f:[
+  ['design',"Ruth Asawa's San Francisco Fountain (1970) sits on the Stockton Street steps, a bronze drum covered in scenes of the city. She tried the idea first in baker's clay: flour, salt and water.",['asawa']],
+  ['now','Union Square closed its best year since the pandemic. Retail vacancy fell to 19.9 percent in the third quarter from 22.7 percent a year earlier.',['usq']]]},
+ {id:'garage',name:'Sutter-Stockton Garage',ad:'444 Stockton',at:'0286024',ph:['stockton'],f:[
+  ['screen','The city garage has played itself in Steve Jobs (2015), Terminator Genisys (2015) and Venom: Let There Be Carnage (2021). In The Bachelor (1999) the roof is a heliport.',['filmloc']],
+  ['past','Erich von Stroheim shot scenes for Greed (1924) around Bush and Sutter, decades before the garage.',['filmloc']]]},
+ {id:'tunnel',name:'Stockton Tunnel',ad:'Stockton at Bush',at:[-15,75],d:869,side:'L',ph:['stockton'],f:[
+  ['past','Opened in 1914 to carry Stockton Street under Nob Hill.',['tunnel']],
+  ['screen',"Above the portal, off Bush, is the alley where Sam Spade's partner Miles Archer is shot in The Maltese Falcon. A plaque marks the spot of a murder that never happened.",['archer']]]},
+ {id:'hammersmith',name:'Hammersmith Building',ad:'301 Sutter',at:'0294001',ph:[],f:[
+  ['design','Landmark 117. Lansburgh & Joseph built it in 1907 for a silversmith on one of the smallest lots downtown, mostly glass, with a single arch running through all the floors.',['hammer']]]},
+ {id:'dragongate',name:'Dragon Gate',ad:'Grant at Bush, one block left',at:[127,133],d:1007,side:'L',ph:['dragon'],f:[
+  ['past','A gift from the Republic of China (Taiwan), 1969. It marks the south entrance to Chinatown.',['dragon']]]},
+ {id:'g300',name:'300 Grant',ad:'300 Grant',at:'0287014',ph:[],f:[
+  ['design','A six-story shop and office building from 2021, the newest thing on this part of Sutter.',['roll']],
+  ['money','$161.3 million on the roll after a 2022 sale, which works out to about $2,255 a square foot. The White House across the street, more than three times as big, is on the roll at $9.8 million.',['roll']]]},
+ {id:'whitehouse',name:'The White House',ad:'255 Sutter',at:'0293009',ph:['post1906'],f:[
+  ['past',"San Francisco's first department store, opened in 1854, run for decades by Raphael Weill and closed in 1965.",['white']],
+  ['design','Albert Pissis designed this white terra cotta building to replace the store lost in 1906. Part of it is now a garage.',['white']]]},
+ {id:'goldberg',name:'Goldberg Bowen Building',ad:'250 Sutter',at:'0287010',ph:['s250'],f:[
+  ['design','Meyers and Ward, 1909. A grocer put his stock on the cornice: garlands of fruit and flowers in terra cotta.',['goldberg']]]},
+ {id:'sloane',name:'W. & J. Sloane Building',ad:'222 Sutter',at:'0287009',ph:[],f:[
+  ['past','The New York furniture house opened its 120,000-square-foot store here in March 1909. The firm went bankrupt in 1985.',['sloane']],
+  ['money','On the market with pricing guidance near $40 million and 22 percent leased. The roll has it at $67.6 million.',['s222','roll']]]},
+ {id:'gpark',name:'Galleria Park Hotel',ad:'191 Sutter',at:'0292009',ph:[],f:[
+  ['past',"Opened in 1911 as the Hotel Sutter, at $1.50 a night, on ground held by two grand hotels the fire destroyed: the Lick House and the Occidental. The hotel's history credits the Occidental's bartender, Jerry Thomas, with an early martini.",['gpark']],
+  ['past','The same history says General John A. Sutter opened it in person. He had been dead for 31 years.',['gpark','jsutter']]]},
+ {id:'crocker',name:'Crocker Galleria',ad:'165 Sutter and 50 Post',at:'0292015',ph:['galleria'],f:[
+  ['design','A 1980s glass vault modeled on a European arcade, built with the tower next door.',['roll','crocker']],
+  ['now','The mall had emptied out by 2023. A redesign by Archengine would swap the postmodern ends for clear glass.',['crocker','crocker2']]]},
+ {id:'hallidie',name:'Hallidie Building',ad:'130 Sutter',at:'0288027',ph:['hallidie','s110'],f:[
+  ['design',"Willis Polk, 1918. One of the country's first glass curtain walls, hung in front of the structure, with fire escapes treated as jewelry.",['hall']],
+  ['past','Named for Andrew Hallidie of the cable cars. The city made it a landmark in 1971 after a bank considered tearing it down for a tower.',['hall']],
+  ['city',"The street level is the AIA's Center for Architecture + Design, with a gallery and cafe, open since 2023.",['hall']]]},
+ {id:'s110',name:'French Bank Building',ad:'110 Sutter',at:'0288007',ph:['s110'],f:[
+  ['design','A 1902 frame, burned, rebuilt in 1907, then dressed up in 1913 by E. A. Bozio with copper and iron copied from the first Singer Building in New York.',['s110']]]},
+ {id:'hunter',name:'Hunter–Dulin Building',ad:'111 Sutter',at:'0292001',ph:['hunter','lick'],f:[
+  ['screen',"Sam Spade's office. Dashiell Hammett put Spade & Archer on the fifth floor in The Maltese Falcon (1930).",['hunter']],
+  ['past','NBC ran its West Coast headquarters from the 21st and 22nd floors from 1927 to 1942.',['hunter']],
+  ['money','43.9 percent vacant in May 2023. It is on the roll at $253.2 million after a 2019 sale.',['hunter','roll']]]},
+ {id:'m100',name:'100 Montgomery',ad:'100 Montgomery',at:'0289005',ph:[],f:[
+  ['now',"San Francisco's main immigration court closed here on May 1, 2026, after nineteen of its judges were fired, retired or reassigned.",['court']],
+  ['design','White marble for Equitable Life, 1955. SFGATE calls it the first tower in the city since the Depression.',['m100','m100b']],
+  ['money','Assessed at $322.1 million, last sold in 2016.',['roll']]]},
+ {id:'m44',name:'44 Montgomery',ad:'44 Montgomery',at:'0291012',ph:[],f:[
+  ['past','Built for Wells Fargo and, in 1967, the tallest building west of Dallas. It held the title for two years.',['m44']],
+  ['screen','Keanu Reeves and Carrie-Anne Moss jumped off the roof for The Matrix Resurrections (2021). Reeves says they did it 19 or 20 times.',['matrix','filmloc']],
+  ['money','$536.8 million on the roll. All 77 parcels facing Sutter between Hyde and Powell add up to $686 million.',['roll']]]},
+ {id:'sansome',name:'One Sansome',ad:'1 Sansome',at:'0289004',ph:['onesansome','sansome'],f:[
+  ['design','A 41-story tower from 1983 behind a 1910 bank by Albert Pissis. The bank became its lobby, a glass-roofed conservatory.',['sans']],
+  ['city','Since 2023 the conservatory has been an events venue with a bar and restaurant, Holbrook House.',['sans']]]},
+ {id:'flatiron',name:'Flatiron Building',ad:'540 Market',at:'0291001',ph:['flatiron'],f:[
+  ['design','Havens & Toepke, 1913. Ten stories on a wedge where Sutter meets Market, city landmark 155.',['flat','lm']],
+  ['screen','In the opening credits of the 1980s detective series Crazy Like a Fox.',['flat']]]},
+ {id:'bush1',name:'One Bush',ad:'1 Bush',at:'0290011',ph:['onebush'],f:[
+  ['design','Skidmore, Owings & Merrill with Hertzka & Knowles, 1959. The first International Style tower in the city, set back in its own sunken plaza with a folded-roof pavilion.',['bush1']],
+  ['past','Headquarters of the paper company Crown Zellerbach until James Goldsmith broke it up after a 1985 takeover.',['bush1']],
+  ['money','Assessed at $153.3 million. The owner is Tishman Speyer.',['roll','bush1']]]},
+ {id:'mc',name:'Market Center',ad:'555 and 575 Market',at:'3708057',ph:[],f:[
+  ['past','Standard Oil, then Chevron, ran the company from these two towers until 2001.',['mc']],
+  ['now','Greg Flynn took the pair in 2025 for $177 million in place of a $416 million loan. His plans include a sports center with pickleball courts and a rock wall.',['mc2']],
+  ['money','555 Market alone is on the 2025 roll at $300.8 million.',['roll']]]},
+ {id:'m525',name:'525 Market',ad:'525 Market',at:'3708056',ph:[],f:[
+  ['design','The tower at the end of the street. In this page’s sightline model it is visible from 96 percent of the walk, more than any other tall building.',['foot']],
+  ['now','Amazon extended its 300,000-square-foot lease in August 2026, weeks after closing its downtown AI lab.',['amz']],
+  ['past','One of 39 San Francisco high-rises the U.S. Geological Survey lists as potentially vulnerable because of a flawed welding technique.',['m525']]]},
+ {id:'gold',name:'Path of Gold lamps',ad:'Market Street',at:[600,150],d:1490,side:'L',ph:['flatiron'],f:[
+  ['design','327 gilded lampposts along Market. Willis Polk designed the poles in 1908, and the Winning of the West bases are by Arthur Putnam.',['gold']],
+  ['past','They began as a bargain: the city let the streetcar company string unpopular overhead wires if it paid for handsome poles. The deal was tied to bribes that reached the mayor and seventeen of the eighteen supervisors.',['gold']]]},
+ {id:'cars',name:'Cars on Market Street',ad:'Tenth to Main',at:[560,110],d:1455,side:'R',ph:[],f:[
+  ['now','Market closed to private cars in 2020. A pilot that began on August 26, 2025 let Waymo, Uber Black and Lyft Black back in at set hours.',['cars']]]},
+ {id:'mechanics',name:'Mechanics Monument',ad:'Market, Bush and Battery',at:[684,198],d:1590,side:'L',ph:['mech','mech1906'],f:[
+  ['past',"Douglas Tilden's bronze, dedicated in 1901, honors Peter Donahue, whose Union Iron Works stood one block ahead on First Street. James Donahue left $25,000 for it so the family name would last.",['mech']],
+  ['past','It came through 1906 standing while the blocks around it fell.',['mech']]]},
+ {id:'shoreline',name:'The 1848 shoreline',ad:'Market at First',at:[683,176],d:1597,side:'R',ph:['cove'],f:[
+  ['past','A sidewalk plaque at First and Market puts the edge of the bay 25 feet northeast of the spot on January 24, 1848, the day gold was found at Coloma. A second marker is across the street at Bush.',['shore']],
+  ['past','By 1851 more than 800 ships crowded Yerba Buena Cove, many abandoned. Some are still under the streets toward the Ferry Building.',['ships']]]},
+ {id:'slot',name:'Liberty Bell plaque',ad:'406 Market',at:[664,175],d:1575,side:'L',ph:[],f:[
+  ['past',"Charles Fey invented the three-reel slot machine in a workshop here. The state's register says 1895. The plaque in front of you says 1898.",['slot','slot2']]]},
+ {id:'fifty',name:'Fifty at First',ad:'50 First, the Oceanwide site',at:[753,86],d:1700,side:'R',ph:[],ghost:277,f:[
+  ['now','A 910-foot office tower is planned on a foundation that was finished and then abandoned in 2020. The owners filed the redesign on October 11, 2026 and want tenants in by 2030 or 2031.',['fifty','fifty2']],
+  ['money','The San Francisco Recovery Fund paid $60 million in January 2026. Beijing-based Oceanwide had paid $296 million in 2015. The 2025 roll still lists four First Street parcels in the project at $340 million.',['ow','roll']],
+  ['past','Buildings from 1908 and 1917 at 40, 50 and 62 First came down between 2016 and 2018 to clear it.',['fifty2']]]},
+ {id:'marwedel',name:'Marwedel Building',ad:'76 to 78 First',at:'3708007',ph:[],f:[
+  ['past',"A 1908 hardware merchant's building, and the last piece of the old row inside the tower site.",['fifty2']],
+  ['now','The 2026 plan takes it down for a planted walkway from First to Mission.',['fifty2']]]},
+ {id:'firstmission',name:'First and Mission corner',ad:'82 to 88 First',at:'3708009',ph:[],ghost:137,f:[
+  ['now','A Nashville investor announced plans on December 9, 2026 to replace three small buildings, 82–84 First, 88 First and 512 Mission, with a 45-story, 181-unit apartment tower. Nine units would be affordable.',['apt45']]]},
+ {id:'m440',name:'440 Mission',ad:'First and Mission',at:'3709008',ph:['first1866'],f:[
+  ['past','Peter Donahue’s Union Iron Works stood on this corner. His brothers had started out in 1849 with a blacksmith shop in a tent, then opened the first iron foundry in California.',['don']],
+  ['money','Salesforce bought this 1920 building in March 2020 for $145 million. The 2025 roll puts it at $90.4 million.',['m440','roll']]]},
+ {id:'sft',name:'Salesforce Tower',ad:'415 Mission',at:[885,31],d:1830,side:'L',ph:['sft'],f:[
+  ['design','César Pelli, 2018. 1,070 feet, on 42 piles that go down nearly 300 feet to bedrock because the ground here is old bay fill.',['sft']],
+  ['design',"At dusk the top six floors become Jim Campbell's Day for Night, 11,000 LEDs replaying the day in San Francisco. On Halloween it is the Eye of Sauron.",['sft']],
+  ['money','Assessed at $1.95 billion. The owner, BXP, says it is 98 percent occupied and that rents could reset 30 to 60 percent higher.',['roll','bxp','bxp2']]]},
+ {id:'first100',name:'100 First',ad:'100 First',at:'3721003',ph:['sft'],f:[
+  ['design','Skidmore, Owings & Merrill, 1988: 27 stories, a pleated facade and a 62-foot spire.',['first100']]]},
+ {id:'transit',name:'Salesforce Transit Center',ad:'Over First Street',at:[850,-90],d:1880,side:'R',ph:['park','terminal'],f:[
+  ['city','1,430 feet long, with a public garden on the roof. The free gondola from Mission and Fremont is often out of order; the escalators work.',['tc']],
+  ['past','The 1939 terminal it replaced was built for trains over the Bay Bridge, became a bus station in the late 1950s and closed on August 7, 2010.',['tc']],
+  ['past','The new one opened in August 2018 and shut six weeks later when workers found cracked steel beams. Buses came back in summer 2019.',['tc']],
+  ['now','The basement holds an empty train station. In November 2026 the state put $750 million toward The Portal, the $8.25 billion tunnel that would bring Caltrain here. Construction is planned for 2029, and a local gap of $587 to $737 million remains.',['portal']]]},
+ {id:'foundry',name:'Foundry Square',ad:'First and Howard',at:'3720008',ph:['foundry','f181'],f:[
+  ['past',"The corner where the walk ends, First and Howard, was the Donahues' gasworks. It lit San Francisco's first gas lamps in 1854 and dumped its sludge in the bay at Fremont Street. The smell named the neighborhood Tar Flat, and the company grew into PG&E.",['tar']],
+  ['design','Four ten-story glass buildings, one on each corner, 1.2 million square feet together.',['fsq']],
+  ['now','Anthropic has leased space in all four buildings, with its headquarters moving to 300 Howard in phases in 2027. The corridor has picked up the nickname AI Alley.',['anth','anth2','a181']],
+  ['money','400 Howard is on the roll at $251.3 million.',['roll']]]}
+];
+
+const TOWERS = {
+ 'Salesforce Tower':['2018','César Pelli. The tallest building in San Francisco, and second in California.',['sft'],'sft'],
+ 'Transamerica Pyramid':['1972','William Pereira. Sold in spring 2026 to the Cypriot company Yoda for $691 million; its top floor drew a record rent of $300 a square foot.',['tap','tap2'],'skyline'],
+ '181 Fremont':['2018','Heller Manus. Offices below, condominiums above, braced by a visible diagonal frame. Nearly every office floor Meta gave up has been re-let to AI and software companies.',['f181','a181'],'f181'],
+ '555 California Street':['1969','Former Bank of America headquarters, owned by Vornado and the Trump Organization. Signed leases at a record $163 a square foot for the building in 2026.',['c555b','c555'],'kearny1974'],
+ '345 California Center':['1986','Twin angled crowns joined by glass sky bridges, with a Four Seasons hotel on top.',['c345']],
+ 'Millennium Tower':['2009','Handel Architects. Settled 14 to 16 inches by 2016. After an 18-pile repair the city report of July 2026 shows about 0.03 inches a year, with the roof still about two feet west of plumb.',['mill'],'sft'],
+ 'Park Tower at Transbay':['2018','All 43 stories were leased to Meta, which was weighing a sublease of 160,000 square feet or more in November 2026.',['park','meta']],
+ '44 Montgomery':['1967','Tallest building west of Dallas when it opened, for Wells Fargo.',['m44']],
+ 'One Sansome':['1983','41 stories behind a 1910 banking hall.',['sans'],'onesansome'],
+ '575 Market':['1975','The taller of the two former Standard Oil towers.',['mc']],
+ '525 Market':['1973','The building that closes the view down Sutter.',['m525','foot']],
+ 'Russ Building':['1927',"George Kelham's Gothic tower, the city's tallest until 1964, with its first indoor parking garage.",['russ']],
+ '140 New Montgomery':['1925',"The Pacific Telephone Building, San Francisco's first big skyscraper.",['pac']],
+ '450 Sutter':['1929',"Timothy Pflueger's Mayan-styled medical tower.",['s450'],'s450'],
+ 'Grand Hyatt':['1970s','The hotel tower at Stockton, above the Asawa fountain.',['asawa','osm']],
+ 'Grace Cathedral':['1964','Episcopal cathedral on top of Nob Hill. Its parish dates from 1849.',['grace']],
+ 'Mark Hopkins Hotel':['1926','The Top of the Mark lounge opened on the 19th floor in 1939.',['mark']],
+ 'Hunter-Dulin Building':['1927',"Sam Spade's address.",['hunter'],'hunter'],
+ 'Shell Building':['1929',"George Kelham's stepped Art Deco tower at Bush and Battery.",['shell'],'onebush'],
+ 'Beacon Grand':['1928','The Sir Francis Drake, with a gold star on the roof.',['beacon'],'beacon'],
+ 'Marriott Union Square':['1972','30 stories at Sutter and Powell.',['roll','osm']],
+ '100 First':['1988','Pleated facade, 62-foot spire.',['first100'],'sft'],
+ '101 California':['1982','A 48-story glass cylinder.',['c101']],
+ 'One Front Street':['1979','Its address was 444 Market until the owners dropped the unlucky fours.',['front']],
+ '50 Fremont':['1985','Now Salesforce West.',['f50']],
+ '425 Market':['1973',"Built as Metropolitan Life's Pacific Coast headquarters.",['m425']]
+};
+
+const DISPUTES = [
+ ['When was the slot machine invented?','The state register says 1895. The plaque on Market Street says 1898.',['slot','slot2']],
+ ['How empty is downtown?','Third-quarter 2026 office vacancy was 27.4 percent to Colliers, 27.7 to CBRE and 29.3 to Cushman & Wakefield. Each counts a different set of buildings. All three describe a market filling back up.',['coll','cbre','cw']],
+ ['Who opened the Hotel Sutter?',"The hotel's website credits General John A. Sutter, in December 1911. Sutter died in June 1880.",['gpark','jsutter']],
+ ['Which was the first tower after the Depression?','SFGATE gives it to 100 Montgomery, 1955. Wikipedia gives it to One Bush, 1959. They are two blocks apart on this walk.',['m100b','bush1']],
+ ['What is a building worth?','222 Sutter is on the tax roll at $67.6 million and on the market near $40 million. The Oceanwide parcels are on the roll at $340 million and sold for $60 million. The 2025 roll was set before either price was known.',['roll','s222','ow']]
+];

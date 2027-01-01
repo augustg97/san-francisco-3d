@@ -1,0 +1,18 @@
+// Photoreal layer, part 11: the signs that stand out from the walls. Place, outline and both faces come from the open street photos (tools/fr_blade.py).
+(() => {
+  const R = App.real, { S } = R.parts, SI = R.si = {};
+  SI.load = async () => { SI.d = await fetch('data/blades.json').then(r => r.ok ? r.json() : null).catch(() => null); };
+  SI.build = () => { const D = SI.d; if (!D) return; const G = Array.from({ length: D.n }, () => ({ p: [], n: [], uv: [], c: [], i: [] })), V = [];
+    const quad = (o, P, n, uv, c) => { const k = o.p.length / 3; P.forEach(p => { o.p.push(p[0], p[2], -p[1]); o.n.push(n[0], n[2], -n[1]); o.c.push(...c); }); o.uv.push(...uv); o.i.push(k, k + 1, k + 2, k, k + 2, k + 3); };
+    const sol = { p: [], n: [], uv: [], c: [], i: [] };
+    D.s.forEach(([x, y, a, o0, o1, z0, z1, e, l, r]) => { const t = [Math.cos(a), Math.sin(a)], n = [t[1], -t[0]], w = o1 - o0, h = z1 - z0, th = Math.min(.24, .1 + .05 * w) / 2, P = (o, z, s) => [x + n[0] * o + t[0] * s, y + n[1] * o + t[1] * s, z], C = new THREE.Color(e), c = [C.r * .8, C.g * .8, C.b * .8], W1 = [1, 1, 1];
+      const uv = q => { const u0 = q[1] / D.W, u1 = (q[1] + q[3]) / D.W, v0 = q[2] / D.H, v1 = (q[2] + q[4]) / D.H; return [u0, v1, u1, v1, u1, v0, u0, v0]; };
+      quad(G[l[0]], [P(o0, z0, -th), P(o1, z0, -th), P(o1, z1, -th), P(o0, z1, -th)], [-t[0], -t[1], 0], uv(l), W1); quad(G[r[0]], [P(o1, z0, th), P(o0, z0, th), P(o0, z1, th), P(o1, z1, th)], [t[0], t[1], 0], uv(r), W1);
+      const i = .012 * Math.min(1, w), T = th - .004, z = [0, 0, 0, 0, 0, 0, 0, 0]; // the rim, a hair inside the faces, and two arms to the wall
+      quad(sol, [P(o1 - i, z0 + i, -T), P(o1 - i, z0 + i, T), P(o1 - i, z1 - i, T), P(o1 - i, z1 - i, -T)], [n[0], n[1], 0], z, c); quad(sol, [P(o0 + i, z0 + i, T), P(o0 + i, z0 + i, -T), P(o0 + i, z1 - i, -T), P(o0 + i, z1 - i, T)], [-n[0], -n[1], 0], z, c);
+      quad(sol, [P(o0 + i, z0 + i, -T), P(o0 + i, z0 + i, T), P(o1 - i, z0 + i, T), P(o1 - i, z0 + i, -T)], [0, 0, -1], z, c); quad(sol, [P(o0 + i, z1 - i, T), P(o0 + i, z1 - i, -T), P(o1 - i, z1 - i, -T), P(o1 - i, z1 - i, T)], [0, 0, 1], z, c);
+      const b = .022, k = [.05, .05, .055]; [z0 + h * .16, z1 - h * .16].forEach(q => { const e1 = o0 + w * .3; [[[-b, -b], [-b, b], [-t[0], -t[1], 0]], [[b, b], [b, -b], [t[0], t[1], 0]], [[-b, b], [b, b], [0, 0, 1]], [[b, -b], [-b, -b], [0, 0, -1]]].forEach(([p, r_, m]) => quad(sol, [P(-.2, q + p[1], p[0]), P(e1, q + p[1], p[0]), P(e1, q + r_[1], r_[0]), P(-.2, q + r_[1], r_[0])], m, z, k)); }); });
+    const mesh = (o, m) => { if (!o.i.length) return; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(o.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(o.uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(o.c, 3)); g.setIndex(o.i); const q = new THREE.Mesh(g, m); q.castShadow = true; q.receiveShadow = true; S.add(q); };
+    mesh(sol, RS.inject(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, side: THREE.DoubleSide }), { k: 'bladerim', fc: 'gSky=svf(vWp+normalize(vNw)*2.,4.);' }));
+    G.forEach((o, k) => new THREE.TextureLoader().load(`real/b${k}.webp`, t => { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mesh(o, RS.inject(new THREE.MeshStandardMaterial({ map: t, alphaTest: .5, roughness: .55, side: THREE.DoubleSide }), { k: 'blade', fc: 'gSky=max(.35,svf(vWp+normalize(vNw)*2.,4.));gEm+=diffuseColor.rgb*(.03+uNight*.75);' })); if (App.tick) App.tick(); })); };
+})();

@@ -1,0 +1,1 @@
+function quad(...Z){const n0=W.p.length;quad_(...Z);const s=new Error().stack.split('\n').slice(2).map(l=>{const a=l.match(/at (?:Array\.)?(\w+)/),b=l.match(/:(\d+:\d+)\)?$/);return(a?a[1]:'')+'@'+(b?b[1]:'')}).filter(l=>!/^(box|quad_|forEach|flatMap|evalmachine|q)@/.test(l)).slice(0,3).join('<');for(let k=n0;k<W.p.length;k+=9)TAG.set(k/9,s)}function quad_(
