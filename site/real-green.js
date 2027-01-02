@@ -12,7 +12,8 @@
 float ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2;transformed.x+=sin(uT*1.3+ph+position.y*5.)*.006*position.y*uC.w;transformed.z+=cos(uT*1.1+ph+position.x*6.)*.005*position.y*uC.w;vRd=mat3(instanceMatrix)*vCr;
 #endif`, fh: 'varying vec3 vCr,vRd;', fc: `{float dc_=length(vWp-cameraPosition);if(dc_<4.&&h2(gl_FragCoord.xy)>smoothstep(1.4,4.,dc_))discard;}float rho=length(vCr),ao_=mix(${dk},1.,smoothstep(.2,1.,rho))*mix(.62,1.,smoothstep(-1.,.35,vCr.y));gSky=max(.62,svf(vWp,6.))*mix(.78,1.,ao_);
      float lg_=lnm(diffuseColor.rgb);diffuseColor.rgb=mix(diffuseColor.rgb,lg_*vec3(.95,1.03,.7),${br > 1 ? .4 : .62})*ao_*${(.72 * br).toFixed(3)};
-     float bk=pow(max(0.,dot(normalize(vWp-cameraPosition),uSun)),3.);gEm+=diffuseColor.rgb*vec3(1.05,1.13,.6)*(.1+.7*bk)*(1.-uNight)*gSky+diffuseColor.rgb*vec3(1.,.7,.35)*.13*uNight;`,
+     float bk=pow(max(0.,dot(normalize(vWp-cameraPosition),uSun)),3.);gEm+=diffuseColor.rgb*vec3(1.05,1.13,.6)*(.1+.38*bk)*(1.-uNight)*gSky+diffuseColor.rgb*vec3(1.,.7,.35)*.13*uNight;`,
+    fl: 'material.specularColor=vec3(.02);material.specularF90=.12;', // leaves against the sun glared white at a flat angle
     fn: `normal=normalize(mix(normal,(viewMatrix*vec4(normalize(vRd+vec3(0.,.35,0.)),0.)).xyz,${rd.toFixed(2)}));` }); m.shadowSide = THREE.DoubleSide; return m; };
   const depth = t => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: .42 });
   const extent = g => { const p = g.attributes.position, r = [], y = []; for (let i = 0; i < p.count; i += 7) { r.push(Math.hypot(p.getX(i), p.getZ(i))); y.push(p.getY(i)); } r.sort((a, b) => a - b); y.sort((a, b) => a - b); const n = r.length, y0 = y[n * .02 | 0], y1 = y[n * .985 | 0]; return { r: r[n * .93 | 0], y0, y1 }; };
@@ -57,7 +58,7 @@ float ph=instanceMatrix[3].x*.3+instanceMatrix[3].z*.2;transformed.x+=sin(uT*1.3
     ['full', 'mid', 'far'].forEach(w => { const f = mod[w]; mod[w] = j => j > 5 ? SM[j - 6][w] : f(j); }); SM.forEach((q, i) => { X[6 + i] = q.e; });
     const list = [], M4 = new THREE.Matrix4(), QT = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), Z = new THREE.Vector3();
     for (let i = 0; i < T.length; i += 7) { const x = T[i] / 10, y = T[i + 1] / 10, h = T[i + 3] / 10, r = T[i + 4] / 10, k = T[i + 5], u = T[i + 6] / 100, j = k === 2 || k > 6 ? 4 : k === 3 ? 5 : h < 13 ? (k === 0 || k === 5 ? 8 : 6) + (u > .5 ? 1 : 0) : (k === 0 || k === 4 ? 0 : 2) + (u > .5 ? 1 : 0), z = Math.max(T[i + 2] / 10, x > 760 ? -9 : gz(x, y)) - .05;
-      let sy = h, sx; if (j === 4) sx = h * clamp(r / h / .27, k === 2 ? .8 : .42, 1.15); else if (j === 5) sx = h * clamp(r / h / .19, .6, 1.5); else { sy = h / X[j].y1; sx = clamp(r * 1.16 / X[j].r, sy * .42, sy * 1.75); }
+      let sy = h, sx; if (j === 4) sx = h * clamp(r / h / .27, k === 2 ? .8 : .42, 1.15); else if (j === 5) sx = h * clamp(r / h / .19, .6, 1.5); else { const h_ = j > 5 ? Math.max(h, 3.3) : h; sy = h_ / X[j].y1; sx = clamp(r * 1.16 / X[j].r, sy * .42, sy * (j > 5 ? lerp(1.08, 1.5, clamp((h_ - 4) / 6, 0, 1)) : 1.6)); } // a small street tree is round, the laser's one-meter grid makes its crown too wide
       M4.compose(P.set(x, z, -y), QT.setFromAxisAngle(UP, u * 53), Z.set(sx, sy, sx)); const c = TINT[k].clone(); if (j > 5) c.lerp(TINT[2], .6); const v = .82 + .36 * hash(i * .37); c.multiplyScalar(v); c.r *= .93 + .16 * hash(i * .71); c.b *= .9 + .2 * hash(i * .13); list.push({ x, y, h: z + h * .55, m: M4.toArray(new Float32Array(16)), k: j, fk: j, c }); }
     bulk(list, mod.far, [{ d: small ? 70 : 120, cap: small ? 12 : 40, make: mod.full }, { d: small ? 180 : 300, cap: small ? 90 : 380, make: mod.mid }], true); R.treeN = list.length;
     // shrubs and flower beds share one round bush

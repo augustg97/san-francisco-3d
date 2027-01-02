@@ -118,6 +118,7 @@ RS.inject = (m, o) => { // shared lighting changes: traced shadow term and baked
     f = f.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.fr || ''));
     if (o.fm) f = f.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + o.fm);
     f = f.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.fn || ''));
+    if (o.fl) f = f.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n' + o.fl);
     f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=gEm;');
     f = f.replace('#include <lights_fragment_begin>', B.lights_fragment_begin.replace(/getShadow\( directionalShadowMap/g, 'gSun*mix(1.,mix(1.,smoothstep(.45,.85,gSky),smoothstep(130.,175.,distance(vWp,cameraPosition))),uDusk)*movers(vWp,normalize(vNw))*getShadow( directionalShadowMap'));
     f = f.replace('#include <lights_fragment_maps>', B.lights_fragment_maps + '\n#if defined( RE_IndirectDiffuse )\n float sk_=.2+gSky*.86;vec3 sw_=sk_*mix(vec3(1.1,1.,.88),vec3(1.),gSky);irradiance*=sw_;iblIrradiance*=sw_;\n#endif\n#if defined( RE_IndirectSpecular )\n radiance*=mix(.25,1.,gSky);\n#endif\n');
