@@ -27,8 +27,9 @@
   const todo = []; scene.traverse(m => { if (m.geometry && !m.isLine && !m.isLineSegments && vis(m)) todo.push(m); }); const log = {}; let sg = 0;
   const ride = new Set(); if (MODE !== 'all') App.real.mo.movers().forEach(g => g.traverse(m => ride.add(m))); // cable cars drive: they come as kinds
   // the Bay Bridge, the raised freeway and the pier decks are one piece of their own: no box cuts them
-  if (MODE === 'bridge') for (const m of todo) { const k = key(m.material).split('|')[0].replace(/f$/, ''), A = m.geometry.attributes, sk = { span: 'P_BRIDGE', skyway: 'P_SKYWAY', tie: 'P_TIE' }[k]; if (!sk) continue; log[k] = (log[k] || 0) + 1;
-    take(m, m.matrixWorld, 0, i => A.color.getX(i) > 1.1 ? 'EMIT' : sk, i => [Z, at3(A.color, i), k === 'tie' ? [1, A.aX.getW(i) >= 10 ? 1 : 0, 0] : D0]); }
+  if (MODE === 'bridge') for (const m of todo) { const k = key(m.material).split('|')[0].replace(/f$/, ''), A = m.geometry.attributes, sk = { span: 'P_BRIDGE', skyway: 'P_SKYWAY', tie: 'P_TIE', ringg: 'P_RINGG', ringp: 'P_RINGP' }[k]; if (!sk) continue; log[k] = (log[k] || 0) + 1;
+    const q = App.ring.m, uv = i => k === 'ringg' ? [(A.position.getX(i) - q[0]) / q[2], (-A.position.getZ(i) - q[1]) / q[3]] : Z; // the outer ground carries the place in mid.jpg and ring_st.webp
+    take(m, m.matrixWorld, 0, i => A.color && A.color.getX(i) > 1.1 ? 'EMIT' : sk, i => [uv(i), A.color ? at3(A.color, i) : W1, k === 'tie' ? [1, A.aX.getW(i) >= 10 ? 1 : 0, 0] : D0]); }
   for (const m of MODE === 'life' || MODE === 'bridge' ? [] : todo) { if (ride.has(m)) continue;
     const mt = Array.isArray(m.material) ? m.material[0] : m.material, k = key(mt), kk = k.replace(/f?(\|fd)?$/, s => s.includes('|fd') ? '' : s), g = m.geometry, A = g.attributes, mw = m.matrixWorld;
     if (!m.isInstancedMesh) { if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere.clone().applyMatrix4(mw); const x = s.center.x, y = -s.center.z; if (MODE === 'tile' ? x + s.radius < BX[0] || x - s.radius > BX[2] || y + s.radius < BX[1] || y - s.radius > BX[3] : Math.hypot(x - CX, y - CY) > R1 + s.radius) continue; }
