@@ -43,7 +43,7 @@
   let hx = 1e9, hy = 1e9, seed = 5;
   function around() {
     const st = App.view === 'street', x = st ? cam.position.x : App.here()[0], y = st ? -cam.position.z : App.here()[1]; if (cam.position.y - gz(clamp(x, -1390, 1690), clamp(y, -1040, 1170)) > 130) return false;
-    if (Math.hypot(x - hx, y - hy) < 45) return true; hx = x; hy = y; const [W, X] = R.ct.walks(x, y), pil = Math.hypot(x + 912, y - 167) < 190; if (pil) { W.push(...WALK, ...WALK); X.push(...CROSS, ...CROSS); } if (!W.length) return pil; const tot = W.reduce((s, w) => s + w.len, 0);
+    if (Math.hypot(x - hx, y - hy) < 45) return true; hx = x; hy = y; const [W, X] = R.ct.walks(x, y); W.push(...R.dn.walks(x, y)); const pil = Math.hypot(x + 912, y - 167) < 190; if (pil) { W.push(...WALK, ...WALK); X.push(...CROSS, ...CROSS); } if (!W.length) return pil; const tot = W.reduce((s, w) => s + w.len, 0);
     people.forEach((q, i) => { if (q.by) return; const p = on(q.p, q.u); if (Math.hypot(p[0] - x, p[1] - y) < 125) return; const c = i % 7 === 2 && !q.chat && X.length ? X[Math.floor(h(seed += 1.37) * X.length)] : null; let w = c; if (!w) { let t = h(seed += 2.11) * tot; w = W[0]; for (const z of W) { if ((t -= z.len) < 0) { w = z; break; } } } q.c = c; q.p = w; q.u = c ? (h(seed) < .5 ? 0 : w.len) : h(seed + 3) * w.len; q.dir = c ? (q.u ? -1 : 1) : h(seed + 7) < .5 ? -1 : 1; q.wait = 0; }); return true;
   }
   function step(dt) {
