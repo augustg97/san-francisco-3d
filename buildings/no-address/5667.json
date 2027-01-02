@@ -87,16 +87,66 @@
     {"left": 23.15, "right": 28.0, "bottom": 5.75, "top": 10.0, "across": 2},
     {"left": 4.95, "right": 9.8, "bottom": 12.2, "top": 12.53, "across": 2},
     {"left": 23.15, "right": 28.0, "bottom": 12.2, "top": 12.53, "across": 2},
-    {"left": 34.95, "right": 39.8, "bottom": 5.65, "top": 9.95, "across": 2},
-    {"left": 46.6, "right": 48.2, "bottom": 7.2, "top": 9.4, "across": 2},
-    {"left": 34.95, "right": 39.8, "bottom": 12.2, "top": 12.53, "across": 2}
+    {"left": 47.05, "right": 48.25, "bottom": 5.57, "top": 6.97, "across": 1},
+    {"left": 47.05, "right": 48.25, "bottom": 9.32, "top": 11.07, "across": 1},
+    {"left": 36.25, "right": 37.25, "bottom": 1.52, "top": 2.57, "across": 1}
    ],
-   "bays": [],
+   "bays": [
+    {
+     "left": 30.04,
+     "right": 32.95,
+     "bottom": 4.22,
+     "top": 12.71,
+     "depth": 0.75,
+     "slant": 0.85,
+     "windows_across": 2,
+     "floors": [[5.22, 6.92], [8.47, 11.12]],
+     "reaches_roof": 1,
+     "wall": ["#cbbda6", 9]
+    },
+    {
+     "left": 35.05,
+     "right": 39.0,
+     "bottom": 3.82,
+     "top": 12.71,
+     "depth": 0.85,
+     "slant": 0.8,
+     "windows_across": 3,
+     "floors": [[4.72, 7.22], [8.77, 11.32]],
+     "reaches_roof": 1,
+     "wall": ["#cbbda6", 9]
+    },
+    {
+     "left": 41.55,
+     "right": 45.85,
+     "bottom": 3.82,
+     "top": 12.71,
+     "depth": 0.85,
+     "slant": 1.05,
+     "windows_across": 3,
+     "floors": [[4.72, 7.22], [8.77, 11.32]],
+     "reaches_roof": 1,
+     "wall": ["#cbbda6", 9]
+    }
+   ],
    "street_level": [
     {"type": "garage", "left": 4.9, "right": 9.85, "bottom": 2.67, "top": 4.782, "color": "#8d9390", "kind": "roll"},
     {"type": "door", "left": 15.8, "right": 21.2, "bottom": 1.892, "top": 4.15, "kind": "p", "color": "#414847"},
     {"type": "door", "left": 23.8, "right": 27.85, "bottom": 1.431, "top": 4.0, "kind": "p", "color": "#343a39"},
-    {"type": "door", "left": 28.75, "right": 30.15, "bottom": 1.294, "top": 4.0, "kind": "p", "color": "#3f4c4d"}
+    {"type": "door", "left": 28.75, "right": 30.15, "bottom": 1.294, "top": 4.0, "kind": "p", "color": "#3f4c4d"},
+    {
+     "type": "entry",
+     "left": 30.25,
+     "right": 31.9,
+     "bottom": 1.229,
+     "top": 3.27,
+     "arched": 0,
+     "recess": 0.5,
+     "trim_width": 0.16,
+     "door_color": "#302e28",
+     "door_kind": "gp"
+    },
+    {"type": "garage", "left": 41.65, "right": 46.35, "bottom": 0.249, "top": 2.72, "color": "#dddcd3"}
    ],
    "features": [
     {"type": "patch", "left": 17.85, "right": 30.0, "bottom": 4.1, "top": 5.8, "color": "#dfd5cf", "material": 9},
@@ -159,7 +209,33 @@
      "width": 1.7,
      "color": "#e0dfd7",
      "lines": [["LOMBARDI", 0.5, 0.5, 0.064, "#222527", 0]]
-    }
+    },
+    {
+     "type": "molding",
+     "at": 3.47,
+     "left": 30.21,
+     "right": 49.88,
+     "profile": [[0, 0], [0.05, 0.024], [0.07, 0.1], [0.12, 0.132], [0.14, 0.19], [0, 0.2]],
+     "color": "#eadfc9"
+    },
+    {
+     "type": "molding",
+     "at": 3.72,
+     "left": 30.21,
+     "right": 49.88,
+     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
+     "color": "#d5c7b1"
+    },
+    {"type": "grooves", "left": 30.0, "right": 49.88, "bottom": 1.27, "top": 3.37, "spacing": 0.72, "kind": "h"},
+    {"type": "pilaster", "left": 34.45, "right": 35.05, "bottom": 1.27, "top": 3.37, "color": "#80664c"},
+    {"type": "pilaster", "left": 40.85, "right": 41.65, "bottom": 1.27, "top": 3.37, "color": "#947a5d"},
+    {"type": "pilaster", "left": 46.35, "right": 47.05, "bottom": 1.27, "top": 3.37, "color": "#947a5d"},
+    {"type": "wall_lamp", "at": 33.25, "height": 2.57, "color": "#c2bba8"},
+    {"type": "wall_lamp", "at": 33.45, "height": 5.07, "color": "#e4dbc8"},
+    {"type": "wall_lamp", "at": 39.35, "height": 9.07, "color": "#c1b59d"},
+    {"type": "wall_lamp", "at": 40.85, "height": 9.07, "color": "#c1b59d"},
+    {"type": "wall_lamp", "at": 47.55, "height": 7.62, "color": "#d5c9b2"},
+    {"type": "wall_lamp", "at": 48.85, "height": 7.62, "color": "#d5c9b2"}
    ],
    "wall_ends": {"left": 0.301, "right": 49.879, "joins_left": 1, "joins_right": 0}
   }

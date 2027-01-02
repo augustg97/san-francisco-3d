@@ -69,6 +69,7 @@
    "ground_floor": {"up_to": 6.89, "material": "stucco", "color": "#b5afa3"},
    "window_style": {"frame": 3, "kind": "dh", "recess": 0.2},
    "windows": [
+    {"left": 33.5, "right": 36.4, "bottom": 2.0, "top": 6.4, "across": 3},
     {"left": 2.36, "right": 4.76, "bottom": 7.98, "top": 10.26, "across": 2},
     {"left": 7.69, "right": 10.09, "bottom": 7.98, "top": 10.26, "across": 2},
     {"left": 13.02, "right": 15.41, "bottom": 7.98, "top": 10.26, "across": 2},
@@ -136,7 +137,20 @@
      "trim_width": 0.16,
      "door_color": "#51483b",
      "door_kind": "g"
-    }
+    },
+    {
+     "type": "shop",
+     "left": 30.12,
+     "right": 32.2,
+     "bottom": 0.555,
+     "top": 5.5,
+     "base": [0.208, "#292722"],
+     "frame_color": "#24221e",
+     "door": [30.2, 31.5, 0.6, "g"],
+     "transom_height": 0.8,
+     "goods": "bar"
+    },
+    {"type": "garage", "left": 36.9, "right": 37.5, "bottom": 0.9, "top": 2.054, "color": "#998e7e", "kind": "roll"}
    ],
    "features": [
     {"type": "pilaster", "left": 22.2, "right": 23.9, "bottom": 0.77, "top": 3.47, "color": "#e9e0ce"},
@@ -152,6 +166,48 @@
      "color": "#191c21",
      "art": [],
      "hanging_edge": 0
+    },
+    {
+     "type": "awning_traced",
+     "left": 30.03,
+     "right": 33.2,
+     "bottom": 2.9,
+     "top": 6.5,
+     "depth": 1.5,
+     "color": "#171717",
+     "art": "traced:0",
+     "hanging_edge": 0
+    },
+    {"type": "pilaster", "left": 32.2, "right": 33.3, "bottom": 0.7, "top": 3.8, "color": "#e0d0b9"},
+    {"type": "grooves", "left": 32.2, "right": 33.3, "bottom": 0.7, "top": 2.9, "spacing": 0.45, "kind": "h"},
+    {
+     "type": "molding",
+     "at": 2.0,
+     "left": 33.3,
+     "right": 39.08,
+     "profile": [[0, 0], [0.05, 0.017], [0.07, 0.07], [0.12, 0.092], [0.14, 0.133], [0, 0.14]],
+     "color": "#e0d0b9"
+    },
+    {
+     "type": "blade_sign",
+     "at": 33.0,
+     "bottom": 6.5,
+     "top": 8.0,
+     "width": 2.4,
+     "color": "#e8e5df",
+     "lines": [["SOOL", 0.5, 0.5, 0.726, "#191a27", 0]]
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 34.0,
+     "right": 36.8,
+     "bottom": 6.7,
+     "top": 6.95,
+     "color": "#e8e5df",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
     },
     {"type": "pilaster", "left": 0, "right": 2.07, "bottom": 6.99, "top": 33.58, "color": "#afa89d"},
     {"type": "pilaster", "left": 5.05, "right": 7.4, "bottom": 6.99, "top": 33.58, "color": "#afa89d"},

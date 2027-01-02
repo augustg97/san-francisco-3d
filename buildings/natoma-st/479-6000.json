@@ -75,16 +75,38 @@
     {"left": 28.9, "right": 30.0, "bottom": 6.9, "top": 8.7, "across": 2},
     {"left": 29.0, "right": 30.0, "bottom": 9.7, "top": 11.5, "across": 2},
     {"left": 29.1, "right": 30.0, "bottom": 12.5, "top": 14.3, "across": 2},
-    {"left": 31.15, "right": 33.45, "bottom": 7.45, "top": 9.25, "across": 2},
-    {"left": 31.35, "right": 33.65, "bottom": 10.05, "top": 11.85, "across": 2},
-    {"left": 31.55, "right": 33.85, "bottom": 12.65, "top": 14.45, "across": 2},
-    {"left": 37.55, "right": 38.85, "bottom": 6.8, "top": 8.15, "across": 1},
-    {"left": 37.7, "right": 39.0, "bottom": 9.2, "top": 10.55, "across": 1},
-    {"left": 37.85, "right": 39.15, "bottom": 11.6, "top": 12.95, "across": 1},
-    {"left": 40.1, "right": 41.15, "bottom": 6.8, "top": 8.15, "across": 1},
-    {"left": 40.25, "right": 41.3, "bottom": 9.2, "top": 10.55, "across": 1}
+    {"left": 30.08, "right": 30.6, "bottom": 4.13, "top": 5.43, "across": 2},
+    {"left": 33.9, "right": 35.3, "bottom": 3.98, "top": 5.38, "across": 2},
+    {"left": 36.35, "right": 37.75, "bottom": 3.98, "top": 5.38, "across": 2},
+    {"left": 39.0, "right": 40.65, "bottom": 4.13, "top": 5.83, "across": 2},
+    {"left": 42.45, "right": 43.12, "bottom": 3.98, "top": 5.38, "across": 2},
+    {"left": 30.08, "right": 30.6, "bottom": 7.08, "top": 8.68, "across": 2},
+    {"left": 33.9, "right": 35.3, "bottom": 6.63, "top": 8.03, "across": 2},
+    {"left": 36.35, "right": 37.75, "bottom": 6.63, "top": 8.03, "across": 2},
+    {"left": 39.0, "right": 40.65, "bottom": 7.08, "top": 8.68, "across": 2},
+    {"left": 42.45, "right": 43.12, "bottom": 6.63, "top": 8.03, "across": 2},
+    {"left": 30.08, "right": 30.6, "bottom": 9.78, "top": 11.38, "across": 2},
+    {"left": 33.9, "right": 35.3, "bottom": 9.08, "top": 10.38, "across": 2},
+    {"left": 36.35, "right": 37.75, "bottom": 9.08, "top": 10.38, "across": 2},
+    {"left": 39.0, "right": 40.65, "bottom": 9.78, "top": 11.38, "across": 2},
+    {"left": 42.45, "right": 43.12, "bottom": 9.08, "top": 10.38, "across": 2},
+    {"left": 30.08, "right": 30.6, "bottom": 12.18, "top": 13.68, "across": 2},
+    {"left": 36.35, "right": 37.75, "bottom": 11.33, "top": 12.58, "across": 2},
+    {"left": 39.0, "right": 40.65, "bottom": 12.18, "top": 13.68, "across": 2}
    ],
-   "bays": [],
+   "bays": [
+    {
+     "left": 31.3,
+     "right": 32.85,
+     "bottom": 3.13,
+     "top": 11.28,
+     "depth": 0.7,
+     "slant": 0.45,
+     "windows_across": 1,
+     "floors": [[4.13, 5.78], [6.83, 8.48], [9.43, 11.08]],
+     "wall": ["#b56c58", 9]
+    }
+   ],
    "street_level": [
     {
      "type": "entry",
@@ -98,7 +120,10 @@
      "door_color": "#4b4541",
      "door_kind": "g"
     },
-    {"type": "door", "left": 26.05, "right": 28.0, "bottom": 0.175, "top": 2.35, "kind": "p", "color": "#493f3a"}
+    {"type": "door", "left": 26.05, "right": 28.0, "bottom": 0.175, "top": 2.35, "kind": "p", "color": "#493f3a"},
+    {"type": "door", "left": 33.05, "right": 37.55, "bottom": 0.082, "top": 2.48, "kind": "p", "color": "#583b34"},
+    {"type": "door", "left": 38.3, "right": 39.75, "bottom": 0.087, "top": 2.63, "kind": "p", "color": "#454744"},
+    {"type": "garage", "left": 40.7, "right": 43.08, "bottom": 0.057, "top": 2.18, "color": "#77746a"}
    ],
    "features": [
     {
@@ -113,7 +138,12 @@
     {"type": "cornice", "left": 10.5, "right": 43.2, "at": 15.02, "style": "cap", "size": 0.3, "color": "#9c644e"},
     {"type": "cornice", "left": 16.1, "right": 43.2, "at": 13.65, "style": "cap", "size": 0.3, "color": "#d1c4a7"},
     {"type": "cornice", "left": 24.5, "right": 43.2, "at": 13.65, "style": "cap", "size": 0.3, "color": "#d1c4a7"},
-    {"type": "cornice", "left": 28.5, "right": 43.2, "at": 15.02, "style": "cap", "size": 0.3, "color": "#9c644e"}
+    {"type": "cornice", "left": 28.5, "right": 43.2, "at": 15.02, "style": "cap", "size": 0.3, "color": "#9c644e"},
+    {"type": "patch", "left": 42.1, "right": 43.2, "bottom": 3.13, "top": 12.48, "color": "#a69c83", "material": 1},
+    {"type": "patch", "left": 35.7, "right": 38.25, "bottom": 11.23, "top": 13.38, "color": "#ada381", "material": 1},
+    {"type": "patch", "left": 32.85, "right": 38.25, "bottom": 3.13, "top": 11.23, "color": "#ada381", "material": 1},
+    {"type": "grooves", "left": 30.0, "right": 43.2, "bottom": 0.13, "top": 3.08, "spacing": 0.35, "kind": "hv"},
+    {"type": "wall_lamp", "at": 39.65, "height": 2.83, "color": "#ddd6be"}
    ]
   }
  ]

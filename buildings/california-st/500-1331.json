@@ -71,9 +71,8 @@
     {"left": 13.2, "right": 15.8, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1},
     {"left": 24.8, "right": 27.4, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1},
     {"left": 28.7, "right": 31.3, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1},
-    {"left": 31.6, "right": 34.3, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1},
-    {"left": 35.5, "right": 38.1, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1},
-    {"left": 39.4, "right": 42.0, "bottom": 2.47, "top": 6.02, "across": 2, "arched": 1}
+    {"left": 34.45, "right": 37.1, "bottom": 0.71, "top": 6.26, "across": 2, "arched": 1},
+    {"left": 38.35, "right": 41.0, "bottom": 0.71, "top": 6.26, "across": 2, "arched": 1}
    ],
    "bays": [],
    "street_level": [
@@ -155,25 +154,9 @@
     {"type": "ornament", "at": 20.15, "height": 9.34, "size": 0.55, "kind": "keystone", "color": "#eed3a9"},
     {"type": "canopy", "left": 16.9, "right": 23.5, "height": 6.27, "thickness": 0.2, "depth": 2.6, "color": "#799184"},
     {"type": "cornice", "left": 0, "right": 42.81, "at": 7.51, "style": "cap", "size": 1},
-    {
-     "type": "molding",
-     "at": 3.17,
-     "left": 34.36,
-     "right": 35.44,
-     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
-     "color": "#e5d3b6"
-    },
-    {
-     "type": "molding",
-     "at": 3.17,
-     "left": 38.16,
-     "right": 39.34,
-     "profile": [[0, 0], [0.05, 0.014], [0.07, 0.06], [0.12, 0.079], [0.14, 0.114], [0, 0.12]],
-     "color": "#e5d3b6"
-    },
-    {"type": "ornament", "at": 34.85, "height": 6.47, "size": 0.85, "kind": "round", "color": "#e5ccaa"},
-    {"type": "ornament", "at": 38.75, "height": 6.47, "size": 0.85, "kind": "round", "color": "#e5ccaa"},
-    {"type": "ornament", "at": 42.6, "height": 6.47, "size": 0.85, "kind": "round", "color": "#e5ccaa"}
+    {"type": "grooves", "left": 30.0, "right": 42.7, "bottom": 1.41, "top": 7.36, "spacing": 0.42, "kind": "hv"},
+    {"type": "ornament", "at": 33.75, "height": 6.81, "size": 0.8, "kind": "round", "color": "#dfcdb3"},
+    {"type": "ornament", "at": 37.7, "height": 6.81, "size": 0.8, "kind": "round", "color": "#dfcdb3"}
    ],
    "wall_ends": {"left": 0, "right": 42.406, "joins_left": 0, "joins_right": 1},
    "more": {"cut": 7.46}
@@ -198,8 +181,8 @@
     {"left": 20.55, "right": 22.95, "bottom": 0.91, "top": 7.11, "across": 2, "arched": 1},
     {"left": 24.35, "right": 26.75, "bottom": 0.91, "top": 7.11, "across": 2, "arched": 1},
     {"left": 28.15, "right": 30.55, "bottom": 0.91, "top": 7.11, "across": 2, "arched": 1},
-    {"left": 31.55, "right": 34.05, "bottom": 0.91, "top": 7.11, "across": 2, "arched": 1},
-    {"left": 35.35, "right": 37.85, "bottom": 0.91, "top": 7.11, "across": 2, "arched": 1}
+    {"left": 33.15, "right": 37.35, "bottom": 4.35, "top": 7.49, "across": 3, "arched": 1},
+    {"left": 39.25, "right": 42.52, "bottom": 4.35, "top": 7.49, "across": 3, "arched": 1}
    ],
    "bays": [],
    "street_level": [
@@ -214,6 +197,28 @@
      "trim_width": 0.16,
      "door_color": "#342e27",
      "door_kind": "g"
+    },
+    {
+     "type": "entry",
+     "left": 32.95,
+     "right": 37.25,
+     "bottom": 0.072,
+     "top": 4.35,
+     "arched": 0,
+     "recess": 0.8,
+     "trim_width": 0.16,
+     "door_color": "#282524",
+     "door_kind": "g"
+    },
+    {
+     "type": "shop",
+     "left": 39.25,
+     "right": 42.48,
+     "bottom": 0.046,
+     "top": 2.85,
+     "base": [0.114, "#292828"],
+     "frame_color": "#26292b",
+     "goods": "bar"
     }
    ],
    "features": [
@@ -293,27 +298,32 @@
     {"type": "panel", "left": 8.2, "right": 8.95, "bottom": 1.51, "top": 2.31, "color": "#775b3c"},
     {"type": "panel", "left": 11.75, "right": 12.3, "bottom": 2.51, "top": 2.86, "color": "#674c32"},
     {"type": "cornice", "left": 0, "right": 42.6, "at": 7.72, "style": "cap", "size": 1},
+    {"type": "grooves", "left": 30.0, "right": 42.6, "bottom": 0.05, "top": 7.57, "spacing": 0.65, "kind": "hv"},
+    {"type": "canopy", "left": 30.85, "right": 38.85, "height": 4.1, "thickness": 0.2, "depth": 2.1, "color": "#547b83"},
     {
-     "type": "molding",
-     "at": 2.11,
-     "left": 34.11,
-     "right": 35.29,
-     "profile": [[0, 0], [0.05, 0.011], [0.07, 0.045], [0.12, 0.059], [0.14, 0.085], [0, 0.09]],
-     "color": "#e4d6c3"
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 34.05,
+     "right": 36.3,
+     "bottom": 2.0,
+     "top": 2.3,
+     "color": "#ceb293",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
     },
     {
-     "type": "molding",
-     "at": 2.11,
-     "left": 37.91,
-     "right": 39.04,
-     "profile": [[0, 0], [0.05, 0.011], [0.07, 0.045], [0.12, 0.059], [0.14, 0.085], [0, 0.09]],
-     "color": "#e4d6c3"
-    },
-    {"type": "ornament", "at": 34.7, "height": 7.61, "size": 0.83, "kind": "round", "color": "#e4caa7"},
-    {"type": "ornament", "at": 38.5, "height": 7.61, "size": 0.83, "kind": "round", "color": "#e4caa7"},
-    {"type": "ornament", "at": 42.3, "height": 7.61, "size": 0.83, "kind": "round", "color": "#e4caa7"},
-    {"type": "panel", "left": 38.2, "right": 38.95, "bottom": 1.51, "top": 2.31, "color": "#775b3c"},
-    {"type": "panel", "left": 41.75, "right": 42.3, "bottom": 2.51, "top": 2.86, "color": "#674c32"}
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 34.75,
+     "right": 35.65,
+     "bottom": 1.65,
+     "top": 1.9,
+     "color": "#ceb293",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
    ],
    "wall_ends": {"left": -0.256, "right": 42.599, "joins_left": 1, "joins_right": 0},
    "more": {"cut": 7.67}

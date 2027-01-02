@@ -78,7 +78,10 @@
    "window_frame_color": "#272a29",
    "ground_floor": {"up_to": 4.98, "material": "stone", "color": "#aaa59a"},
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
-   "windows": [{"left": 0.4, "right": 30.0, "bottom": 6.18, "top": 10.82, "across": 14}],
+   "windows": [
+    {"left": 0.4, "right": 30.0, "bottom": 6.18, "top": 10.82, "across": 14},
+    {"left": 30.08, "right": 49.35, "bottom": 9.61, "top": 10.82, "across": 14}
+   ],
    "bays": [],
    "street_level": [
     {
@@ -129,37 +132,26 @@
     },
     {
      "type": "shop",
-     "left": 30.569,
-     "right": 34.7,
-     "bottom": 0.046,
-     "top": 4.98,
-     "base": [0.272, "#484743"],
-     "frame_color": "#272a29",
-     "door": [31.3, 33.1, 0.5, "g"],
-     "transom_height": 1.2,
+     "left": 30.12,
+     "right": 39.9,
+     "bottom": 0.356,
+     "top": 4.86,
+     "base": [0.237, "#555958"],
+     "frame_color": "#343d3e",
+     "transom_height": 0.85,
      "goods": "bank"
     },
     {
-     "type": "shop",
-     "left": 36.4,
-     "right": 40.8,
-     "bottom": 0.181,
-     "top": 3.88,
-     "base": [0.312, "#77736a"],
-     "frame_color": "#242726",
-     "transom_height": 1.0,
-     "goods": "bank"
-    },
-    {
-     "type": "shop",
-     "left": 44.4,
-     "right": 48.8,
-     "bottom": 0.253,
-     "top": 3.88,
-     "base": [0.323, "#77736a"],
-     "frame_color": "#242726",
-     "transom_height": 1.0,
-     "goods": "bank"
+     "type": "entry",
+     "left": 48.0,
+     "right": 49.31,
+     "bottom": 0.552,
+     "top": 4.71,
+     "arched": 0,
+     "recess": 1.2,
+     "trim_width": 0.16,
+     "door_color": "#454a48",
+     "door_kind": "g"
     }
    ],
    "features": [
@@ -174,7 +166,49 @@
     {"type": "grooves", "left": 4.7, "right": 20.7, "bottom": 0.18, "top": 4.98, "spacing": 1.2, "kind": "hv"},
     {"type": "cornice", "left": 0, "right": 49.43, "at": 11.05, "style": "cap", "size": 1},
     {"type": "sign_traced", "mount": "box", "left": 3.4, "right": 7.89, "bottom": 5.68, "top": 6.36, "color": "#121218", "art": "traced:0"},
-    {"type": "sign_traced", "mount": "let", "left": 42.13, "right": 44.08, "bottom": 2.39, "top": 3.94, "color": "#063b65", "art": "traced:1"}
+    {"type": "sign_traced", "mount": "let", "left": 42.13, "right": 44.08, "bottom": 2.39, "top": 3.94, "color": "#063b65", "art": "traced:1"},
+    {"type": "patch", "left": 30.0, "right": 49.4, "bottom": 5.01, "top": 5.66, "color": "#303231", "material": 10},
+    {
+     "type": "molding",
+     "at": 5.66,
+     "left": 30.0,
+     "right": 49.4,
+     "profile": [[0, 0], [0.05, 0.084], [0.07, 0.35], [0.12, 0.462], [0.14, 0.665], [0, 0.7]],
+     "color": "#858682"
+    },
+    {
+     "type": "molding",
+     "at": 7.11,
+     "left": 30.0,
+     "right": 49.4,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#b2b0a9"
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 42.5,
+     "right": 45.6,
+     "bottom": 3.01,
+     "top": 4.61,
+     "color": "#007cab",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 42.5,
+     "right": 45.6,
+     "bottom": 1.51,
+     "top": 3.01,
+     "color": "#007cab",
+     "art": "traced:3",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "wall_lamp", "at": 46.8, "height": 4.81, "color": "#333432"}
    ],
    "wall_ends": {"left": 0.299, "right": 49.427, "joins_left": 1, "joins_right": 0},
    "more": {"cut": 11.0}
@@ -238,17 +272,8 @@
      "transom_height": 1.1,
      "goods": "office"
     },
-    {
-     "type": "shop",
-     "left": 30.12,
-     "right": 37.0,
-     "bottom": 0.067,
-     "top": 5.3,
-     "base": [0.405, "#9c8065"],
-     "frame_color": "#493a30",
-     "transom_height": 1.1,
-     "goods": "office"
-    }
+    {"type": "shop", "left": 32.5, "right": 36.45, "bottom": 0.084, "top": 4.35, "base": [0.1, "#49423c"], "frame_color": "#302d2a", "goods": "bank"},
+    {"type": "shop", "left": 38.85, "right": 39.8, "bottom": 0.062, "top": 4.1, "base": [0.456, "#5a554e"], "frame_color": "#34302c", "goods": "bank"}
    ],
    "features": [
     {
@@ -315,7 +340,33 @@
      "bottom": 2.9,
      "top": 3.5,
      "color": "#76604d",
-     "art": "traced:2",
+     "art": "traced:4",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "patch", "left": 30.0, "right": 41.15, "bottom": -0.4, "top": 1.55, "color": "#514c45", "material": 2},
+    {"type": "grooves", "left": 30.0, "right": 41.15, "bottom": 5.5, "top": 10.9, "spacing": 1.5, "kind": "hv"},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 30.03,
+     "right": 32.7,
+     "bottom": 6.3,
+     "top": 7.4,
+     "color": "#403b3c",
+     "art": "traced:5",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 32.7,
+     "right": 36.9,
+     "bottom": 6.3,
+     "top": 7.1,
+     "color": "#403b3c",
+     "art": "traced:6",
      "stands_out": 0.1,
      "thickness": 0.08
     }

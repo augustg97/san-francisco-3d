@@ -285,9 +285,24 @@
     {"left": 9.9, "right": 13.6, "bottom": 10.69, "top": 12.94, "across": 3},
     {"left": 15.8, "right": 19.15, "bottom": 10.69, "top": 12.94, "across": 3},
     {"left": 20.8, "right": 24.4, "bottom": 10.69, "top": 12.94, "across": 3},
-    {"left": 25.5, "right": 29.2, "bottom": 10.69, "top": 12.94, "across": 3}
+    {"left": 25.5, "right": 29.2, "bottom": 10.69, "top": 12.94, "across": 3},
+    {"left": 30.3, "right": 30.65, "bottom": 7.19, "top": 8.79, "across": 1, "arched": 1},
+    {"left": 32.1, "right": 33.4, "bottom": 7.19, "top": 8.79, "across": 1, "arched": 1}
    ],
-   "bays": [],
+   "bays": [
+    {
+     "left": 31.6,
+     "right": 36.75,
+     "bottom": 10.74,
+     "top": 13.31,
+     "depth": 0.75,
+     "slant": 0.75,
+     "windows_across": 4,
+     "floors": [[11.74, 13.24]],
+     "reaches_roof": 1,
+     "wall": ["#d8cbb6", 9]
+    }
+   ],
    "street_level": [
     {
      "type": "shop",
@@ -350,14 +365,26 @@
     },
     {
      "type": "shop",
-     "left": 30.12,
-     "right": 33.25,
-     "bottom": 0.044,
-     "top": 3.89,
-     "base": [0.381, "#514e46"],
-     "frame_color": "#484842",
-     "transom_height": 0.8,
-     "goods": "rack"
+     "left": 30.3,
+     "right": 31.15,
+     "bottom": 1.142,
+     "top": 6.49,
+     "base": [0.165, "#57544c"],
+     "frame_color": "#554c40",
+     "transom_height": 1.15,
+     "goods": "cafe"
+    },
+    {
+     "type": "shop",
+     "left": 32.0,
+     "right": 33.4,
+     "bottom": 1.205,
+     "top": 6.49,
+     "base": [0.178, "#57544c"],
+     "frame_color": "#554c40",
+     "door": [32.1, 33.3, 0.45, "g"],
+     "transom_height": 1.15,
+     "goods": "cafe"
     }
    ],
    "features": [
@@ -436,7 +463,40 @@
      "art": [],
      "hanging_edge": 0
     },
-    {"type": "pilaster", "left": 33.25, "right": 34.7, "bottom": -0.005, "top": 13.19, "color": "#c8c5ba"}
+    {"type": "grooves", "left": 30.3, "right": 36.95, "bottom": 1.09, "top": 10.74, "spacing": 0.7, "kind": "hv"},
+    {"type": "pilaster", "left": 31.15, "right": 32.0, "bottom": 1.09, "top": 10.69, "color": "#cec6b7"},
+    {"type": "pilaster", "left": 33.4, "right": 35.4, "bottom": 1.09, "top": 10.74, "color": "#d8d0c2"},
+    {
+     "type": "awning_traced",
+     "left": 30.3,
+     "right": 31.15,
+     "bottom": 3.19,
+     "top": 4.94,
+     "depth": 1.1,
+     "color": "#262321",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {
+     "type": "awning_traced",
+     "left": 31.4,
+     "right": 33.4,
+     "bottom": 3.19,
+     "top": 4.94,
+     "depth": 1.1,
+     "color": "#262321",
+     "art": "traced:3",
+     "hanging_edge": 0
+    },
+    {
+     "type": "molding",
+     "at": 7.04,
+     "left": 30.3,
+     "right": 33.4,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#dfd7c8"
+    },
+    {"type": "ornament", "at": 35.65, "height": 9.34, "size": 0.85, "kind": "keystone", "color": "#e1d4bc"}
    ]
   },
   {

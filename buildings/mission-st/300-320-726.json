@@ -298,11 +298,7 @@
    "trim_color": "#aaa99f",
    "window_frame_color": "#303332",
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
-   "windows": [
-    {"left": 0.08, "right": 5.0, "bottom": 1.25, "top": 4.73, "across": 4},
-    {"left": 6.55, "right": 8.1, "bottom": 1.35, "top": 3.85, "across": 1},
-    {"left": 36.55, "right": 38.1, "bottom": 1.35, "top": 3.85, "across": 1}
-   ],
+   "windows": [{"left": 0.08, "right": 5.0, "bottom": 1.25, "top": 4.73, "across": 4}, {"left": 6.55, "right": 8.1, "bottom": 1.35, "top": 3.85, "across": 1}],
    "bays": [],
    "street_level": [
     {
@@ -317,7 +313,41 @@
      "goods": "gym"
     },
     {"type": "door", "left": 20.25, "right": 21.75, "bottom": 0.21, "top": 3.0, "kind": "p", "color": "#686a64"},
-    {"type": "door", "left": 25.2, "right": 26.3, "bottom": 0.179, "top": 2.95, "kind": "p", "color": "#72736c"}
+    {"type": "door", "left": 25.2, "right": 26.3, "bottom": 0.179, "top": 2.95, "kind": "p", "color": "#72736c"},
+    {
+     "type": "shop",
+     "left": 30.12,
+     "right": 34.9,
+     "bottom": 0.149,
+     "top": 3.35,
+     "base": [0.203, "#44433d"],
+     "frame_color": "#2d2c29",
+     "transom_height": 0.65,
+     "goods": "gallery"
+    },
+    {
+     "type": "entry",
+     "left": 34.9,
+     "right": 36.5,
+     "bottom": 0.116,
+     "top": 3.35,
+     "arched": 0,
+     "recess": 0.5,
+     "trim_width": 0.16,
+     "door_color": "#33332f",
+     "door_kind": "g"
+    },
+    {
+     "type": "shop",
+     "left": 36.5,
+     "right": 38.3,
+     "bottom": 0.064,
+     "top": 3.35,
+     "base": [0.228, "#44433d"],
+     "frame_color": "#2d2c29",
+     "transom_height": 0.65,
+     "goods": "gallery"
+    }
    ],
    "features": [
     {"type": "pilaster", "left": 5.0, "right": 6.55, "bottom": 0.097, "top": 4.86, "color": "#777973"},
@@ -376,7 +406,15 @@
      "color": "#252726",
      "lines": [["EQUINOX", 0.5, 0.5, 0.086, "#eeeeea", 0]]
     },
-    {"type": "pilaster", "left": 35.0, "right": 36.55, "bottom": 0.097, "top": 4.86, "color": "#777973"}
+    {
+     "type": "molding",
+     "at": 3.45,
+     "left": 30.0,
+     "right": 38.3,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#777269"
+    },
+    {"type": "pilaster", "left": 38.3, "right": 38.96, "bottom": -0.101, "top": 4.86, "color": "#aaa297"}
    ],
    "wall_ends": {"left": 0, "right": 38.659, "joins_left": 0, "joins_right": 1},
    "more": {"cut": 4.91}

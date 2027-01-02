@@ -180,7 +180,11 @@
    "window_frame_color": "#697476",
    "ground_floor": {"up_to": 5.42, "material": "metal", "color": "#747e80"},
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
-   "windows": [{"left": 0.08, "right": 12.1, "bottom": 6.22, "top": 6.52, "across": 8}, {"left": 12.1, "right": 30.0, "bottom": 6.22, "top": 6.52, "across": 12}],
+   "windows": [
+    {"left": 0.08, "right": 12.1, "bottom": 6.22, "top": 6.52, "across": 8},
+    {"left": 12.1, "right": 30.0, "bottom": 6.22, "top": 6.52, "across": 12},
+    {"left": 30.08, "right": 39.24, "bottom": 4.28, "top": 6.52, "across": 3}
+   ],
    "bays": [],
    "street_level": [
     {"type": "shop", "left": 0.12, "right": 2.3, "bottom": 0.052, "top": 3.02, "base": [0.17, "#838a89"], "frame_color": "#919a99", "goods": "empty"},
@@ -235,22 +239,13 @@
     {
      "type": "shop",
      "left": 30.12,
-     "right": 32.3,
-     "bottom": 0.052,
-     "top": 3.02,
-     "base": [0.17, "#838a89"],
-     "frame_color": "#919a99",
-     "goods": "empty"
-    },
-    {
-     "type": "shop",
-     "left": 36.2,
-     "right": 39.0,
-     "bottom": 0.071,
-     "top": 2.92,
-     "base": [0.167, "#777f7f"],
-     "frame_color": "#848e8d",
-     "goods": "empty"
+     "right": 39.2,
+     "bottom": 0.268,
+     "top": 4.28,
+     "base": [0.073, "#44494b"],
+     "frame_color": "#34393e",
+     "door": [35.4, 37.4, 0.05, "g"],
+     "goods": "film"
     }
    ],
    "features": [
@@ -260,7 +255,15 @@
     {"type": "grooves", "left": 0.0, "right": 30.0, "bottom": 3.02, "top": 5.22, "spacing": 1.1, "kind": "hv"},
     {"type": "pilaster", "left": 11.0, "right": 12.3, "bottom": -0.03, "top": 3.02, "color": "#626e71"},
     {"type": "pilaster", "left": 18.4, "right": 19.0, "bottom": 0.01, "top": 3.02, "color": "#8f9998"},
-    {"type": "cornice", "left": 0, "right": 39.32, "at": 6.75, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 39.32, "at": 6.75, "style": "cap", "size": 1},
+    {
+     "type": "molding",
+     "at": 4.28,
+     "left": 30.0,
+     "right": 39.3,
+     "profile": [[0, 0], [0.05, 0.012], [0.07, 0.05], [0.12, 0.066], [0.14, 0.095], [0, 0.1]],
+     "color": "#34393e"
+    }
    ],
    "more": {"cut": 6.7}
   },

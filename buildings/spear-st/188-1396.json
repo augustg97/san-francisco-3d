@@ -277,14 +277,14 @@
     },
     {
      "type": "shop",
-     "left": 30.12,
-     "right": 33.95,
-     "bottom": 0.086,
-     "top": 3.66,
-     "base": [0.198, "#494a43"],
-     "frame_color": "#343c36",
-     "transom_height": 0.7,
-     "goods": "clothes"
+     "left": 30.29,
+     "right": 32.44,
+     "bottom": 0.089,
+     "top": 2.92,
+     "base": [0.145, "#343b3d"],
+     "frame_color": "#252b2e",
+     "door": [31.44, 32.34, 0.1, "g"],
+     "goods": "bank"
     }
    ],
    "features": [
@@ -335,6 +335,10 @@
      "stands_out": 0.1,
      "thickness": 0.08
     },
+    {"type": "patch", "left": 30.29, "right": 32.49, "bottom": 3.57, "top": 4.82, "color": "#535e64", "material": 10},
+    {"type": "patch", "left": 30.29, "right": 32.49, "bottom": 2.92, "top": 3.57, "color": "#1255a0", "material": 10},
+    {"type": "panel", "left": 31.54, "right": 32.39, "bottom": 3.87, "top": 4.72, "color": "#1583bd"},
+    {"type": "wall_lamp", "at": 33.24, "height": 3.22, "color": "#bdc1bd"},
     {"type": "cornice", "left": 0, "right": 34.29, "at": 53.69, "style": "sm", "size": 0.5, "color": "#938a7f"}
    ],
    "wall_ends": {"left": 0, "right": 33.993, "joins_left": 0, "joins_right": 1},
@@ -455,6 +459,7 @@
    "wall": {"material": "brick", "color": "#754537"},
    "trim_color": "#ded8ca",
    "window_frame_color": "#34383a",
+   "ground_floor": {"up_to": 3.7, "material": "brick", "color": "#b77d60"},
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
    "windows": [],
    "bays": [],
@@ -527,46 +532,38 @@
     },
     {
      "type": "shop",
-     "left": 30.12,
-     "right": 30.9,
-     "bottom": 0.225,
-     "top": 4.05,
-     "base": [0.455, "#5a554e"],
-     "frame_color": "#353638",
-     "goods": "bank"
-    },
-    {
-     "type": "shop",
-     "left": 33.0,
-     "right": 36.8,
-     "bottom": 0.238,
-     "top": 4.05,
-     "base": [0.448, "#5a554e"],
-     "frame_color": "#25282a",
-     "door": [34.2, 35.9, 0.4, "g"],
-     "transom_height": 1.5,
-     "goods": "bank"
-    },
-    {
-     "type": "shop",
-     "left": 37.6,
-     "right": 41.5,
-     "bottom": 0.247,
-     "top": 4.05,
-     "base": [0.458, "#5a554e"],
-     "frame_color": "#35383a",
-     "transom_height": 1.4,
-     "goods": "bank"
-    },
-    {
-     "type": "shop",
-     "left": 42.3,
-     "right": 45.9,
-     "bottom": 0.256,
+     "left": 31.68,
+     "right": 35.58,
+     "bottom": 0.218,
      "top": 3.7,
-     "base": [0.453, "#5a554e"],
-     "frame_color": "#555652",
-     "goods": "office"
+     "base": [0.158, "#44413e"],
+     "frame_color": "#292727",
+     "door": [33.18, 34.38, 0.3, "g"],
+     "transom_height": 0.6,
+     "goods": "dine"
+    },
+    {
+     "type": "shop",
+     "left": 36.38,
+     "right": 40.38,
+     "bottom": 0.217,
+     "top": 3.7,
+     "base": [0.157, "#44413e"],
+     "frame_color": "#292727",
+     "transom_height": 0.6,
+     "goods": "dine"
+    },
+    {
+     "type": "shop",
+     "left": 41.08,
+     "right": 45.08,
+     "bottom": 0.093,
+     "top": 3.7,
+     "base": [0.235, "#44413e"],
+     "frame_color": "#292727",
+     "door": [43.18, 44.38, 0.3, "g"],
+     "transom_height": 0.6,
+     "goods": "dine"
     }
    ],
    "features": [
@@ -603,7 +600,21 @@
      "stands_out": 0.1,
      "thickness": 0.08
     },
-    {"type": "pilaster", "left": 41.5, "right": 42.3, "bottom": 0.113, "top": 4.25, "color": "#ded3c0"}
+    {"type": "pilaster", "left": 35.58, "right": 36.38, "bottom": 0.6, "top": 4.25, "color": "#b77d60"},
+    {"type": "pilaster", "left": 40.38, "right": 41.08, "bottom": 0.6, "top": 4.25, "color": "#b77d60"},
+    {"type": "pilaster", "left": 45.08, "right": 46.88, "bottom": 0.6, "top": 4.25, "color": "#b77d60"},
+    {"type": "wall_lamp", "at": 35.93, "height": 3.5, "color": "#69615b"},
+    {"type": "wall_lamp", "at": 40.73, "height": 3.5, "color": "#69615b"},
+    {"type": "wall_lamp", "at": 46.08, "height": 3.5, "color": "#69615b"},
+    {
+     "type": "blade_sign",
+     "at": 41.58,
+     "bottom": 2.2,
+     "top": 2.9,
+     "width": 0.7,
+     "color": "#253451",
+     "lines": [["LEE'S", 0.5, 0.5, 0.363, "#eeeeea", 1]]
+    }
    ]
   }
  ]

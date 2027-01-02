@@ -51,6 +51,7 @@
    "wall": {"material": "brick", "color": "#d8cfb5"},
    "trim_color": "#b9ad91",
    "window_frame_color": "#343631",
+   "ground_floor": {"up_to": 4.05, "material": "paint", "color": "#b0a38e"},
    "window_style": {"frame": 1, "kind": "dh", "recess": 0.13},
    "windows": [
     {"left": 1.0, "right": 1.85, "bottom": 4.49, "top": 7.19, "across": 1, "arched": 1},
@@ -84,14 +85,9 @@
     {"left": 24.05, "right": 25.65, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
     {"left": 25.85, "right": 27.45, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
     {"left": 27.65, "right": 29.25, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
-    {"left": 31.0, "right": 31.85, "bottom": 4.49, "top": 7.19, "across": 1, "arched": 1},
-    {"left": 32.8, "right": 33.65, "bottom": 4.49, "top": 7.19, "across": 1, "arched": 1},
-    {"left": 34.65, "right": 35.5, "bottom": 4.49, "top": 7.19, "across": 1, "arched": 1},
-    {"left": 36.5, "right": 37.35, "bottom": 4.49, "top": 7.19, "across": 1, "arched": 1},
-    {"left": 30.45, "right": 32.05, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
-    {"left": 32.25, "right": 33.85, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
-    {"left": 34.05, "right": 35.65, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1},
-    {"left": 35.85, "right": 37.45, "bottom": 0.54, "top": 3.69, "across": 2, "arched": 1}
+    {"left": 30.75, "right": 32.05, "bottom": 5.75, "top": 8.73, "across": 1, "arched": 1},
+    {"left": 35.05, "right": 36.25, "bottom": 5.75, "top": 8.73, "across": 1, "arched": 1},
+    {"left": 37.8, "right": 38.57, "bottom": 5.75, "top": 8.73, "across": 1, "arched": 1}
    ],
    "bays": [],
    "street_level": [
@@ -107,6 +103,40 @@
      "steps": 1,
      "door_color": "#8a3028",
      "door_kind": "gp"
+    },
+    {
+     "type": "shop",
+     "left": 30.12,
+     "right": 33.65,
+     "bottom": 0.048,
+     "top": 4.0,
+     "base": [0.154, "#343b36"],
+     "frame_color": "#242b28",
+     "transom_height": 0.65,
+     "goods": "film"
+    },
+    {
+     "type": "entry",
+     "left": 33.95,
+     "right": 35.95,
+     "bottom": 0.054,
+     "top": 3.75,
+     "arched": 0,
+     "recess": 0.55,
+     "trim_width": 0.16,
+     "door_color": "#39362e",
+     "door_kind": "g"
+    },
+    {
+     "type": "shop",
+     "left": 36.05,
+     "right": 38.53,
+     "bottom": 0.048,
+     "top": 3.65,
+     "base": [0.203, "#645e51"],
+     "frame_color": "#383a34",
+     "transom_height": 0.45,
+     "goods": "office"
     }
    ],
    "features": [
@@ -127,7 +157,51 @@
      "color": "#b9ae94"
     },
     {"type": "pilaster", "left": 13.25, "right": 13.5, "bottom": 4.14, "top": 7.99, "color": "#ded4ba"},
-    {"type": "cornice", "left": 0, "right": 38.65, "at": 8.96, "style": "sm", "size": 0.35, "color": "#d6cbb1"}
+    {"type": "cornice", "left": 0, "right": 38.65, "at": 8.96, "style": "sm", "size": 0.35, "color": "#d6cbb1"},
+    {
+     "type": "molding",
+     "at": 4.95,
+     "left": 30.0,
+     "right": 38.65,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#8e8875"
+    },
+    {"type": "pipe", "at": 33.75, "bottom": 0.0, "top": 8.5, "color": "#c9bca4"},
+    {
+     "type": "awning_traced",
+     "left": 30.03,
+     "right": 33.65,
+     "bottom": 3.55,
+     "top": 4.1,
+     "depth": 0.7,
+     "color": "#202a29",
+     "art": "traced:0",
+     "hanging_edge": 0
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 31.65,
+     "right": 32.65,
+     "bottom": 1.52,
+     "top": 1.68,
+     "color": "#e6ddc7",
+     "art": "traced:1",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 31.55,
+     "right": 32.75,
+     "bottom": 1.35,
+     "top": 1.51,
+     "color": "#e6ddc7",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    }
    ],
    "wall_ends": {"left": 0.21, "right": 38.653, "joins_left": 1, "joins_right": 0}
   },

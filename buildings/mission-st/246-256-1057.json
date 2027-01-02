@@ -29,7 +29,8 @@
     {"left": 13.6, "right": 17.5, "bottom": 8.9, "top": 10.82, "across": 2},
     {"left": 18.8, "right": 23.0, "bottom": 8.9, "top": 10.82, "across": 2},
     {"left": 24.8, "right": 28.4, "bottom": 8.9, "top": 10.82, "across": 2},
-    {"left": 34.3, "right": 37.4, "bottom": 8.9, "top": 10.82, "across": 2}
+    {"left": 30.1, "right": 33.65, "bottom": 7.5, "top": 9.3, "across": 2},
+    {"left": 34.85, "right": 37.96, "bottom": 7.5, "top": 9.3, "across": 2}
    ],
    "bays": [],
    "street_level": [
@@ -104,24 +105,23 @@
     {
      "type": "shop",
      "left": 30.12,
-     "right": 31.9,
-     "bottom": 0.052,
-     "top": 7.8,
-     "base": [0.196, "#77776e"],
-     "frame_color": "#514f46",
-     "transom_height": 4.2,
+     "right": 33.65,
+     "bottom": 0.099,
+     "top": 7.4,
+     "base": [0.195, "#454742"],
+     "frame_color": "#383b38",
+     "transom_height": 4.9,
      "goods": "office"
     },
     {
      "type": "shop",
-     "left": 34.3,
-     "right": 37.4,
-     "bottom": 0.115,
-     "top": 7.8,
-     "base": [0.148, "#77776e"],
-     "frame_color": "#514f46",
-     "door": [34.7, 36.3, 0.3, "g"],
-     "transom_height": 4.2,
+     "left": 34.85,
+     "right": 37.92,
+     "bottom": 0.105,
+     "top": 7.4,
+     "base": [0.221, "#454742"],
+     "frame_color": "#383b38",
+     "transom_height": 4.9,
      "goods": "office"
     }
    ],
@@ -149,7 +149,15 @@
      "color": "#d0cbbd"
     },
     {"type": "cornice", "left": 0, "right": 38.04, "at": 11.05, "style": "cap", "size": 1},
-    {"type": "pilaster", "left": 31.9, "right": 34.3, "bottom": -0.028, "top": 10.95, "color": "#d4d1c9"}
+    {"type": "pilaster", "left": 33.65, "right": 34.85, "bottom": 0.004, "top": 10.95, "color": "#d9d6cd"},
+    {
+     "type": "molding",
+     "at": 9.35,
+     "left": 30.0,
+     "right": 38.0,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#c4bfb4"
+    }
    ],
    "wall_ends": {"left": 0, "right": 37.742, "joins_left": 0, "joins_right": 1},
    "more": {"cut": 11.0}
@@ -439,7 +447,8 @@
     {"left": 21.2, "right": 23.5, "bottom": 7.88, "top": 8.8, "across": 2},
     {"left": 25.0, "right": 27.3, "bottom": 7.88, "top": 8.8, "across": 2},
     {"left": 28.8, "right": 31.1, "bottom": 7.88, "top": 8.8, "across": 2},
-    {"left": 32.2, "right": 34.5, "bottom": 7.88, "top": 8.8, "across": 2}
+    {"left": 32.95, "right": 35.65, "bottom": 7.93, "top": 8.8, "across": 2},
+    {"left": 36.65, "right": 38.17, "bottom": 7.93, "top": 8.8, "across": 1}
    ],
    "bays": [],
    "street_level": [],
@@ -481,9 +490,28 @@
      "text": "",
      "options": {"c": "#7c6d53"}
     },
-    {"type": "patch", "left": 32.2, "right": 34.5, "bottom": 5.23, "top": 7.88, "color": "#a7a39c", "material": 5},
-    {"type": "pilaster", "left": 30.7, "right": 32.2, "bottom": 5.13, "top": 8.93, "color": "#ded9cd"},
-    {"type": "pilaster", "left": 34.5, "right": 36.0, "bottom": 5.13, "top": 8.93, "color": "#ded9cd"}
+    {"type": "patch", "left": 36.65, "right": 38.2, "bottom": 5.33, "top": 7.88, "color": "#a49d92", "material": 2},
+    {"type": "patch", "left": 32.95, "right": 35.65, "bottom": 5.33, "top": 7.88, "color": "#a49d92", "material": 2},
+    {"type": "patch", "left": 30.0, "right": 32.05, "bottom": 5.33, "top": 7.88, "color": "#a49d92", "material": 2},
+    {
+     "type": "molding",
+     "at": 4.48,
+     "left": 30.0,
+     "right": 38.2,
+     "profile": [[0, 0], [0.05, 0.022], [0.07, 0.09], [0.12, 0.119], [0.14, 0.171], [0, 0.18]],
+     "color": "#bdb5a6"
+    },
+    {
+     "type": "molding",
+     "at": 5.21,
+     "left": 30.0,
+     "right": 38.2,
+     "profile": [[0, 0], [0.05, 0.018], [0.07, 0.075], [0.12, 0.099], [0.14, 0.142], [0, 0.15]],
+     "color": "#a09a8f"
+    },
+    {"type": "pilaster", "left": 32.05, "right": 32.95, "bottom": 5.28, "top": 8.93, "color": "#ded5c5"},
+    {"type": "pilaster", "left": 35.65, "right": 36.65, "bottom": 5.28, "top": 8.93, "color": "#ded5c5"},
+    {"type": "grooves", "left": 30.0, "right": 38.2, "bottom": 0.83, "top": 4.38, "spacing": 1.2, "kind": "hv"}
    ],
    "wall_ends": {"left": 0.299, "right": 38.255, "joins_left": 1, "joins_right": 0},
    "more": {"cut": 8.98}

@@ -134,10 +134,19 @@
     {"left": 22.9, "right": 23.7, "bottom": 4.52, "top": 5.92, "across": 1},
     {"left": 24.55, "right": 25.35, "bottom": 4.52, "top": 5.92, "across": 1},
     {"left": 26.45, "right": 27.2, "bottom": 4.52, "top": 5.92, "across": 1},
-    {"left": 31.15, "right": 31.9, "bottom": 10.12, "top": 11.97, "across": 1},
-    {"left": 34.45, "right": 35.2, "bottom": 10.12, "top": 11.97, "across": 1},
-    {"left": 37.1, "right": 37.85, "bottom": 10.12, "top": 11.97, "across": 1},
-    {"left": 37.15, "right": 37.95, "bottom": 7.17, "top": 8.52, "across": 1},
+    {"left": 30.63, "right": 31.48, "bottom": 4.38, "top": 5.68, "across": 1},
+    {"left": 34.08, "right": 34.93, "bottom": 4.38, "top": 5.68, "across": 1},
+    {"left": 37.48, "right": 38.33, "bottom": 4.38, "top": 5.68, "across": 1},
+    {"left": 30.63, "right": 31.48, "bottom": 6.98, "top": 8.28, "across": 1},
+    {"left": 34.08, "right": 34.93, "bottom": 6.98, "top": 8.28, "across": 1},
+    {"left": 37.48, "right": 38.33, "bottom": 6.98, "top": 8.28, "across": 1},
+    {"left": 30.63, "right": 31.48, "bottom": 9.98, "top": 11.63, "across": 1},
+    {"left": 32.08, "right": 32.53, "bottom": 10.68, "top": 11.63, "across": 1},
+    {"left": 34.08, "right": 34.93, "bottom": 9.98, "top": 11.63, "across": 1},
+    {"left": 37.48, "right": 38.33, "bottom": 9.98, "top": 11.63, "across": 1},
+    {"left": 30.63, "right": 31.48, "bottom": 13.08, "top": 13.52, "across": 1},
+    {"left": 34.08, "right": 34.93, "bottom": 13.08, "top": 13.52, "across": 1},
+    {"left": 37.48, "right": 38.33, "bottom": 13.08, "top": 13.52, "across": 1},
     {"left": 2.21, "right": 4.2, "bottom": 14.4, "top": 16.43, "across": 2},
     {"left": 6.82, "right": 8.81, "bottom": 14.4, "top": 16.43, "across": 2},
     {"left": 11.43, "right": 13.42, "bottom": 14.4, "top": 16.43, "across": 2},
@@ -236,7 +245,10 @@
     {"left": 34.49, "right": 36.47, "bottom": 52.21, "top": 54.24, "across": 2}
    ],
    "bays": [],
-   "street_level": [{"type": "door", "left": 10.4, "right": 11.95, "bottom": 6.25, "top": 8.52, "kind": "p", "color": "#655346"}],
+   "street_level": [
+    {"type": "door", "left": 10.4, "right": 11.95, "bottom": 6.25, "top": 8.52, "kind": "p", "color": "#655346"},
+    {"type": "door", "left": 35.88, "right": 37.03, "bottom": 1.88, "top": 2.83, "kind": "p", "color": "#a45f32"}
+   ],
    "features": [
     {"type": "corner_blocks", "at": 0, "direction": 1, "bottom": 8.92, "top": 13.4, "color": "#dad3c8"},
     {
@@ -270,6 +282,15 @@
       ["E", 0.5, 0.95, 0.08, "#f1f9f9", 0]
      ]
     },
+    {
+     "type": "molding",
+     "at": 8.73,
+     "left": 30.23,
+     "right": 38.68,
+     "profile": [[0, 0], [0.05, 0.066], [0.07, 0.275], [0.12, 0.363], [0.14, 0.522], [0, 0.55]],
+     "color": "#d1cbb9"
+    },
+    {"type": "corner_blocks", "at": 38.68, "direction": -1, "bottom": 8.88, "top": 13.4, "color": "#c5b8a6"},
     {
      "type": "molding",
      "at": 13.72,
@@ -400,7 +421,6 @@
     {"left": 12.95, "right": 14.2, "bottom": 2.3, "top": 4.05, "across": 1},
     {"left": 18.35, "right": 19.65, "bottom": 2.3, "top": 4.05, "across": 1},
     {"left": 23.85, "right": 25.1, "bottom": 2.3, "top": 4.05, "across": 1},
-    {"left": 31.95, "right": 33.2, "bottom": 2.3, "top": 4.05, "across": 1},
     {"left": 2.21, "right": 4.2, "bottom": 5.79, "top": 7.82, "across": 2},
     {"left": 6.82, "right": 8.81, "bottom": 5.79, "top": 7.82, "across": 2},
     {"left": 11.43, "right": 13.42, "bottom": 5.79, "top": 7.82, "across": 2},
@@ -512,6 +532,18 @@
      "steps": 3,
      "door_color": "#263a32",
      "door_kind": "g"
+    },
+    {
+     "type": "shop",
+     "left": 34.78,
+     "right": 37.08,
+     "bottom": 0.232,
+     "top": 3.25,
+     "base": [0.306, "#3e3932"],
+     "frame_color": "#282b24",
+     "door": [35.53, 36.63, 0.55, "g"],
+     "transom_height": 0.4,
+     "goods": "dine"
     }
    ],
    "features": [
@@ -544,6 +576,19 @@
      "mount": "box",
      "thickness": 0.08
     },
+    {
+     "type": "awning_traced",
+     "left": 34.48,
+     "right": 37.13,
+     "bottom": 2.9,
+     "top": 3.9,
+     "depth": 1.1,
+     "color": "#193224",
+     "art": [],
+     "hanging_edge": 0
+    },
+    {"type": "corner_blocks", "at": 38.68, "direction": -1, "bottom": 0.15, "top": 4.79, "color": "#cbbba9"},
+    {"type": "panel", "left": 37.18, "right": 38.08, "bottom": 1.7, "top": 2.3, "color": "#e0d6bd"},
     {
      "type": "molding",
      "at": 5.11,

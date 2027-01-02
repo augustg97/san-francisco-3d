@@ -129,15 +129,16 @@
      "wall": ["#98765d", 9]
     },
     {
-     "left": 30.12,
-     "right": 32.4,
-     "bottom": 5.06,
-     "top": 14.96,
-     "depth": 0.7,
-     "slant": 0.55,
+     "left": 30.04,
+     "right": 32.73,
+     "bottom": 5.58,
+     "top": 15.63,
+     "depth": 0.55,
+     "slant": 0.45,
      "windows_across": 3,
-     "floors": [[5.56, 7.06], [7.46, 8.96], [9.56, 11.26], [12.06, 13.66]],
-     "wall": ["#98765d", 9]
+     "floors": [[5.98, 7.73], [9.63, 11.33], [13.03, 14.78]],
+     "reaches_roof": 1,
+     "wall": ["#40534d", 9]
     }
    ],
    "street_level": [
@@ -200,6 +201,17 @@
      "door": [27.0, 28.1, 0.4, "g"],
      "transom_height": 0.5,
      "goods": "dine"
+    },
+    {
+     "type": "shop",
+     "left": 30.12,
+     "right": 33.68,
+     "bottom": 1.023,
+     "top": 4.93,
+     "base": [0.464, "#302e2b"],
+     "frame_color": "#393b38",
+     "transom_height": 0.85,
+     "goods": "empty"
     }
    ],
    "features": [
@@ -264,6 +276,31 @@
      "art": "traced:6",
      "stands_out": 0.1,
      "thickness": 0.08
+    },
+    {"type": "pilaster", "left": 32.73, "right": 33.58, "bottom": 5.48, "top": 15.57, "color": "#a07d61"},
+    {
+     "type": "molding",
+     "at": 8.78,
+     "left": 32.73,
+     "right": 33.58,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#bda68b"
+    },
+    {
+     "type": "molding",
+     "at": 12.13,
+     "left": 32.73,
+     "right": 33.58,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#bda68b"
+    },
+    {
+     "type": "molding",
+     "at": 14.63,
+     "left": 32.73,
+     "right": 33.58,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#bda68b"
     }
    ],
    "wall_ends": {"left": 0.1, "right": 33.834, "joins_left": 1, "joins_right": 0}

@@ -200,6 +200,27 @@
      "base": [0.188, "#191b20"],
      "frame_color": "#171a20",
      "goods": "clothes"
+    },
+    {
+     "type": "shop",
+     "left": 30.55,
+     "right": 33.45,
+     "bottom": 1.174,
+     "top": 3.96,
+     "base": [0.283, "#202225"],
+     "frame_color": "#202225",
+     "goods": "film"
+    },
+    {
+     "type": "shop",
+     "left": 34.8,
+     "right": 41.8,
+     "bottom": 1.329,
+     "top": 6.68,
+     "base": [0.464, "#202225"],
+     "frame_color": "#202225",
+     "transom_height": 1.65,
+     "goods": "clothes"
     }
    ],
    "features": [
@@ -229,6 +250,47 @@
      "stands_out": 0.1,
      "thickness": 0.08
     },
+    {"type": "grooves", "left": 30.0, "right": 41.9, "bottom": 1.36, "top": 6.83, "spacing": 0.95, "kind": "hv"},
+    {
+     "type": "molding",
+     "at": 1.23,
+     "left": 30.0,
+     "right": 30.49,
+     "profile": [[0, 0], [0.05, 0.029], [0.07, 0.12], [0.12, 0.158], [0.14, 0.228], [0, 0.24]],
+     "color": "#242629"
+    },
+    {
+     "type": "molding",
+     "at": 1.23,
+     "left": 33.51,
+     "right": 41.9,
+     "profile": [[0, 0], [0.05, 0.029], [0.07, 0.12], [0.12, 0.158], [0.14, 0.228], [0, 0.24]],
+     "color": "#242629"
+    },
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 30.03,
+     "right": 33.05,
+     "bottom": 6.96,
+     "top": 7.33,
+     "color": "#e1dfd9",
+     "art": "traced:2",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 34.95,
+     "right": 41.8,
+     "bottom": 4.71,
+     "top": 5.31,
+     "color": "#1c1e20",
+     "art": "traced:3",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
     {"type": "cornice", "left": 0, "right": 41.92, "at": 52.39, "style": "sm", "size": 0.5, "color": "#9a9c9c"}
    ],
    "wall_ends": {"left": 0, "right": 41.823, "joins_left": 0, "joins_right": 1},
@@ -247,6 +309,7 @@
    "ground_floor": {"up_to": 5.38, "material": "stone", "color": "#e0e2e4"},
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.16},
    "windows": [
+    {"left": 34.55, "right": 40.55, "bottom": 3.74, "top": 5.2, "across": 4},
     {"left": 1.8, "right": 3.99, "bottom": 6.27, "top": 8.54, "across": 1},
     {"left": 5.79, "right": 7.99, "bottom": 6.27, "top": 8.54, "across": 1},
     {"left": 9.78, "right": 11.98, "bottom": 6.27, "top": 8.54, "across": 1},
@@ -425,23 +488,23 @@
     },
     {
      "type": "shop",
-     "left": 30.57,
-     "right": 31.79,
-     "bottom": 0.047,
-     "top": 5.13,
-     "base": [0.175, "#212123"],
-     "frame_color": "#252424",
+     "left": 30.3,
+     "right": 32.75,
+     "bottom": 0.544,
+     "top": 3.59,
+     "base": [0.51, "#201e1c"],
+     "frame_color": "#28231f",
      "goods": "clothes"
     },
     {
      "type": "shop",
      "left": 34.2,
-     "right": 40.47,
-     "bottom": 0.213,
-     "top": 5.13,
-     "base": [0.259, "#212123"],
-     "frame_color": "#252424",
-     "transom_height": 2.45,
+     "right": 40.85,
+     "bottom": 0.637,
+     "top": 3.26,
+     "base": [0.541, "#201d1b"],
+     "frame_color": "#241f1c",
+     "door": [36.6, 38.55, 0.45, "g"],
      "goods": "clothes"
     }
    ],
@@ -468,10 +531,26 @@
      "bottom": 5.03,
      "top": 5.7,
      "color": "#e0e2e4",
-     "art": "traced:2",
+     "art": "traced:4",
      "stands_out": 0.1,
      "thickness": 0.08
     },
+    {"type": "patch", "left": 34.2, "right": 40.85, "bottom": 3.24, "top": 3.74, "color": "#2e2622", "material": 10},
+    {
+     "type": "sign_traced",
+     "mount": "let",
+     "left": 37.1,
+     "right": 38.3,
+     "bottom": 3.31,
+     "top": 3.61,
+     "color": "#e6e6e3",
+     "art": "traced:5",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "ornament", "at": 36.95, "height": 3.48, "size": 0.31, "kind": "shield", "color": "#eee9dc"},
+    {"type": "grooves", "left": 32.75, "right": 34.2, "bottom": 1.04, "top": 5.28, "spacing": 0.65, "kind": "hv"},
+    {"type": "grooves", "left": 40.85, "right": 41.7, "bottom": 1.04, "top": 5.28, "spacing": 0.65, "kind": "hv"},
     {"type": "cornice", "left": 0, "right": 41.73, "at": 50.84, "style": "sm", "size": 0.5, "color": "#9a9c9c"}
    ],
    "wall_ends": {"left": 0.3, "right": 41.725, "joins_left": 1, "joins_right": 0},

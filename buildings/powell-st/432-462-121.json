@@ -112,7 +112,7 @@
     {"left": 23.55, "right": 24.95, "bottom": 5.69, "top": 8.38, "across": 2},
     {"left": 26.55, "right": 27.95, "bottom": 5.69, "top": 8.38, "across": 2},
     {"left": 29.1, "right": 30.5, "bottom": 5.69, "top": 8.38, "across": 2},
-    {"left": 32.5, "right": 33.8, "bottom": 5.69, "top": 8.38, "across": 2}
+    {"left": 32.7, "right": 34.45, "bottom": 6.08, "top": 8.38, "across": 2}
    ],
    "bays": [],
    "street_level": [
@@ -189,13 +189,25 @@
     {
      "type": "shop",
      "left": 30.12,
-     "right": 34.1,
-     "bottom": 0.045,
-     "top": 3.74,
-     "base": [0.426, "#4e4439"],
-     "frame_color": "#443e35",
+     "right": 32.05,
+     "bottom": 1.076,
+     "top": 4.38,
+     "base": [0.155, "#242725"],
+     "frame_color": "#212522",
      "transom_height": 0.55,
-     "goods": "empty"
+     "goods": "cafe"
+    },
+    {
+     "type": "shop",
+     "left": 32.5,
+     "right": 34.85,
+     "bottom": 1.162,
+     "top": 4.38,
+     "base": [0.151, "#242725"],
+     "frame_color": "#212522",
+     "door": [32.55, 33.55, 0.3, "g"],
+     "transom_height": 0.55,
+     "goods": "cafe"
     }
    ],
    "features": [
@@ -284,7 +296,51 @@
      "stands_out": 0.1,
      "thickness": 0.08
     },
-    {"type": "pilaster", "left": 34.1, "right": 34.85, "bottom": -0.032, "top": 5.09, "color": "#d7c3a6"}
+    {
+     "type": "molding",
+     "at": 5.98,
+     "left": 30.56,
+     "right": 34.97,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#e5d7c6"
+    },
+    {
+     "type": "molding",
+     "at": 4.48,
+     "left": 30.0,
+     "right": 34.97,
+     "profile": [[0, 0], [0.05, 0.016], [0.07, 0.065], [0.12, 0.086], [0.14, 0.123], [0, 0.13]],
+     "color": "#c6b19a"
+    },
+    {"type": "pilaster", "left": 32.05, "right": 32.5, "bottom": 1.03, "top": 4.58, "color": "#d8c7b2"},
+    {"type": "ornament", "at": 32.25, "height": 4.68, "size": 0.62, "kind": "keystone", "color": "#9c805a"},
+    {"type": "panel", "left": 30.0, "right": 31.85, "bottom": 8.33, "top": 8.51, "color": "#cbb497"},
+    {"type": "panel", "left": 32.7, "right": 34.45, "bottom": 8.33, "top": 8.51, "color": "#cbb497"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 30.03,
+     "right": 31.95,
+     "bottom": 3.83,
+     "top": 4.18,
+     "color": "#212522",
+     "art": "traced:5",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 32.05,
+     "right": 34.4,
+     "bottom": 3.83,
+     "top": 4.18,
+     "color": "#212522",
+     "art": "traced:6",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "wall_lamp", "at": 32.15, "height": 3.68, "color": "#f3e2b8"}
    ],
    "wall_ends": {"left": 0, "right": 34.673, "joins_left": 0, "joins_right": 1},
    "more": {"cut": 8.56}
@@ -312,10 +368,10 @@
     {"left": 20.6, "right": 22.3, "bottom": 8.1, "top": 9.84, "across": 1},
     {"left": 23.5, "right": 25.2, "bottom": 8.1, "top": 9.84, "across": 1},
     {"left": 26.4, "right": 28.1, "bottom": 8.1, "top": 9.84, "across": 1},
-    {"left": 31.0, "right": 32.0, "bottom": 8.1, "top": 9.84, "across": 1},
-    {"left": 33.2, "right": 34.9, "bottom": 8.1, "top": 9.84, "across": 1},
-    {"left": 36.1, "right": 37.8, "bottom": 8.1, "top": 9.84, "across": 1},
-    {"left": 39.0, "right": 40.7, "bottom": 8.1, "top": 9.84, "across": 1}
+    {"left": 30.08, "right": 30.85, "bottom": 8.25, "top": 9.84, "across": 1},
+    {"left": 33.95, "right": 35.7, "bottom": 8.25, "top": 9.84, "across": 2},
+    {"left": 36.85, "right": 38.6, "bottom": 8.25, "top": 9.84, "across": 2},
+    {"left": 39.75, "right": 41.5, "bottom": 8.25, "top": 9.84, "across": 2}
    ],
    "bays": [],
    "street_level": [
@@ -349,15 +405,49 @@
     },
     {
      "type": "shop",
-     "left": 31.168,
-     "right": 35.1,
-     "bottom": 2.408,
-     "top": 5.0,
-     "base": [0.773, "#665342"],
-     "frame_color": "#493c30",
-     "goods": "empty"
+     "left": 30.12,
+     "right": 32.35,
+     "bottom": 0.613,
+     "top": 5.85,
+     "base": [0.274, "#632e24"],
+     "frame_color": "#713329",
+     "transom_height": 1.15,
+     "goods": "plants"
     },
-    {"type": "shop", "left": 35.5, "right": 40.1, "bottom": 2.074, "top": 5.0, "base": [0.747, "#665342"], "frame_color": "#493c30", "goods": "empty"}
+    {
+     "type": "shop",
+     "left": 33.35,
+     "right": 35.85,
+     "bottom": 0.391,
+     "top": 5.85,
+     "base": [0.281, "#632e24"],
+     "frame_color": "#713329",
+     "transom_height": 1.15,
+     "goods": "plants"
+    },
+    {
+     "type": "shop",
+     "left": 36.45,
+     "right": 38.95,
+     "bottom": 0.211,
+     "top": 5.85,
+     "base": [0.267, "#632e24"],
+     "frame_color": "#713329",
+     "transom_height": 1.15,
+     "goods": "plants"
+    },
+    {
+     "type": "shop",
+     "left": 39.5,
+     "right": 41.9,
+     "bottom": 0.043,
+     "top": 5.85,
+     "base": [0.275, "#632e24"],
+     "frame_color": "#713329",
+     "door": [39.65, 41.65, 0.1, "g"],
+     "transom_height": 1.15,
+     "goods": "plants"
+    }
    ],
    "features": [
     {
@@ -397,7 +487,34 @@
      "lines": [["BEACON GRAND", 0.5, 0.52, 0.62, "#d3b89a", 0]],
      "mount": "box",
      "thickness": 0.08
-    }
+    },
+    {"type": "grooves", "left": 30.0, "right": 42.0, "bottom": 5.9, "top": 7.4, "spacing": 0.7, "kind": "hv"},
+    {
+     "type": "molding",
+     "at": 7.45,
+     "left": 30.0,
+     "right": 42.0,
+     "profile": [[0, 0], [0.05, 0.019], [0.07, 0.08], [0.12, 0.106], [0.14, 0.152], [0, 0.16]],
+     "color": "#e6d2b2"
+    },
+    {"type": "pilaster", "left": 32.35, "right": 33.35, "bottom": 0.7, "top": 6.15, "color": "#d8be9b"},
+    {"type": "pilaster", "left": 35.85, "right": 36.45, "bottom": 0.7, "top": 6.15, "color": "#e0c7a4"},
+    {"type": "pilaster", "left": 38.95, "right": 39.5, "bottom": 0.7, "top": 6.15, "color": "#e0c7a4"},
+    {"type": "ornament", "at": 36.15, "height": 6.2, "size": 0.65, "kind": "keystone", "color": "#b39561"},
+    {"type": "ornament", "at": 39.22, "height": 6.2, "size": 0.65, "kind": "keystone", "color": "#b39561"},
+    {"type": "wall_lamp", "at": 32.85, "height": 3.45, "color": "#59452f"},
+    {"type": "wall_lamp", "at": 36.15, "height": 3.45, "color": "#59452f"},
+    {"type": "wall_lamp", "at": 39.22, "height": 3.45, "color": "#59452f"},
+    {"type": "wall_lamp", "at": 30.45, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 31.35, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 33.75, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 34.8, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 35.65, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 36.9, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 38.0, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 38.8, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 39.8, "height": 5.95, "color": "#45382c"},
+    {"type": "wall_lamp", "at": 41.05, "height": 5.95, "color": "#45382c"}
    ],
    "wall_ends": {"left": 0.898, "right": 42.022, "joins_left": 1, "joins_right": 0},
    "more": {"cut": 10.02}

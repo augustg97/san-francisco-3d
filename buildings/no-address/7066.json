@@ -32,7 +32,24 @@
    "trim_color": "#792127",
    "window_frame_color": "#3c3533",
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
-   "windows": [],
+   "windows": [
+    {"left": 30.4, "right": 33.6, "bottom": 6.2, "top": 7.8, "across": 3},
+    {"left": 33.9, "right": 37.1, "bottom": 6.2, "top": 7.8, "across": 3},
+    {"left": 37.4, "right": 40.6, "bottom": 6.2, "top": 7.8, "across": 3},
+    {"left": 40.9, "right": 43.2, "bottom": 6.2, "top": 7.8, "across": 2},
+    {"left": 44.5, "right": 47.3, "bottom": 2.9, "top": 8.3, "across": 2},
+    {"left": 47.4, "right": 50.1, "bottom": 2.9, "top": 8.3, "across": 2},
+    {"left": 50.93, "right": 53.25, "bottom": 6.9, "top": 8.7, "across": 2},
+    {"left": 53.55, "right": 56.85, "bottom": 6.9, "top": 8.7, "across": 3},
+    {"left": 57.15, "right": 59.85, "bottom": 6.9, "top": 8.7, "across": 3},
+    {"left": 59.95, "right": 63.25, "bottom": 2.6, "top": 9.4, "across": 2},
+    {"left": 63.35, "right": 66.75, "bottom": 2.7, "top": 9.4, "across": 2},
+    {"left": 71.79, "right": 73.21, "bottom": 8.1, "top": 9.9, "across": 2},
+    {"left": 73.61, "right": 76.91, "bottom": 8.1, "top": 9.9, "across": 3},
+    {"left": 77.31, "right": 80.61, "bottom": 8.1, "top": 9.9, "across": 3},
+    {"left": 81.01, "right": 84.31, "bottom": 8.1, "top": 9.9, "across": 3},
+    {"left": 84.71, "right": 88.01, "bottom": 8.1, "top": 9.9, "across": 3}
+   ],
    "bays": [],
    "street_level": [
     {
@@ -47,15 +64,93 @@
      "door_color": "#393332",
      "door_kind": "g"
     },
-    {"type": "garage", "left": 13.5, "right": 17.6, "bottom": 2.793, "top": 7.0, "color": "#414346", "kind": "roll"}
+    {"type": "garage", "left": 13.5, "right": 17.6, "bottom": 2.793, "top": 7.0, "color": "#414346", "kind": "roll"},
+    {
+     "type": "shop",
+     "left": 44.5,
+     "right": 47.3,
+     "bottom": 0.05,
+     "top": 2.9,
+     "base": [0.15, "#9a9d98"],
+     "frame_color": "#bfc2bf",
+     "door": [45.9, 47.27, 0.2, "g"],
+     "goods": "film"
+    },
+    {
+     "type": "shop",
+     "left": 59.95,
+     "right": 63.25,
+     "bottom": 0.05,
+     "top": 2.6,
+     "base": [0.2, "#a7aaa6"],
+     "frame_color": "#bfc3c0",
+     "door": [61.55, 63.15, 0.2, "g"],
+     "goods": "film"
+    },
+    {"type": "garage", "left": 68.65, "right": 71.58, "bottom": 1.1, "top": 3.4, "color": "#58646a", "kind": "roll"},
+    {"type": "garage", "left": 71.83, "right": 72.21, "bottom": 1.1, "top": 3.6, "color": "#576773", "kind": "roll"},
+    {"type": "garage", "left": 75.01, "right": 79.41, "bottom": 1.1, "top": 3.6, "color": "#576773", "kind": "roll"},
+    {"type": "garage", "left": 82.51, "right": 87.41, "bottom": 1.1, "top": 3.6, "color": "#576773", "kind": "roll"},
+    {"type": "door", "left": 90.81, "right": 92.44, "bottom": 0.05, "top": 4.3, "kind": "p", "color": "#343b3c"}
    ],
    "features": [
     {"type": "patch", "left": 6.0, "right": 7.0, "bottom": 8.2, "top": 9.1, "color": "#672329", "material": 10},
     {"type": "wall_lamp", "at": 3.8, "height": 9.2, "color": "#292527"},
     {"type": "cornice", "left": 0, "right": 92.56, "at": 10.83, "style": "cap", "size": 0.3, "color": "#81242a"},
-    {"type": "patch", "left": 36.0, "right": 37.0, "bottom": 8.2, "top": 9.1, "color": "#672329", "material": 10},
-    {"type": "patch", "left": 56.85, "right": 57.85, "bottom": 8.2, "top": 9.1, "color": "#672329", "material": 10},
-    {"type": "patch", "left": 77.71, "right": 78.71, "bottom": 8.2, "top": 9.1, "color": "#672329", "material": 10}
+    {"type": "patch", "left": 30.0, "right": 50.85, "bottom": 7.9, "top": 9.5, "color": "#363b3e", "material": 10},
+    {"type": "panel", "left": 34.7, "right": 39.0, "bottom": 1.8, "top": 2.9, "color": "#ad2633"},
+    {"type": "pipe", "at": 47.4, "bottom": 1.0, "top": 8.3, "color": "#bbbcb5"},
+    {"type": "pipe", "at": 50.1, "bottom": 1.0, "top": 8.3, "color": "#bbbcb5"},
+    {"type": "patch", "left": 50.85, "right": 71.7, "bottom": 8.8, "top": 10.3, "color": "#363b3e", "material": 10},
+    {
+     "type": "molding",
+     "at": 3.4,
+     "left": 68.65,
+     "right": 71.7,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#747c7b"
+    },
+    {"type": "pipe", "at": 66.75, "bottom": 0.6, "top": 9.4, "color": "#b9b8ad"},
+    {"type": "pipe", "at": 63.35, "bottom": 0.6, "top": 9.4, "color": "#b9b8ad"},
+    {"type": "panel", "left": 50.85, "right": 57.15, "bottom": 1.4, "top": 2.5, "color": "#ad2633"},
+    {
+     "type": "sign_traced",
+     "mount": "box",
+     "left": 62.05,
+     "right": 62.55,
+     "bottom": 2.7,
+     "top": 2.95,
+     "color": "#efeee9",
+     "art": "traced:0",
+     "stands_out": 0.1,
+     "thickness": 0.08
+    },
+    {"type": "patch", "left": 71.71, "right": 92.56, "bottom": 9.9, "top": 10.3, "color": "#353b3e", "material": 10},
+    {
+     "type": "molding",
+     "at": 3.6,
+     "left": 71.71,
+     "right": 72.21,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#747d81"
+    },
+    {
+     "type": "molding",
+     "at": 3.6,
+     "left": 75.01,
+     "right": 79.41,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#747d81"
+    },
+    {
+     "type": "molding",
+     "at": 3.6,
+     "left": 82.51,
+     "right": 87.41,
+     "profile": [[0, 0], [0.05, 0.03], [0.07, 0.125], [0.12, 0.165], [0.14, 0.237], [0, 0.25]],
+     "color": "#747d81"
+    },
+    {"type": "wall_lamp", "at": 89.41, "height": 5.2, "color": "#ada99b"}
    ]
   }
  ]
