@@ -38,13 +38,25 @@ int main(int n, char **v) {
   double sp = 0;
   long ns = 0, slow = 0;
   int steps = int(min_ * 60 * 20);
-  double jump = 0;
+  double jump = 0, wjm = 0;
+  long wj = 0, di = 0, du = 0;
+  std::vector<SFWalker> wo = t.Walkers();
   std::vector<SFCar> old = t.Cars();
   std::map<std::string, int> why;
   double cpu = 0;
   for (int i = 0; i < steps; ++i) {
     auto a0 = std::chrono::steady_clock::now();
     t.Step(.05f);
+    for (size_t w = 0; w < t.Walkers().size(); ++w) {
+      const SFWalker &b = t.Walkers()[w];
+      if (b.active && wo[w].active) {
+        double d = hypot(b.x - wo[w].x, b.y - wo[w].y);
+        if (d > .16) ++wj;
+        wjm = std::max(wjm, d);
+      }
+      if (b.active != wo[w].active && i) (b.active ? du : di)++;
+    }
+    wo = t.Walkers();
     cpu += std::chrono::duration<double>(std::chrono::steady_clock::now() - a0).count();
     auto &C = t.Cars();
     for (size_t a = 0; a < C.size(); ++a)
@@ -101,6 +113,12 @@ int main(int n, char **v) {
     old = C;
   }
   int a = 0;
+  {
+    int q[8] = {}, inside = 0;
+    for (auto &w : t.Walkers()) w.active ? ++q[w.act] : ++inside;
+    printf("people: %d walk or wait, phone %d, talk %d, window %d, bus stop %d, sit %d, at a door %d, inside or on a bus %d; jumps %ld, largest %.2f m; got on %ld, off %ld, in %ld, out %ld\n", q[0], q[1], q[2],
+           q[3], q[4], q[5], q[6], inside, wj, wjm, t.stats.gotOn, t.stats.gotOff, di, du);
+  }
   for (auto &c : t.Cars()) a += c.active;
   printf("%.0f min, %d cars, %d people: %d on the road, mean speed %.1f m/s, standing %.0f%%, car crashes %zu, people hit %zu, stuck and moved %ld, "
          "came %ld left %ld, red run %ld, largest jump %.2f m, %.3f ms a step\n",

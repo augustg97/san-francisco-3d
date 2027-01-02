@@ -17,7 +17,8 @@ struct SFCar {
 struct SFWalker {
   float x = 0, y = 0, z = 0, yaw = 0, speed = 0;
   int person = 0;
-  bool active = false;
+  bool active = false; /*false also while inside a shop or a bus*/
+  int act = 0;         /*0 walks or waits 1 phone 2 talks 3 looks into a window 4 waits for the bus 5 sits 6 goes through a door*/
 };
 
 class SFTraffic {
@@ -45,7 +46,7 @@ public:
   const std::string &Error() const { return err; }
   // for tests
   struct Stats {
-    long entered = 0, left = 0, rescued = 0, redRun = 0, stopRun = 0;
+    long entered = 0, left = 0, rescued = 0, redRun = 0, stopRun = 0, gotOn = 0, gotOff = 0;
     double dist = 0, time = 0;
   } stats;
   std::vector<std::string> log; // where vehicles had to be taken out
@@ -152,6 +153,15 @@ private:
     float x = 0, y = 0, yaw = 0;
     bool road = false, wait = false;
     float waited = 0;
+    // an errand away from the sidewalk's line: 1 on the way there 2 there 3 on the way back 4 to the bus door 5 on the bus
+    int spot = -1, ph = 0, slot = 0, bus = -1, act = 0;
+    float tx = 0, ty = 0, tz = 0, z = 0, stay = 0, went = 0;
+    bool hid = false, off = false;
+  };
+  struct Spot {
+    char k = 'd'; /*d door w window b bus s seat*/
+    int walk = -1, cap = 99, lane = -1, n = 0;
+    float at = 0, x = 0, y = 0, z = 0, yaw = 0, q = 0, s = 0;
   };
   struct Route {
     std::string name;
@@ -163,6 +173,8 @@ private:
   std::vector<Walk> W;
   std::vector<Route> RT;
   std::vector<int> idP, idW, idS;
+  std::vector<Spot> SP;
+  std::vector<std::vector<int>> spW; /*the spots of each sidewalk*/
   struct Junc {
     char type;
     std::vector<int> turns, lanes;
@@ -197,6 +209,13 @@ private:
   int sigState(const Path &lane) const;
   int walkNow(int walk, float *left) const;
   int firstCross = 0;
+  void begin(int i, int spot, bool there);
+  bool errand(int i, float dt); /*true while the walker is off the sidewalk's line*/
+  void mate(int i, float dt);
+  void riders();
+  void offW(int i);
+  void backW(int i);
+  bool busDoor(int car, int door, float &x, float &y) const;
   int choose(const Path &lane, const Car &c);
   bool spawn(int i, bool first);
   void plan(Car &c);

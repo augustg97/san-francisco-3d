@@ -484,6 +484,27 @@ bool SFTraffic::Load(const char *json, size_t n) {
       if (l >= 0) P[l].stops.push_back({float(x.num("at", 0)), x.str("kind") == "cable"});
     }
   for (auto &q : P) std::sort(q.stops.begin(), q.stops.end());
+  SP.clear();
+  spW.assign(W.size(), {});
+  if (auto a = j.get("spots"))
+    for (auto &x : a->a) {
+      Spot o;
+      std::string k = x.str("k");
+      o.k = k == "door" ? 'd' : k == "window" ? 'w' : k == "bus" ? 'b' : 's';
+      o.walk = look(idW, int(x.num("walk", -1)));
+      if (o.walk < 0) continue;
+      o.at = float(x.num("at", 0));
+      o.x = float(x.num("x", 0));
+      o.y = float(x.num("y", 0));
+      o.z = float(x.num("z", 0));
+      o.yaw = float(x.num("yaw", 0));
+      o.q = float(x.num("q", 0));
+      o.s = float(x.num("s", 0));
+      o.cap = int(x.num("cap", 99));
+      if (o.k == 'b') o.lane = look(idP, int(x.num("lane", -1)));
+      spW[o.walk].push_back(int(SP.size()));
+      SP.push_back(o);
+    }
   if (auto a = j.get("routes"))
     for (auto &x : a->a) {
       Route r_;
@@ -721,6 +742,30 @@ void SFTraffic::Start(int cars, int walkers, unsigned seed) {
   }
   M.resize(size_t(walkers));
   for (int i = 0; i < walkers; ++i) wspawn(i, true);
+  for (auto &o : SP) o.n = 0;
+  for (int i = 0; i < walkers && !SP.empty(); ++i)
+    if (M[i].on && M[i].lead < 0 && rnd() < .24f) {
+      float r = rnd();
+      char k = r < .5f ? 'd' : r < .72f ? 'b' : r < .88f ? 's' : 'w';
+      for (int t = 0; t < 400; ++t) {
+        int o = int(rnd() * SP.size());
+        if (SP[o].k != k || rnd() > SP[o].q) continue;
+        begin(i, o, true);
+        break;
+      }
+    }
+  for (int i = 0, b = 0; i < walkers && !SP.empty() && b < nb * 4; ++i) // and some ride
+    if (M[i].on && M[i].lead < 0 && !M[i].ph && i % 7 == 0) {
+      Man &m = M[i];
+      m.ph = 5;
+      m.bus = b++ % nb;
+      m.hid = m.off = true;
+      m.stay = rnd() * 60;
+      V3 a = on(W[m.w].p, W[m.w].d, m.s);
+      m.x = a.x;
+      m.y = a.y;
+      m.z = a.z;
+    }
   out.assign(C.size(), SFCar());
   wout.assign(M.size(), SFWalker());
   Step(0);
@@ -1227,9 +1272,286 @@ void SFTraffic::wspawn(int i, bool first) {
     m.latH = M[i - 1].latH < 0 ? M[i - 1].latH + .62f / std::max(.6f, W[m.w].w * .5f) : M[i - 1].latH - .62f / std::max(.6f, W[m.w].w * .5f);
   }
 }
+// ---------- errands: doors, windows, bus stops, benches
+void SFTraffic::offW(int i) {
+  Man &m = M[i];
+  if (m.off) return;
+  auto &u = onW[m.w];
+  u.erase(std::remove(u.begin(), u.end(), i), u.end());
+  m.off = true;
+}
+void SFTraffic::backW(int i) {
+  Man &m = M[i];
+  if (!m.off) return;
+  onW[m.w].push_back(i);
+  m.off = false;
+}
+void SFTraffic::begin(int i, int k, bool there) {
+  Man &m = M[i];
+  Spot &o = SP[k];
+  if (o.n >= o.cap) return;
+  if (there) {
+    m.w = o.walk;
+    m.s = o.at;
+    m.lat = m.latT = m.latH * W[m.w].w * .5f;
+    m.next = -1;
+    m.off = true; /*the lists are filled after this*/
+  } else
+    offW(i);
+  m.spot = k;
+  m.slot = o.n++;
+  m.ph = 1;
+  m.went = 0;
+  m.hold = 0;
+  m.road = m.wait = false;
+  float off = m.slot ? float((m.slot + 1) / 2) * (m.slot & 1 ? 1.f : -1.f) : 0;
+  off *= o.k == 's' ? .9f : .68f;
+  if (o.k == 's') off += .42f;
+  if (o.k == 'd') off = 0;
+  m.tx = o.x - std::sin(o.yaw) * off;
+  m.ty = o.y + std::cos(o.yaw) * off;
+  m.tz = o.z;
+  m.stay = o.k == 'd' ? 25 + rnd() * rnd() * 300 : o.k == 'w' ? 5 + rnd() * 14 : o.k == 'b' ? 90 + rnd() * 150 : 50 + rnd() * 160;
+  if (there) {
+    m.x = m.tx;
+    m.y = m.ty;
+    m.z = m.tz;
+    m.yaw = o.yaw;
+    m.v = 0;
+    m.ph = 2;
+    m.stay *= rnd();
+    m.hid = o.k == 'd';
+  }
+}
+bool SFTraffic::busDoor(int car, int door, float &x, float &y) const {
+  const Car &c = C[car];
+  if (!c.on || c.kind != 1 || size_t(car) >= out.size()) return false;
+  const SFCar &o = out[car];
+  float u = door ? -.6f : o.length / 2 - 1.3f, v = -1.75f, a = std::cos(o.yaw), b = std::sin(o.yaw);
+  x = o.x + a * u - b * v;
+  y = o.y + b * u + a * v;
+  return true;
+}
+// a bus that stands at its stop: those who wait get on, a few who ride get off
+void SFTraffic::riders() {
+  for (size_t k = 0; k < SP.size(); ++k) {
+    Spot &o = SP[k];
+    if (o.k != 'b' || o.lane < 0) continue;
+    for (auto &z : occ[o.lane]) {
+      Car &c = C[z.car];
+      if (c.kind != 1 || c.path != o.lane || c.dwell < 4 || c.v > .1f || std::fabs(c.s - o.s) > 8) continue;
+      int n = 0;
+      for (size_t i = 0; i < M.size(); ++i) {
+        Man &m = M[i];
+        if (!m.on || m.lead >= 0) continue;
+        if (m.ph == 2 && m.spot == int(k)) {
+          m.ph = 4;
+          m.bus = z.car;
+          m.went = -.5f * float(n++);
+        } else if (m.ph == 5 && m.bus == z.car && m.stay < 0 && c.dwell > 5.5f && rnd() < .02f) { // gets off at the back door
+          float x, y;
+          if (!busDoor(z.car, 1, x, y)) continue;
+          ++stats.gotOff;
+          m.hid = false;
+          m.x = x;
+          m.y = y;
+          m.z = o.z;
+          m.yaw = out[z.car].yaw - 1.57f;
+          m.w = o.walk;
+          m.s = o.at;
+          m.dir = rnd() < .5f ? 1 : -1;
+          m.next = -1;
+          m.lat = m.latT = m.latH * W[m.w].w * .5f;
+          m.ph = 3;
+          m.went = 0;
+          m.bus = -1;
+        }
+      }
+    }
+  }
+}
+bool SFTraffic::errand(int i, float dt) {
+  Man &m = M[i];
+  if (!m.ph) return false;
+  Spot *o = m.spot >= 0 ? &SP[m.spot] : nullptr;
+  m.act = 0;
+  auto leave = [&]() {
+    if (o) --o->n;
+    o = nullptr;
+    m.spot = -1;
+    m.ph = 3;
+    m.went = 0;
+    m.hid = false;
+    if (rnd() < .35f) m.dir = -m.dir;
+    m.next = -1;
+  };
+  auto go = [&](float x, float y, float v0) { // turns toward the place, then walks; true once there
+    float dx = x - m.x, dy = y - m.y, d = hyp(dx, dy), f = 1;
+    m.went += dt;
+    if (d < .12f) return true;
+    float h = std::atan2(dy, dx), dh = wrap(h - m.yaw);
+    m.yaw = wrap(m.yaw + clampT(dh, -3.4f * dt, 3.4f * dt));
+    int cx = int((m.x - gx) / 4), cy = int((m.y - gy) / 4);
+    for (int a = -1; a < 2; ++a)
+      for (int b = -1; b < 2; ++b) {
+        int u = cx + a, v = cy + b;
+        if (u < 0 || v < 0 || u >= gnx || v >= gny) continue;
+        for (int q : grid[size_t(v * gnx + u)])
+          if (q != i && M[q].lead != i && M[q].v > .3f) {
+            float ex = M[q].x - m.x, ey = M[q].y - m.y, al = (ex * dx + ey * dy) / d, si = (ex * dy - ey * dx) / d;
+            if (al > 0 && al < 1.3f && std::fabs(si) < .5f) f = .35f;
+          }
+      }
+    float want = std::min(v0, .25f + d * 1.6f) * clampT(std::cos(dh) * 1.3f, .08f, 1.f) * (m.went > 14 ? 1.f : f);
+    m.v += clampT(want - m.v, -2.6f * dt, 1.4f * dt);
+    float st = std::min(d, m.v * dt);
+    m.x += dx / d * st;
+    m.y += dy / d * st;
+    m.z += (m.tz - m.z) * std::min(1.f, dt * 2);
+    return d - st < .12f;
+  };
+  auto face = [&](float h) {
+    m.v = 0;
+    m.yaw = wrap(m.yaw + clampT(wrap(h - m.yaw), -3.2f * dt, 3.2f * dt));
+  };
+  if (m.ph == 1) {
+    if (o->k == 'd' && hyp(m.tx - m.x, m.ty - m.y) < 1.1f) m.act = 6;
+    if (go(m.tx, m.ty, m.v0)) m.ph = 2;
+    if (m.went > 25) leave();
+  } else if (m.ph == 2) {
+    m.stay -= dt;
+    m.hid = o->k == 'd';
+    face(o->k == 'd' ? o->yaw + 3.14159f : o->yaw);
+    m.act = o->k == 'w' ? 3 : o->k == 'b' ? 4 : o->k == 's' ? (std::fabs(wrap(o->yaw - m.yaw)) < .3f ? 5 : 0) : 6;
+    if (o->k == 'b' && i % 3 == 0) m.act = 1;
+    if (m.stay < 0) leave();
+  } else if (m.ph == 3) {
+    const Walk &w = W[m.w];
+    V3 a = on(w.p, w.d, m.s - .5f), b = on(w.p, w.d, m.s + .5f), p = on(w.p, w.d, m.s);
+    float tx = b.x - a.x, ty = b.y - a.y, l = std::max(1e-3f, hyp(tx, ty));
+    m.tz = p.z;
+    if (go(p.x - ty / l * m.lat, p.y + tx / l * m.lat, m.v0) || m.went > 25) {
+      m.ph = 0;
+      backW(i);
+      return false;
+    }
+  } else if (m.ph == 4) {
+    float x, y;
+    if (m.went < 0) {
+      m.went += dt;
+      m.v = 0;
+    } else if (!busDoor(m.bus, 0, x, y) || C[m.bus].dwell <= .2f || C[m.bus].v > .3f) {
+      m.ph = o ? 2 : 3;
+      m.stay = std::max(m.stay, 30.f);
+      m.went = 0;
+      if (o) m.ph = 1; /*missed it: back to the stop*/
+    } else if (go(x, y, 1.5f)) {
+      if (o) --o->n;
+      m.spot = -1;
+      ++stats.gotOn;
+      m.ph = 5;
+      m.hid = true;
+      m.stay = 40 + rnd() * 90;
+      m.v = 0;
+    }
+  } else if (m.ph == 5) {
+    m.stay -= dt;
+    if (m.stay < -150 || !C[m.bus].on) { // rode out of the map: someone else comes along where nobody looks
+      for (int k = 0; k < 20; ++k) {
+        int w = int(rnd() * W.size());
+        if (W[w].cross || W[w].len < 8) continue;
+        V3 a = on(W[w].p, W[w].d, W[w].len / 2);
+        if (seen(a.x, a.y)) continue;
+        m.w = w;
+        m.s = W[w].len / 2;
+        m.lat = m.latT = m.latH * W[w].w * .5f;
+        m.x = m.y = 0;
+        m.next = -1;
+        m.ph = 0;
+        m.hid = false;
+        m.bus = -1;
+        backW(i);
+        return false;
+      }
+    }
+  }
+  return true;
+}
+void SFTraffic::mate(int i, float dt) { // the friend comes along and stands beside
+  Man &m = M[i];
+  Man &a = M[m.lead];
+  if (!m.off) offW(i);
+  m.w = a.w;
+  m.s = a.s;
+  m.dir = a.dir;
+  m.act = a.act == 1 ? 0 : a.act;
+  float sd = m.latH < a.latH ? -1.f : 1.f, in_ = a.hid || (a.act == 6) ? 0.f : 1.f;
+  float h = a.ph == 2 && a.spot >= 0 && !a.hid ? SP[a.spot].yaw : a.yaw, g = a.ph == 2 && a.act == 5 ? .85f : .62f;
+  float x = a.x - std::sin(h) * g * sd * in_, y = a.y + std::cos(h) * g * sd * in_, dx = x - m.x, dy = y - m.y, d = hyp(dx, dy);
+  if (m.hid) {
+    m.x = a.x;
+    m.y = a.y;
+    m.hid = a.hid;
+    d = 0;
+  }
+  float want = d > .1f ? std::min(1.7f, d * 1.8f) : 0;
+  m.v += clampT(want - m.v, -3.f * dt, 2.f * dt);
+  if (d > .02f) {
+    float st = std::min(d, m.v * dt);
+    m.x += dx / d * st;
+    m.y += dy / d * st;
+  }
+  m.z = a.z;
+  float to = d > .35f ? std::atan2(dy, dx) : a.ph == 2 && a.act != 5 && a.act != 3 ? std::atan2(a.y - m.y, a.x - m.x) : h;
+  m.yaw = wrap(m.yaw + clampT(wrap(to - m.yaw), -3.2f * dt, 3.2f * dt));
+  if (a.ph == 2 && a.act == 4 && d < .3f) m.act = 2;
+  if (d > .35f && m.act > 1) m.act = 0;
+  if (a.hid && d < .25f) m.hid = true;
+}
 void SFTraffic::walk(int i, float dt) {
   Man &m = M[i];
   if (!m.on) return;
+  {
+    bool has = m.lead >= 0 && M[m.lead].on && M[m.lead].lead < 0, busy = has && M[m.lead].ph;
+    if (has && !busy && m.off) { /*walks on beside the friend*/
+      m.w = M[m.lead].w;
+      m.hid = false;
+      backW(i);
+    }
+    if (dt > 0 && (busy || m.ph)) {
+      float ox = m.x, oy = m.y;
+      bool away = true;
+      if (busy) mate(i, dt);
+      else away = errand(i, dt);
+      if (away) {
+        SFWalker &o = wout[i];
+        o.x = m.x;
+        o.y = m.y;
+        o.z = m.z;
+        o.yaw = m.yaw;
+        o.speed = m.hid ? 0 : hyp(m.x - ox, m.y - oy) / dt;
+        o.person = m.person;
+        o.act = m.act;
+        o.active = !m.hid;
+        return;
+      }
+    }
+    if (dt == 0 && (busy || m.ph)) {
+      if (busy) {
+        m.off = true;
+        m.x = M[m.lead].x - std::sin(M[m.lead].yaw) * .62f;
+        m.y = M[m.lead].y + std::cos(M[m.lead].yaw) * .62f;
+        m.z = M[m.lead].z;
+        m.yaw = M[m.lead].yaw;
+        m.hid = M[m.lead].hid;
+      }
+      wout[i].active = false;
+      return;
+    }
+  }
+  float s0 = m.s;
+  int w0_ = m.w;
+  m.act = 0;
   if (m.lead >= 0 && M[m.lead].on && M[m.lead].lead < 0) { // side by side with a friend
     Man &a = M[m.lead];
     if (m.w != a.w) {
@@ -1244,6 +1566,7 @@ void SFTraffic::walk(int i, float dt) {
     m.road = a.road;
     m.wait = a.wait;
     m.next = a.next;
+    m.act = a.act == 2 ? 2 : 0;
     float off = (a.lat > 0 ? -1 : 1) * .62f;
     m.lat += (a.lat + off - m.lat) * std::min(1.f, dt * 1.5f);
   } else {
@@ -1378,6 +1701,18 @@ void SFTraffic::walk(int i, float dt) {
       }
     }
     m.road = w->cross && m.s > w->at0 - .1f && m.s < w->at1 + .1f;
+    bool two = size_t(i + 1) < M.size() && M[i + 1].lead == i;
+    if (m.hold > 0 && m.v < .1f) m.act = two ? 2 : 1;
+    if (!w->cross && m.w == w0_ && !m.wait && m.hold <= 0 && dt > 0)
+      for (int k : spW[m.w]) {
+        const Spot &o = SP[k];
+        if ((o.at - s0) * (o.at - m.s) > 0 || o.at == s0) continue;
+        float open = o.k == 'd' && o.q >= .5f ? (hour > 8 && hour < 21 ? 1.f : .15f) : 1.f;
+        if (rnd() < o.q * open * (o.k == 'd' ? .045f : o.k == 'w' ? .13f : o.k == 'b' ? .7f : .4f) && hyp(o.x - m.x, o.y - m.y) < 7) {
+          begin(i, k, false);
+          if (m.ph) break;
+        }
+      }
   }
   // where that is: the corner is cut round, so a walker turns in an arc
   const Walk &w = W[m.w];
@@ -1403,6 +1738,11 @@ void SFTraffic::walk(int i, float dt) {
   m.y += my;
   float h = m.v > .12f ? (hyp(m.x - ox, m.y - oy) > .2f * m.v * dt && dt > 0 ? std::atan2(m.y - oy, m.x - ox) : m.yaw) : m.yaw;
   if (m.wait && m.v < .2f) h = std::atan2(ty, tx) + (m.dir < 0 ? 3.14159f : 0);
+  if (m.act == 2) { // two who talk turn to each other
+    const Man &q = m.lead >= 0 ? M[m.lead] : M[i + 1];
+    h = std::atan2(q.y - m.y, q.x - m.x);
+  }
+  m.z = p.z;
   m.yaw = wrap(m.yaw + clampT(wrap(h - m.yaw), -3.2f * dt, 3.2f * dt));
   SFWalker &o = wout[i];
   o.x = m.x;
@@ -1412,6 +1752,7 @@ void SFTraffic::walk(int i, float dt) {
   o.yaw = m.yaw;
   o.speed = dt > 0 ? hyp(m.x - ox, m.y - oy) / dt : 0;
   o.person = m.person;
+  o.act = m.act;
   o.active = m.on;
 }
 
@@ -1454,13 +1795,13 @@ void SFTraffic::Step(float dt) {
     if (C[i].on) place((int)i);
   for (auto &g : grid) g.clear();
   for (size_t i = 0; i < M.size(); ++i)
-    if (M[i].on) {
+    if (M[i].on && !M[i].hid) {
       int a = int((M[i].x - gx) / 4), b = int((M[i].y - gy) / 4);
       if (a >= 0 && b >= 0 && a < gnx && b < gny) grid[size_t(b * gnx + a)].push_back((int)i);
     }
   if (onW.size() == W.size() && dt == 0)
     for (size_t i = 0; i < M.size(); ++i)
-      if (M[i].on) onW[M[i].w].push_back((int)i);
+      if (M[i].on && !M[i].off && !(M[i].lead >= 0 && M[M[i].lead].ph)) onW[M[i].w].push_back((int)i);
   for (size_t i = 0; i < C.size(); ++i) {
     Car &c = C[i];
     if (!c.on) {
@@ -1526,6 +1867,7 @@ void SFTraffic::Step(float dt) {
       o.right = c.side > 0;
     }
   }
+  if (dt > 0) riders();
   for (size_t i = 0; i < M.size(); ++i) walk((int)i, dt);
 }
 std::string SFTraffic::Why(int i) const {
