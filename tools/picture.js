@@ -1,7 +1,7 @@
 // takes pictures of building fronts in the real page, as someone across the street would see them.
 //   node tools/picture.js 625              front 625
 //   node tools/picture.js buildings/bush-st/1011-352.json     every street front of that building
-//   node tools/picture.js at=-923,236,-65,.1          from a free place: x, y, degrees from east, pitch
+//   node tools/picture.js at=-923,236,-65,.1          from a free place: x, y, degrees from east, pitch (more places after a ;)
 //   options: out=pictures  size=1280x800  away=14 (meters)  side=0 (meters along the wall)  site=site  night=1
 // needs: npm install playwright && npx playwright install chromium. Without a graphics card the first picture takes 2 to 4 minutes, each further one about half a minute.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
@@ -18,7 +18,7 @@ const srv = http.createServer((q, r) => { const p = path.join(root, path.normali
   await p.evaluate('App.real.hold=1;0'); await until('App.real.full===1'); await p.evaluate('App.real.bd.still=1;App.real.hold=0;0'); if (opt.night) await p.evaluate('App.setNight(true);0');
   console.log('page ready after', Math.round(process.uptime()), 's');
   const small = on => p.setViewportSize(on ? { width: 320, height: 200 } : { width: W, height: H }); // everything loads much faster behind a small picture
-  if (opt.at) { const [X, Y, hd, pt] = opt.at.split(',').map(Number); by.set('at', { at: [X, Y, hd, pt || 0], b: -1, a: [0, 0], e: [1, 0] }); want = ['at']; }
+  if (opt.at) want = opt.at.split(';').map((q, i) => { const [X, Y, hd, pt] = q.split(',').map(Number), k = i ? 'at' + (i + 1) : 'at'; by.set(k, { at: [X, Y, hd, pt || 0], b: -1, a: [0, 0], e: [1, 0] }); return k; });
   let tries = 0; for (const k of want) { await small(true); const f = by.get(k), dx = f.e[0] - f.a[0], dy = f.e[1] - f.a[1], L = Math.hypot(dx, dy), t = [dx / L, dy / L], n = [dy / L, -dx / L], away = +(opt.away || Math.min(16, Math.max(9, L * .7))), s = L / 2 + +(opt.side || 0), x = f.a[0] + t[0] * s + n[0] * away, y = f.a[1] + t[1] * s + n[1] * away;
     await p.evaluate(`App.stand(${x},${y},${Math.atan2(-n[1], -n[0])});0`); await p.waitForTimeout(900); await p.evaluate("C.pos=C.look=null;0"); if (f.at) await p.evaluate(`App.stand(${f.at[0]},${f.at[1]},${f.at[2] * Math.PI / 180});C.pitch=${f.at[3]};C.pos=C.look=null;0`); await p.waitForTimeout(f.at ? 900 : 0);
     await p.evaluate('App.real.hold=1;0'); for (let i = 0, ok = 0; i < 300 && ok < 3; i++, tries = i) { const q = await p.evaluate(`(()=>{const c=cam.position,w=App.real.fr.flow(c.x,-c.z,110,60,500);return !w&&App.real.fr.ready()})()`); ok = q ? ok + 1 : 0; if (process.env.DEBUG) console.log(i, Math.round(process.uptime()), q); await p.waitForTimeout(100); } await p.evaluate('App.real.hold=0;0');

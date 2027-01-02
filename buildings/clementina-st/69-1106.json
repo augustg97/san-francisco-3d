@@ -27,15 +27,21 @@
    "to": [920.1, -339.5],
    "set_back": -0.3,
    "sidewalk_level": 11.66,
-   "height": 11.0,
-   "wall": {"material": "stucco", "color": "#d9c7b7"},
-   "trim_color": "#e2d6c9",
-   "window_frame_color": "#d5cec0",
-   "ground_floor": {"up_to": 2.95, "material": "concrete", "color": "#998d80"},
-   "window_style": {"frame": 3, "kind": "sl", "recess": 0.13},
+   "height": 25.54,
+   "wall": {"material": "stone", "color": "#c3b8b1"},
+   "trim_color": "#ded8d3",
+   "window_frame_color": "#3c3d3b",
+   "ground_floor": {"up_to": 11.0, "material": "stucco", "color": "#d9c7b7"},
+   "window_style": {"frame": 0, "kind": "fx", "recess": 0.16},
    "windows": [
     {"left": 6.04, "right": 8.19, "bottom": 4.65, "top": 6.45, "across": 2},
-    {"left": 11.69, "right": 13.89, "bottom": 4.65, "top": 6.45, "across": 2}
+    {"left": 11.69, "right": 13.89, "bottom": 4.65, "top": 6.45, "across": 2},
+    {"left": 2.91, "right": 5.48, "bottom": 12.07, "top": 14.48, "across": 2},
+    {"left": 9.51, "right": 12.08, "bottom": 12.07, "top": 14.48, "across": 2},
+    {"left": 2.91, "right": 5.48, "bottom": 16.62, "top": 19.02, "across": 2},
+    {"left": 9.51, "right": 12.08, "bottom": 16.62, "top": 19.02, "across": 2},
+    {"left": 2.91, "right": 5.48, "bottom": 21.16, "top": 23.57, "across": 2},
+    {"left": 9.51, "right": 12.08, "bottom": 21.16, "top": 23.57, "across": 2}
    ],
    "bays": [
     {
@@ -95,7 +101,6 @@
     {"type": "canopy", "left": 11.29, "right": 14.84, "height": 2.95, "thickness": 0.12, "depth": 0.85, "color": "#c4c2b8"},
     {"type": "pilaster", "left": 13.89, "right": 14.49, "bottom": -0.007, "top": 2.95, "color": "#c0b4a7"},
     {"type": "grooves", "left": 4.34, "right": 14.99, "bottom": 3.0, "top": 6.5, "spacing": 1.05, "kind": "hv"},
-    {"type": "cornice", "left": 0, "right": 14.99, "at": 11.05, "style": "cap", "size": 1},
     {
      "type": "sign_traced",
      "mount": "let",
@@ -107,9 +112,10 @@
      "art": "traced:0",
      "stands_out": 0.1,
      "thickness": 0.08
-    }
+    },
+    {"type": "cornice", "left": 0, "right": 14.99, "at": 25.54, "style": "sm", "size": 0.5, "color": "#ded8d3"}
    ],
-   "more": {"cut": 11.0}
+   "more": {"up": 1}
   }
  ]
 }

@@ -62,6 +62,17 @@ for o in XR:
     if 'zone' in o: o['z']=Polygon(o['zone']).buffer(0)
     o['c']=o['z'].centroid if 'z' in o else shapely.Point(o['stop'][0]) if 'stop' in o else None
 def parts(g): return [q for q in getattr(g,'geoms',[g]) if q.geom_type=='Polygon' and q.area>.0015]
+# arrows and words in their standard shapes (st_sym.py) take the place of what was traced; of the rest only clean strokes stay
+import sys; sys.path.insert(0,'/home/user/sf/tools'); import st_sym
+MA=[st_sym.shape(q) for q in json.load(open('/home/user/sf/raw/st_marks.json'))]; ME=[g.convex_hull.buffer(.3) for g in MA]; MT=shapely.STRtree(ME); print('marks',len(MA))
+def ugly(s):
+    r=[Polygon(q).buffer(0) for q in s['r'] if len(q)>3]
+    if not r: return True
+    g=max(r,key=lambda q:q.area)
+    if any(ME[i].intersection(g).area>.45*g.area for i in MT.query(g)): return True
+    b=g.minimum_rotated_rectangle
+    if b.geom_type!='Polygon' or not b.area: return True
+    c=np.array(b.exterior.coords); w=sorted((np.hypot(*(c[1]-c[0])),np.hypot(*(c[2]-c[1])))); return not(g.area/b.area>.7 and w[0]<.42 and w[1]>1.1 and len(r)==1)
 for f in sorted(glob.glob(R+'*_paint.json')):
     i,j=map(int,re.findall(r'(\d+)_(\d+)_paint',f)[0]); x0,y0=X0+i*200,Y0+j*200; T=box(x0,y0,x0+200,y0+200); d=json.load(open(f)); G=[]
     ins=lambda g:x0<=g.centroid.x<x0+200 and y0<=g.centroid.y<y0+200
@@ -71,6 +82,7 @@ for f in sorted(glob.glob(R+'*_paint.json')):
         if ins(g): G.append((g,0,b['m']))
     cs=np.array([np.mean(s['r'][0],0) for s in d['sym'] if s['r']]).reshape(-1,2)
     for s in d['sym']:
+        if ugly(s): continue
         r=[Polygon(q).buffer(0) for q in s['r'] if len(q)>3]
         if not r: continue
         r.sort(key=lambda q:-q.area); g=r[0]
@@ -89,6 +101,8 @@ for f in sorted(glob.glob(R+'*_paint.json')):
                 c_=0
             if c==0 and l['v']<.14 and np.hypot(*np.diff(np.array(l['p']),axis=0).T).sum()<2.6: continue
             g=LineString(l['p']).buffer(.055,cap_style='flat',join_style='mitre',mitre_limit=2).intersection(T); G.append((g,c_,min(.5,l['v']*1.6)))
+    for q,e in zip(MA,ME):
+        if ins(q): G=[(g,c,m) for g,c,m in G if not(g.area<6 and e.intersection(g).area>.5*g.area)]; G.append((q,0,.3))
     # a lane dash that was read both as white and as yellow stays white
     wh=shapely.union_all([g for g,c,m in G if c==0 and g.area<6]).buffer(.3); G=[(g,c,m) for g,c,m in G if not(c==1 and g.area<1.2 and g.intersection(wh).area>.15*g.area)]
     # whole crosswalks and stop lines take the place of what was traced there
