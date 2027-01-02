@@ -71,6 +71,7 @@ if not TAG:
     tiles('walls', pick('B_', 'R_'), 24, hi=230, pre='wl')
     tiles('far', pick('B_', 'R_'), 150, lo=230, pre='fa')
 elif TAG == 'far': tiles('far', list(N), 250, pre='fa')
+elif TAG == 'bridge': tiles('bridge', list(N), 300, pre='br')
 elif TAG.endswith('_l'): tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG[:-2]}')
 elif TAG != 'life':
     tiles(f'{TAG}_ground', pick('E_'), 50, pre=f'gr_{TAG}'); tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG}'); tiles(f'{TAG}_street', pick('P_'), 50, pre=f'st_{TAG}'); tiles(f'{TAG}_walls', pick('B_', 'R_'), 50, pre=f'wl_{TAG}')
