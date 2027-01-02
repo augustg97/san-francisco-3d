@@ -14,6 +14,9 @@ float lnm(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec3 duskc(vec3 d){float h=max(d.y,0.),a=pow(dot(normalize(d.xz+vec2(1e-4,0.)),normalize(uSun.xz))*.5+.5,1.6),m=max(0.,dot(d,uSun));vec3 lo=mix(vec3(.46,.3,.33),vec3(1.35,.6,.22),a),mi=mix(vec3(.2,.22,.36),vec3(.56,.4,.36),a),to=vec3(.055,.1,.24);vec3 c=mix(lo,mi,smoothstep(0.,.2,h));c=mix(c,to,smoothstep(.1,.8,h));return c+vec3(1.,.48,.16)*(pow(m,8.)*.3+pow(m,60.)*.6);}
 vec3 envAt(vec3 d,float lod){vec2 e=vec2(atan(d.z,d.x)*.15915494+.62,asin(clamp(d.y,-1.,1.))*.31830989+.5);vec3 c=textureLod(uEnv,e,lod).rgb;c=c*c;c=c/max(vec3(.02),1.-c);c=mix(vec3(lnm(c)),c,.55);
  float dn=smoothstep(0.02,-.12,d.y);c=mix(c*1.5,vec3(.17,.175,.18),dn);if(uDusk>.01)c=mix(c,mix(duskc(d)*mix(.8,1.15,lnm(c)),vec3(.105,.085,.085),dn),uDusk);return c*mix(1.,.028,smoothstep(.25,1.,uNight));}
+// what a car mirrors in a street: the house walls up to the skyline that the open share of sky s implies, the sky above it
+vec3 streetEnv(vec3 R,vec3 w,float s,float lod){float h=sqrt(clamp(1.-s,0.,.96)),a=atan(R.z,R.x)*4.;float k=smoothstep(h-.1,h+.05,R.y+.05*(vn(vec2(a*1.7,w.x*.05+w.z*.05))-.5));
+ vec3 b=mix(vec3(.085,.082,.08),vec3(.235,.22,.2),vn(vec2(a*1.6+w.x*.08,w.z*.08+R.y*3.)))*(.7+.5*smoothstep(-.05,.5,R.y))*(.72+.56*vn(vec2(a*9.+w.x*.3,R.y*16.+w.z*.3)));b=mix(vec3(.11,.112,.118),b,smoothstep(-.12,.02,R.y))*mix(1.,.5,uDusk)*mix(1.,.05,uNight);return mix(b,envAt(R,lod),k);}
 vec3 skyc(vec3 d){float h=max(d.y,0.),m=max(0.,dot(d,uSun));vec3 c=mix(vec3(.5,.67,.86),vec3(.05,.155,.47),pow(smoothstep(0.,.75,h),.52));vec2 q=d.xz/(h+.3);float k=smoothstep(.42,.78,vn(q*1.7+3.)*.6+vn(q*4.1)*.4)*smoothstep(.02,.25,h);c=mix(c,vec3(1.),k*.5);c+=vec3(1.,.86,.66)*(pow(m,6.)*.14+pow(m,60.)*.5);
  if(uDusk>.01)c=mix(c,mix(duskc(d),vec3(1.1,.55,.42),k*.45),uDusk);
  vec3 n=mix(vec3(.088,.068,.056),vec3(.011,.013,.022),pow(smoothstep(0.,.62,h),.6));return mix(c,n,smoothstep(.25,1.,uNight));}
