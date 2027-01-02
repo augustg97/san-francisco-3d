@@ -53,7 +53,7 @@ for k, up in (('E_PAINT', .008), ('E_TRACK', .004)): # laid on the road, a hair 
 def tiles(fname, names, size, lo=0, hi=1e9, pre='t'):
     G = Glb(); C = {}
     for k in names:
-        r = S[k]; m = r[0][r[5]].mean(1); dist = np.hypot(m[:, 0], m[:, 2]); ok = (dist >= lo) & (dist < hi); cell = np.floor(m[:, [0, 2]] / size).astype(int); ids = cell[:, 0] * 1000 + cell[:, 1]
+        r = S[k]; m = r[0][r[5]].mean(1); dist = np.hypot(m[:, 0], m[:, 2]); ok = (dist >= lo) & (dist < hi); cell = np.floor(m[:, [0, 2]] / size).astype(int) if size else np.zeros((len(m), 2), int); ids = cell[:, 0] * 1000 + cell[:, 1]
         for q in np.unique(ids[ok]): C.setdefault(int(q), []).append((k, ok & (ids == q)))
     for q, L in sorted(C.items()):
         pr = []
@@ -72,6 +72,7 @@ if not TAG:
     tiles('far', pick('B_', 'R_'), 150, lo=230, pre='fa')
 elif TAG == 'far': tiles('far', list(N), 250, pre='fa')
 elif TAG == 'bridge': tiles('bridge', list(N), 300, pre='br')
+elif TAG.endswith('_p'): tiles(TAG, list(N), 0, pre=f'pl_{TAG[:-2]}') # one mesh for the square
 elif TAG.endswith('_l'): tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG[:-2]}')
 elif TAG != 'life':
     tiles(f'{TAG}_ground', pick('E_'), 50, pre=f'gr_{TAG}'); tiles(f'{TAG}_fronts', pick('F_', 'G_', 'EMIT', 'S_', 'L_'), 34, pre=f'fr_{TAG}'); tiles(f'{TAG}_street', pick('P_'), 50, pre=f'st_{TAG}'); tiles(f'{TAG}_walls', pick('B_', 'R_'), 50, pre=f'wl_{TAG}')

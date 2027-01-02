@@ -5,3 +5,4 @@ Building information in Unreal. The page itself is the panel: index.html?ui draw
 SFCity/ is a small Unreal plugin (C++) with one actor, SFCityUI, that shows the page over the walking mode: click a building or press F to search, Tab for the cursor, W A S D to walk on.
 layers.py writes the top view of building numbers and the colors of each layer; layers.hlsl is the body of the post-process material that tints buildings with them and marks the chosen one.
 species.py gives every placed tree its real species from the city's Street Tree List (street_trees.json).
+city.js also makes a stand-in for every square (names ending in _p): plain walls with painted windows, and roofs, about 8,000 triangles in one mesh. All 184 squares of the six neighborhoods: area=-1416,-1220,1784,1180, about a minute, 262 MB. Show a stand-in while its square is not loaded.
