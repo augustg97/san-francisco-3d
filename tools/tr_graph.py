@@ -1,9 +1,9 @@
 # the city's traffic as a graph: lanes, turns, signals, stop signs, sidewalks, crossings, bus routes -> raw/traffic/traffic.json
 # inputs: meta.json streets, curb edges, traced paint, parked cars (site/data), and from data.sf.gov (raw/traffic): signals, stops, signs, speed, lines, muni, mstops
-import json,pickle,math,collections,glob,re,sys,numpy as np,shapely
+import os,json,pickle,math,collections,glob,re,sys,numpy as np,shapely
 from shapely.geometry import LineString,Point,Polygon,box
 from scipy.spatial import cKDTree
-R='/home/user/sf/'; T=R+'raw/traffic/'; BX=(-1016,-430,640,900); BB=Polygon([(-1016,-430),(20,-430),(640,170),(640,900),(-1016,900)]); J=lambda f:json.load(open(f)); rd=lambda v,n=2:np.round(np.asarray(v,float),n).tolist()
+R='/home/user/sf/'; FULL=bool(os.environ.get('TR_FULL')); T=R+('raw/traffic_full/' if FULL else 'raw/traffic/'); BX=(-1016,-430,640,900) if not FULL else (-1385,-1035,1690,1170); BB=Polygon([(-1016,-430),(20,-430),(640,170),(640,900),(-1016,900)]) if not FULL else shapely.box(*BX); J=lambda f:json.load(open(f)); rd=lambda v,n=2:np.round(np.asarray(v,float),n).tolist()
 M=np.array(J(R+'raw/fit.json')); xy=lambda c:(np.c_[np.atleast_2d(c)[:,0]+122.407,np.atleast_2d(c)[:,1]-37.789,np.ones(len(np.atleast_2d(c)))]@M)[:,:2]
 meta=J(R+'site/data/meta.json'); ST=J(R+'site/data/street.json'); G=meta['grid']; Z=np.array(G['z'],float).reshape(G['ny'],G['nx'])/10
 def gz(p):
@@ -18,12 +18,19 @@ def off(p,o):   # parallel line, left +
     p=np.asarray(p,float); t=np.gradient(p,axis=0) if len(p)>2 else np.repeat(p[1:]-p[:1],2,0); t/=np.hypot(*t.T)[:,None]+1e-9; return p+np.c_[-t[:,1],t[:,0]]*np.reshape(o,(-1,1))
 RD=shapely.from_wkb(pickle.load(open(R+'raw/street.pkl','rb'))[0]).intersection(BB.buffer(90)); shapely.prepare(RD); ED=RD.boundary; shapely.prepare(ED)
 
+if FULL:   # inland of the Embarcadero, whose curbs are not good enough yet
+    _e=[LineString(np.array(t[3],float).reshape(-1,2)/10) for t in meta['streets'] if t[0]=='The Embarcadero']; BB=BB.difference(shapely.union_all(_e).buffer(24)); BB=max(getattr(BB,'geoms',[BB]),key=lambda q:q.area); BB=Polygon(BB.exterior); shapely.prepare(BB)
 # ---------- blocks
 S=[]
 for i,t in enumerate(meta['streets']):
     P=np.array(t[3],float).reshape(-1,2)/10
-    if t[7] or t[1]<4.4 or not LineString(P).intersects(BB): continue
+    if t[7] or t[1]<4.4 or FULL and t[0]=='The Embarcadero' or not LineString(P).intersects(BB): continue
     S.append(dict(i=i,n=t[0],w=t[1],rw=t[2],P=P,a=t[4],b=t[5],ow=t[6],tun='Tunl' in t[0]))
+_e=collections.defaultdict(list); [(_e[(s['n'],s['a'])].append(s),_e[(s['n'],s['b'])].append(s)) for s in S]
+def twice(s):   # drawn a second time as two shorter pieces
+    far=lambda q,n:q['b'] if q['a']==n else q['a']
+    return any(q is not s and h is not s and h is not q and far(q,s['a'])!=s['b'] and {h['a'],h['b']}=={far(q,s['a']),s['b']} and abs(ln(q['P'])+ln(h['P'])-ln(s['P']))<.04*ln(s['P']) and q['ow']*(1 if q['a']==s['a'] else -1)==s['ow']==h['ow']*(1 if h['b']==s['b'] else -1) for q in _e[(s['n'],s['a'])] for h in _e[(s['n'],s['b'])])
+_d=[s for s in S if twice(s)]; print('drawn twice',[(s['n'],s['i'],s['P'][0].round().tolist()) for s in _d]); S=[s for s in S if not any(s is q for q in _d)]
 sig0={x['n'] for x in ST['sig']}; pp={}
 for s in S: pp[s['a']]=s['P'][0]; pp[s['b']]=s['P'][-1]
 kk=list(pp); AL={}
@@ -120,8 +127,31 @@ def layout(l,r,pk,W,Y,ow):   # lane middles, left +: list of (offset, width, dir
                         E=np.r_[np.linspace(x0,c,n+1),np.linspace(c,x1,k+1)[1:]]; q=fit(E,pc+.05*(n+k)+.6*abs(n-k)+sum(3*max(0,2.6-w) for w in np.diff(E)))
                         if best is None or q<best[0]: best=(q,[((E[i]+E[i+1])/2,E[i+1]-E[i],1 if i<n else -1) for i in range(n+k)],a,b)
     return best
+_g=collections.defaultdict(list); [_g[s['n']].append(s) for s in S if s['ow']]; TWIN=[]
+def halves(c,P,ow,l,r,Y):   # two one-way lines drawn in one roadway (Market Street): each keeps to its own half
+    if not ow or not l or not r: return l,r
+    own={S[k]['i'] for k,_ in c}; o=[]; L=ln(P); g=LineString(P)
+    for f_ in(.25,.5,.75):
+        m=np.array(g.interpolate(f_*L).coords[0]); m2=np.array(g.interpolate(f_*L+1).coords[0]); t=m2-m; t/=np.hypot(*t); N=np.array([-t[1],t[0]])
+        for q in _g[S[c[0][0]]['n']]:
+            if q['i'] in own: continue
+            h=LineString(q['P']); z=h.project(Point(m)); 
+            if not 1<z<h.length-1: continue
+            v=np.array(h.interpolate(z+.5).coords[0])-np.array(h.interpolate(z-.5).coords[0]); e=np.array(h.interpolate(z).coords[0])-m
+            if (v@t)*q['ow']*ow<-.9 and abs(e@N)<30: o.append(float(e@N))
+    if not o: return l,r
+    for k,d in c: S[k]['inner']=S[k]['ow']   # the side toward the other half: nobody walks along there
+    o=[v for v in o if abs(v)<16]
+    if not o: return l,r
+    off_=float(np.median(o)); 
+    if not -r-1.5<off_<l+1.5 and not(abs(off_)<2): return l,r   # a curb stands between them
+    if l+r>18.5: l,r=(l,16-l) if ow>0 and l<14 else (16-r,r) if ow<0 and r<14 else (l,r)   # the mouth of a side street counted in: measure from the far curb
+    m=(l-r)/2; y=[a for a,v in Y if abs(a-m)<1.8 and v>.2]; m=min(y,key=lambda a:abs(a-m)) if y else m; TWIN.append((S[c[0][0]]['n'],S[c[0][0]]['i'],ow,round(l,1),round(r,1),round(off_,1),[(round(a,1),round(v,1)) for a,v in Y],round(l+r,1),round(m,1)))
+    for k,d in c: S[k]['full']=max(l,r)
+    return (m-.1,r) if ow>0 else (l,-(m+.1))
 for c in CH:
-    P=np.vstack([(S[k]['P'] if d>0 else S[k]['P'][::-1]) for k,d in c]); P=P[np.r_[True,np.hypot(*np.diff(P,axis=0).T)>.01]]; s=S[c[0][0]]; ow=s['ow']*c[0][1]; l,r,pk,W,Y=sect(P)
+    P=np.vstack([(S[k]['P'] if d>0 else S[k]['P'][::-1]) for k,d in c]); P=P[np.r_[True,np.hypot(*np.diff(P,axis=0).T)>.01]]; s=S[c[0][0]]; ow=s['ow']*c[0][1]; l,r,pk,W,Y=sect(P); l,r=halves(c,P,ow,l,r,Y)
+    if s['n']=='The Embarcadero' and l and r: l,r=min(l,5.6),min(r,5.6)   # its median is missing from the curb map in places
     if s['tun'] or not l or not r or l+r<3 or l+r>27: l=r=s['w']/2*.55 if s['tun'] else min(s['w'],s['rw']*.6)/2 if s['w']<12 else s['w']/2
     l,r=min(l,11),min(r,11); q=layout(l,r,pk,W,Y,ow)
     if q is None: m=(l-r)/2; q=(9,[(m,l+r,ow)] if ow else [(m-.25*(l+r),(l+r)/2,1),(m+.25*(l+r),(l+r)/2,-1)],0,0)
@@ -132,6 +162,7 @@ for c in CH:
     for k,d in c: S[k].update(lay=[(o*d,w,(e*d)) for o,w,e in q[1]],l=l if d>0 else r,r=r if d>0 else l,pkL=(q[2],q[3])[::d],cost=q[0],occ=pk[::d])
 for s in S:
     if s['ow']==0 and len(s['lay'])==2 and s['lay'][1][0]-s['lay'][0][0]<2.5: m=(s['lay'][0][0]+s['lay'][1][0])/2; s['lay']=[(m-1.25,2.4,s['lay'][0][2]),(m+1.25,2.4,s['lay'][1][2])]
+print('one roadway, two lines',TWIN)
 for s in S: s['lay'].sort(key=lambda a:a[0]); s['L']=ln(s['P'])
 for c in CH:   # a short piece with more lanes than the street has on either side takes its neighbour's
     if sum(S[k]['L'] for k,_ in c)>70: continue
@@ -193,7 +224,8 @@ def setback(k,e):   # from the node to just before the crosswalk, and where the 
     for q,f_ in leg[n]:
         if q==k: continue
         g=leg_dir(q,f_)
-        if abs(d[0]*g[1]-d[1]*g[0])>.45: c=max(c,hw(S[q])+abs(S[q]['l']-S[q]['r'])/2); big|=wide(S[q])
+        if abs(d[0]*g[1]-d[1]*g[0])>.45: c=max(c,hw(S[q])+abs(S[q]['l']-S[q]['r'])/2,S[q].get('full',0)); big|=wide(S[q])
+        elif S[q].get('full') and abs(d[0]*g[1]-d[1]*g[0])>.25 and d@g>0 and S[q]['n']!=s['n']: c=max(c,min(26,S[q]['full']/abs(d[0]*g[1]-d[1]*g[0])))   # Geary or Ellis running into Market at a slant
     if n not in major: return c+(.9 if wide(s) else 3.4),(c+1.7 if not wide(s) and c else None)
     x=None; P0=NP[n]; best=9
     for i in xt.query_ball_point(P0+d*(c+2.6),8):
@@ -277,6 +309,43 @@ def room():
                     for i,c in enumerate(p): w=(np.array(g.interpolate(g.project(Point(c))).coords[0])-c)@N*np.sign(o); sh[i]=-np.sign(o)*max(0,need-w)*.55 if abs(w)<6 else 0
                     sh=np.convolve(np.pad(sh,3,'edge'),np.ones(7)/7,'valid'); p=p+N*sh[:,None]; l['pts']=np.c_[res(p,4.5),np.zeros(len(res(p,4.5)))]; z=l['pts'][:,:2]; l['pts'][:,2]=gz(z)
 room()
+def trim(A,d,end):   # every lane of this leg ends (or starts) d meters earlier
+    for l in A:
+        q=l['pts']; L=ln(q[:,:2])
+        if L<d+6: return False
+    for l in A:
+        q=l['pts'][:,:2]; L=ln(q); q=cut(q,0,L-d) if end else cut(q,d,L); z=l['pts'][:,2]; u=np.linspace(0,1,len(q)); l['pts']=np.c_[q,gz(q) if not l.get('tunnel') else np.interp(u,np.linspace(0,1,len(z)),z)]
+    return True
+def both(t,d):   # a leg with its lanes in and out
+    a=[l for l in IN.get(t,[])]; b=[l for l in OUT.get(t,[])]; ok=all(ln(l['pts'][:,:2])>d+6 for l in a+b)
+    if ok: trim(a,d,1); trim(b,d,0)
+    return ok
+NT=0; NJ=0
+for j,E in JN.items():   # lanes of two streets that lie on each other near the corner, or a straight way on that would jump sideways: the lanes end sooner
+    for it in range(9):
+        hit=set(); TT=[(t,[(l,1) for l in IN.get(t,[])]+[(l,0) for l in OUT.get(t,[])]) for t in E]; end=lambda l,e:(lambda q,L:LineString(cut(q,max(0,L-14),L) if e else cut(q,0,min(14,L))))(l['pts'][:,:2],ln(l['pts'][:,:2]))
+        Q=[(t,[(end(l,e),l,e) for l,e in A]) for t,A in TT if A]
+        for x in range(len(Q)):
+            for y in range(x+1,len(Q)):
+                if S[Q[x][0][0]]['tun']!=S[Q[y][0][0]]['tun']: continue
+                if any(g.distance(h)<1.9 for g,_,_ in Q[x][1] for h,_,_ in Q[y][1]): hit|={Q[x][0],Q[y][0]}
+        for t,A in Q:
+            for g,l,e in A:
+                if not e: continue
+                p=np.array(g.coords); d=p[-1]-p[-2] if len(p)>1 else None; d=d/np.hypot(*d); c=[]
+                for t2,B in Q:
+                    if t2==t: continue
+                    for h,m,e2 in B:
+                        if e2: continue
+                        q=np.array(h.coords); v=q[1]-q[0]; v=v/np.hypot(*v)
+                        if v@d>.9: w=q[0]-p[-1]; c.append((abs(w[0]*d[1]-w[1]*d[0]),float(w@d),t2))
+                if c:
+                    lat,D,t2=min(c)
+                    if lat>.5 and D<3.6*lat and D<16: hit|={t,t2}
+        if not hit: break
+        r=[both(t,1.5) for t in hit]; NT+=sum(r); NJ+=it==0
+        if not any(r): break
+print('lanes cut back near corners',NJ,NT)
 # ---------- turn rules from the city's signs
 NO=collections.defaultdict(list); MUST=collections.defaultdict(set); BUSY=[]
 for s in J(T+'signs.json'):
@@ -343,7 +412,7 @@ for j,E in JN.items():
         mv={}
         for an,q,B in O:
             m='S' if abs(an)<.62 else 'L' if an>0 else 'R'
-            if abs(an)>2.6: continue
+            if abs(an)>(1.9 if S[q]['n']==S[k]['n'] else 2.6): continue   # no U-turns
             if m=='S' and m in mv and abs(mv[m][0][0])<=abs(an): m='L' if an>mv[m][0][0] else 'R'
             mv.setdefault(m,[]).append((an,q,B))
         ban={m for m,red,hr in NO[(n,hd)] if not red and not hr}; tim={m:hr for m,red,hr in NO[(n,hd)] if not red and hr}; nr={m for m,red,hr in NO[(n,hd)] if red}

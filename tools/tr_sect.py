@@ -1,7 +1,7 @@
 # cross-section of every street block in the traffic area: curbs, parked sides, painted lane lines -> raw/traffic/sect.json
-import json,glob,re,pickle,numpy as np,shapely
+import os,json,glob,re,pickle,numpy as np,shapely
 from shapely.geometry import LineString,Point
-R='/home/user/sf/'; BX=(-1016,-430,640,900); G=40
+R='/home/user/sf/'; FULL=bool(os.environ.get('TR_FULL')); BX=(-1016,-430,640,900) if not FULL else (-1385,-1035,1690,1170); G=40
 RD=shapely.from_wkb(pickle.load(open(R+'raw/street.pkl','rb'))[0]).intersection(shapely.box(BX[0]-80,BX[1]-80,BX[2]+80,BX[3]+80)); shapely.prepare(RD); ED=RD.boundary; shapely.prepare(ED)
 S=[t for t in json.load(open(R+'site/data/meta.json'))['streets']]
 cars=np.array([c[:3] for c in json.load(open(R+'site/data/street.json'))['cars']],float)
@@ -47,6 +47,6 @@ for k,t in enumerate(S):
     for s,b in((1,lm),(-1,rm)):
         z=c[(c[:,0]*s>0)&(c[:,0]*s<14)] if b else c[:0]; par=z[z[:,2]>.9]; an=z[z[:,2]<=.9]; pk.append([len(par),len(an),round(float(b-np.median(par[:,0]*s)),2) if len(par) else None])
     out.append(dict(i=k,n=t[0],ow=t[1],w=t[2],a=t[4],b=t[5],L=round(float(L),1),ped=t[6],tun=t[7],l=lm and round(lm,2),r=rm and round(rm,2),pk=pk,wl=peaks(w),yl=peaks(y)))
-json.dump(out,open(R+'raw/traffic/sect.json','w'))
+json.dump(out,open(R+('raw/traffic_full/' if FULL else 'raw/traffic/')+'sect.json','w'))
 for o in out:
     if o['w']>=8: print(o['i'],o['n'][:14],'ow',o['ow'],'w',o['w'],'L',o['L'],'l/r',o['l'],o['r'],'pk',o['pk'],'W',o['wl'],'Y',o['yl'])

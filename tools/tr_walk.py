@@ -1,9 +1,9 @@
 # second half of the traffic graph: sidewalks, crossings, green waves, cable cars, buses, parking -> raw/traffic/traffic.json
-import json,pickle,math,collections,heapq,numpy as np,shapely,sys
+import os,json,pickle,math,collections,heapq,numpy as np,shapely,sys
 sys.argv=['x']; from shapely.geometry import LineString,Point,Polygon,box
 from scipy.spatial import cKDTree
-R='/home/user/sf/'; T=R+'raw/traffic/'; g=pickle.load(open(T+'graph.pkl','rb')); S,LN,TU,JU,SIGS,leg,NP,TR,SID,major,GR=[g[k] for k in 'S LN TU JU SIGS leg NP TR SID major GR'.split()]
-src=open(R+'tools/tr_graph.py').read(); exec(src[src.index("BX=(-1016"):src.index("# ---------- blocks")],globals())
+R='/home/user/sf/'; T=R+('raw/traffic_full/' if os.environ.get('TR_FULL') else 'raw/traffic/'); g=pickle.load(open(T+'graph.pkl','rb')); S,LN,TU,JU,SIGS,leg,NP,TR,SID,major,GR=[g[k] for k in 'S LN TU JU SIGS leg NP TR SID major GR'.split()]
+src=open(R+'tools/tr_graph.py').read(); exec(src[src.index("FULL=bool("):src.index("# ---------- blocks")],globals())
 ALL={x['id']:x for x in LN+TU}; sgn={n:SIGS[i] for j,i in SID.items() for n in GR[j]}; inside=lambda p:BB.contains(Point(p[0],p[1]))
 B=[]
 for r in J(R+'site/data/buildings.json'):
@@ -67,15 +67,34 @@ for n,E in at.items():
         else: s1=CH[i]['side'][sideof(i,e,1)]['pts'][0 if e==0 else -1]; s2=CH[i2]['side'][sideof(i2,e2,-1)]['pts'][0 if e2==0 else -1]; c=(s1+s2)/2
         if np.hypot(*(c-NP[n]))>26: c=(p+q)/2
         end[(i,e,1)]=end[(i2,e2,-1)]=len(CO); CO.append(c)
+from shapely.ops import nearest_points
+def curbed(r):   # where the line of the walk runs over the road (a bulge, a slanted corner), it goes around along the curb
+    if LineString(r).intersection(RD).length<1.5: return r
+    q=res(r,2.); o=[]
+    for i,c in enumerate(q):
+        P_=Point(c)
+        if 0<i<len(q)-1 and RD.contains(P_):
+            b=np.array(nearest_points(P_,ED)[1].coords[0]); d=np.hypot(*(b-c))
+            if .01<d<9:
+                n_=b+(b-c)/d*.9
+                if not RD.contains(Point(n_)) and not HB.contains(Point(n_)): c=n_
+        o.append(c)
+    o=np.array(o); k=np.r_[True,np.hypot(*np.diff(o,axis=0).T)>.3]; k[-1]=True; o=o[k]
+    if len(o)>4: m=o.copy(); m[1:-1]=(o[:-2]+2*o[1:-1]+o[2:])/4; o=m
+    return o if ln(o)<1.6*ln(r)+4 else r
+CARS=shapely.union_all([LineString(l['pts'][:,:2]).buffer(1.25) for l in LN+TU if not l.get('tunnel')]); shapely.prepare(CARS); nw=0   # no walk where cars drive
 W=[]
 def add(k,pts,a,b,**x): W.append(dict(id=len(W),kind=k,pts=pts,a=a,b=b,**x)); return W[-1]
 cl=lambda p:LineString(p).intersection(BB)
 for i,c in enumerate(CH):
     for s in(1,-1):
+        if sum(S[k]['L'] for k,d in c['c'] if S[k].get('inner',0)*d==s)>.5*sum(S[k]['L'] for k,_ in c['c']): continue   # between the two halves of a divided street
         sd=c['side'][s]; a,b=end[(i,0,s)],end[(i,1,-s)]; q=sd['pts']; A,Bq=CO[a],CO[b]; t=c['t']; u=(q-A)@t[0]; v=(Bq-q)@t[-1]; q=q[(u>2.5)&(v>2.5)]; p=np.vstack([A,q,Bq]) if len(q) else np.vstack([A,Bq])
         gq=cl(p); gq=max(getattr(gq,'geoms',[gq]),key=lambda z:z.length)
         if gq.is_empty or gq.length<4: continue
-        r=np.array(gq.coords); ea,eb=np.hypot(*(r[0]-p[0]))>.05,np.hypot(*(r[-1]-p[-1]))>.05; r=res(LineString(r).simplify(.06).coords,6) if len(r)>2 else res(r,6); add('walk',r,None if ea else a,None if eb else b,w=sd['w'],name=c['name'],ch=i,side=s,edge=bool(ea or eb))
+        r=np.array(gq.coords); ea,eb=np.hypot(*(r[0]-p[0]))>.05,np.hypot(*(r[-1]-p[-1]))>.05; r=res(LineString(r).simplify(.06).coords,6) if len(r)>2 else res(r,6); r=curbed(r)
+        if LineString(r).intersection(CARS).length>1: nw+=1; continue
+        add('walk',r,None if ea else a,None if eb else b,w=sd['w'],name=c['name'],ch=i,side=s,edge=bool(ea or eb))
 g2=pickle.load(open(T+'graph.pkl','rb'))
 sb={}
 for k,s in enumerate(S): sb[(k,0)]=s['sb'][0]; sb[(k,1)]=s['sb'][1]
@@ -305,6 +324,15 @@ def clean(x,keys): return {k:(rd(x[k],2) if k=='pts' else x[k]) for k in keys if
 lk='id kind pts w v next left right name stop edge edge_in edge_out tunnel on near conf cross line'.split(); tk='id kind pts w v next name m from to sig ax onred closed yield conf cross j'.split()
 for x in LN+TU+CB: x['w']=round(float(x['w']),2); x['v']=round(float(x['v']),2)
 def wz(w): return rd(np.c_[w['pts'],gz(w['pts'])+.15],2)
+_al=[LineString(l['pts'][:,:2]) for l in LN+TU if not l.get('tunnel')]; _at=shapely.STRtree(_al); nx=0
+for w in W:   # the road part of a crossing reaches as far as cars really drive
+    if w['kind']!='cross': continue
+    gl=LineString(np.asarray(w['pts'])[:,:2]); a,b=w['at']; s_=[]
+    for i in _at.query(gl,predicate='intersects'):
+        q=gl.intersection(_al[i]); s_+=[gl.project(Point(c)) for h in getattr(q,'geoms',[q]) for c in h.coords]
+    if s_:
+        a2,b2=max(.4,min(a,min(s_)-1.35)),min(gl.length-.4,max(b,max(s_)+1.35)); nx+=(a2<a-.05 or b2>b+.05); w['at']=[round(float(a2),2),round(float(b2),2)]
+print('crossings widened',nx,'walks left out',nw)
 out=dict(about='San Francisco traffic graph; page metres (x east, y north, z up). Sources: City and County of San Francisco open data (signals, stop signs, street signs, speed limits, Muni routes and stops), painted lines and parked cars of San Francisco in 3D.',area=BX,
  lanes=[clean(x,lk) for x in LN+CB],turns=[{k:v for k,v in clean(t,tk).items() if k not in('left','right','stop')} for t in TU],
  signals=[{k:(round(float(v),3) if k in('x','y','a') else v) for k,v in s.items() if k!='j'} for s in SIGS],

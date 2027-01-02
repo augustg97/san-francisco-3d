@@ -73,8 +73,10 @@ def ugly(s):
     b=g.minimum_rotated_rectangle
     if b.geom_type!='Polygon' or not b.area: return True
     c=np.array(b.exterior.coords); w=sorted((np.hypot(*(c[1]-c[0])),np.hypot(*(c[2]-c[1])))); return not(g.area/b.area>.7 and w[0]<.42 and w[1]>1.1 and len(r)==1)
+LI=json.load(open('/home/user/sf/raw/st_lines.json')); LG=[LineString(l['p']) for l in LI['lines']]; LT=shapely.STRtree(LG)   # clean lane lines (st_lines.py)
 for f in sorted(glob.glob(R+'*_paint.json')):
     i,j=map(int,re.findall(r'(\d+)_(\d+)_paint',f)[0]); x0,y0=X0+i*200,Y0+j*200; T=box(x0,y0,x0+200,y0+200); d=json.load(open(f)); G=[]
+    for k,n in LI['drop'].get(f'{i}_{j}',{}).items(): n=set(n); d[k]=[z for m,z in enumerate(d[k]) if m not in n]
     ins=lambda g:x0<=g.centroid.x<x0+200 and y0<=g.centroid.y<y0+200
     d['bars'],k_=whole(d['bars']); filled+=k_
     for b in d['bars']:
@@ -101,6 +103,9 @@ for f in sorted(glob.glob(R+'*_paint.json')):
                 c_=0
             if c==0 and l['v']<.14 and np.hypot(*np.diff(np.array(l['p']),axis=0).T).sum()<2.6: continue
             g=LineString(l['p']).buffer(.055,cap_style='flat',join_style='mitre',mitre_limit=2).intersection(T); G.append((g,c_,min(.5,l['v']*1.6)))
+    for n in LT.query(T,'intersects'):
+        l=LI['lines'][n]; y=l['c'] and l['k']=='solid'; g=LG[n]
+        for h in ((shapely.offset_curve(g,.11),shapely.offset_curve(g,-.11)) if y else (g,)): G.append((h.buffer(.05 if y else .06,cap_style='flat',join_style='mitre',mitre_limit=2).intersection(T).intersection(RD),l['c'],float(np.clip(l['m']*1.6,.2,.5))))
     for q,e in zip(MA,ME):
         if ins(q): G=[(g,c,m) for g,c,m in G if not(g.area<6 and e.intersection(g).area>.5*g.area)]; G.append((q,0,.3))
     # a lane dash that was read both as white and as yellow stays white

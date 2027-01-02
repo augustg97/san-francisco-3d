@@ -1,6 +1,6 @@
 # lanes that run side by side closer than two vehicles are wide
 import json,sys,numpy as np; from shapely.geometry import LineString; from shapely.strtree import STRtree
-d=json.load(open('raw/traffic/traffic.json')); L=d['lanes']; G=[LineString([p[:2] for p in x['pts']]) for x in L]; t=STRtree(G); n=0; tot={}
+d=json.load(open(('raw/traffic_full/' if __import__('os').environ.get('TR_FULL') else 'raw/traffic/')+'traffic.json')); L=d['lanes']; G=[LineString([p[:2] for p in x['pts']]) for x in L]; t=STRtree(G); n=0; tot={}
 for i,x in enumerate(L):
     for j in t.query(G[i].buffer(2.1)):
         y=L[j]
