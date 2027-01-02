@@ -32,4 +32,11 @@ for bx in np.arange(X0, X1, T):
             X = lambda t: (x0 + (t[1] + s[1].start + .5) / K, y1 - (t[0] + s[0].start + .5) / K); A, C = X(p), X(q); mx, my = (A[0] + C[0]) / 2, (A[1] + C[1]) / 2
             if not (bx <= mx < bx + T and by <= my < by + T): continue
             out[(round(mx * 2), round(my * 2))] = [*(int(round(v * 10)) for v in (*A, *C)), int(i1 - 1), int(i2 - 1)]
-G = [v for o in out.values() for v in o]; Y = json.load(open(D + 'data/yards.json')); Y['g'] = G; json.dump(Y, open(D + 'data/yards.json', 'w'), separators=(',', ':')); w = np.array([np.hypot(o[2] - o[0], o[3] - o[1]) / 10 for o in out.values()]); print(len(out), 'gaps', np.histogram(w, [0, .35, .65, .95, 1.3, 1.8]))
+G = [v for o in out.values() for v in o]; Y = json.load(open(D + 'data/yards.json')); Y['g'] = G
+# what the filling wall is made of: the nearest front's wall of the two houses, as [material, color] in Y['gm'], one number per gap in Y['gk']
+import sys, collections; sys.path.insert(0, D + '../tools'); from cityfile import packed
+by = collections.defaultdict(list); [by[f['b']].append(f) for f in packed()]; pal = {}; gk = []
+for j in range(0, len(G), 6):
+    c = np.array([(G[j] + G[j + 2]) / 20, (G[j + 1] + G[j + 3]) / 20]); F = [(min(np.hypot(*(c - f['a'])), np.hypot(*(c - f['e']))), str(f['k']), f['m']) for b in G[j + 4:j + 6] for f in by[b]]
+    gk.append(pal.setdefault(tuple(min(F)[2][:2]), len(pal)) if F and min(F)[0] < 12 else -1)
+Y['gm'] = [list(k) for k in pal]; Y['gk'] = gk; print(len(pal), 'wall looks;', gk.count(-1), 'gaps without a front near'); json.dump(Y, open(D + 'data/yards.json', 'w'), separators=(',', ':')); w = np.array([np.hypot(o[2] - o[0], o[3] - o[1]) / 10 for o in out.values()]); print(len(out), 'gaps', np.histogram(w, [0, .35, .65, .95, 1.3, 1.8]))

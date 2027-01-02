@@ -26,4 +26,23 @@ for a in sorted(ends, key=lambda a: a in J):
             a_, b_ = w[keep[-1]], w[k + 1]; d = b_ - a_; m = w[keep[-1] + 1:k + 1] - a_
             if np.abs(d[0] * m[:, 1] - d[1] * m[:, 0]).max() / np.hypot(*d) > .004 or np.hypot(*d) > 30: keep.append(k)
         w = w[keep + [len(w) - 1]]; R[i]['p'] = [round(float(z) * 20, 2) for z in (w if e == 0 else w[::-1]).ravel()]
+# a short crossover between two tracks: one clean S from track to track, where the traced line wavers
+Q = [np.array(r['p'], float).reshape(-1, 2) / 20 for r in R]
+def on(c, w): # nearest point of another line, and which way that line runs there
+    best = None
+    for n, q in enumerate(Q):
+        if n == w or R[n]['k'] != 1 or np.hypot(*np.diff(q, axis=0).T).sum() < 60: continue
+        a, d = q[:-1], np.diff(q, axis=0); t = np.clip(((c - a) * d).sum(1) / (d * d).sum(1), 0, 1); f = a + d * t[:, None]; e = np.hypot(*(f - c).T); k = e.argmin()
+        if best is None or e[k] < best[0]: best = (e[k], f[k], d[k] / np.hypot(*d[k]))
+    return best
+for n, r in enumerate(R):
+    q = Q[n]; L = np.hypot(*np.diff(q, axis=0).T).sum()
+    if r['k'] != 1 or L > 45: continue
+    (e0, a, u), (e1, b, v) = on(q[0], n), on(q[-1], n); w = b - a
+    if max(e0, e1) > .5: continue
+    u, v = u * np.sign(u @ w), v * np.sign(v @ w); D = np.hypot(*w)
+    if min(u @ w, v @ w) < .9 * D: continue
+    t = np.linspace(0, 1, int(D) + 2)[:, None]; h = (2 * t ** 3 - 3 * t ** 2 + 1) * a + (t ** 3 - 2 * t ** 2 + t) * u * D + (3 * t ** 2 - 2 * t ** 3) * b + (t ** 3 - t ** 2) * v * D
+    off = max(np.hypot(*(q - x).T).min() for x in h)
+    if off < 1.2: R[n]['p'] = [round(float(z) * 20, 2) for z in h.ravel()]; print('crossover', n, 'drawn clean, moved at most', round(off, 2), 'm')
 json.dump(R, open(F, 'w'), separators=(',', ':')); print(len(moved), 'runs; furthest move of a point', np.round(sorted(moved)[-6:], 2), 'm')
