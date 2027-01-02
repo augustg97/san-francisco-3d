@@ -114,7 +114,11 @@
    "trim_color": "#d4cbbb",
    "window_frame_color": "#302e29",
    "window_style": {"frame": 0, "kind": "fx", "recess": 0.13},
-   "windows": [{"left": 1.7, "right": 7.1, "bottom": 4.1, "top": 5.82, "across": 3}, {"left": 10.9, "right": 27.8, "bottom": 4.1, "top": 5.82, "across": 5}],
+   "windows": [
+    {"left": 1.7, "right": 7.1, "bottom": 4.1, "top": 5.82, "across": 3},
+    {"left": 10.9, "right": 27.8, "bottom": 4.1, "top": 5.82, "across": 5},
+    {"left": 31.7, "right": 37.1, "bottom": 4.1, "top": 5.82, "across": 3}
+   ],
    "bays": [],
    "street_level": [
     {
@@ -137,6 +141,17 @@
      "base": [0.442, "#37332c"],
      "frame_color": "#342f27",
      "goods": "paper"
+    },
+    {
+     "type": "shop",
+     "left": 31.7,
+     "right": 37.1,
+     "bottom": 0.118,
+     "top": 2.2,
+     "base": [0.194, "#34312a"],
+     "frame_color": "#342f27",
+     "door": [32.8, 35.4, 0.4, "g"],
+     "goods": "paper"
     }
    ],
    "features": [
@@ -153,7 +168,16 @@
      "profile": [[0, 0], [0.05, 0.048], [0.07, 0.2], [0.12, 0.264], [0.14, 0.38], [0, 0.4]],
      "color": "#8c877b"
     },
-    {"type": "cornice", "left": 0, "right": 39.0, "at": 6.05, "style": "cap", "size": 1}
+    {"type": "cornice", "left": 0, "right": 39.0, "at": 6.05, "style": "cap", "size": 1},
+    {"type": "patch", "left": 31.7, "right": 37.1, "bottom": 2.6, "top": 4.1, "color": "#2e2c29", "material": 10},
+    {
+     "type": "molding",
+     "at": 2.4,
+     "left": 31.7,
+     "right": 37.1,
+     "profile": [[0, 0], [0.05, 0.048], [0.07, 0.2], [0.12, 0.264], [0.14, 0.38], [0, 0.4]],
+     "color": "#8c877b"
+    }
    ],
    "wall_ends": {"left": -0.25, "right": 38.996, "joins_left": 1, "joins_right": 0},
    "more": {"cut": 6.0}
@@ -325,7 +349,8 @@
      "color": "#0c5db2",
      "art": "traced:3",
      "hanging_edge": 0.12
-    }
+    },
+    {"type": "pilaster", "left": 36.8, "right": 38.3, "bottom": 1.398, "top": 5.85, "color": "#d8d4c9"}
    ],
    "wall_ends": {"left": 0, "right": 39.164, "joins_left": 0, "joins_right": 1},
    "more": {"cut": 5.9}

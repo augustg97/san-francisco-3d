@@ -208,12 +208,27 @@
     {"left": 17.4, "right": 18.7, "bottom": 18.5, "top": 19.8, "across": 1},
     {"left": 20.9, "right": 22.2, "bottom": 18.5, "top": 19.8, "across": 1},
     {"left": 24.4, "right": 25.7, "bottom": 18.5, "top": 19.8, "across": 1},
-    {"left": 27.1, "right": 27.9, "bottom": 19.2, "top": 20.1, "across": 1}
+    {"left": 27.1, "right": 27.9, "bottom": 19.2, "top": 20.1, "across": 1},
+    {"left": 36.3, "right": 38.4, "bottom": 7.5, "top": 9.7, "across": 2},
+    {"left": 36.3, "right": 38.4, "bottom": 11.0, "top": 13.2, "across": 2},
+    {"left": 36.3, "right": 38.4, "bottom": 14.5, "top": 16.7, "across": 2},
+    {"left": 36.9, "right": 38.2, "bottom": 18.5, "top": 19.8, "across": 1}
    ],
    "bays": [
     {
      "left": 0.9,
      "right": 4.3,
+     "bottom": 7.1,
+     "top": 21.6,
+     "depth": 0.95,
+     "slant": 0.75,
+     "windows_across": 3,
+     "floors": [[7.5, 10.1], [11.0, 13.6], [14.5, 17.1], [18.1, 20.9]],
+     "wall": ["#e0d4c2", 9]
+    },
+    {
+     "left": 30.9,
+     "right": 34.3,
      "bottom": 7.1,
      "top": 21.6,
      "depth": 0.95,
@@ -301,7 +316,29 @@
      "transom_height": 2.0,
      "goods": "slats"
     },
-    {"type": "door", "left": 27.0, "right": 27.9, "bottom": 0.313, "top": 2.9, "kind": "p", "color": "#554e44"}
+    {"type": "door", "left": 27.0, "right": 27.9, "bottom": 0.313, "top": 2.9, "kind": "p", "color": "#554e44"},
+    {
+     "type": "shop",
+     "left": 31.9,
+     "right": 34.3,
+     "bottom": 0.409,
+     "top": 5.7,
+     "base": [0.252, "#655d50"],
+     "frame_color": "#464744",
+     "transom_height": 1.4,
+     "goods": "office"
+    },
+    {
+     "type": "shop",
+     "left": 36.1,
+     "right": 38.2,
+     "bottom": 0.417,
+     "top": 5.8,
+     "base": [0.451, "#bcae98"],
+     "frame_color": "#666156",
+     "transom_height": 2.0,
+     "goods": "film"
+    }
    ],
    "features": [
     {"type": "patch", "left": 28.7, "right": 30.0, "bottom": -0.4, "top": 9.0, "color": "#78878c", "material": 10},
@@ -351,7 +388,10 @@
      "color": "#494b32",
      "text": "Rincon Law.",
      "options": {"c": "#aaaa8b"}
-    }
+    },
+    {"type": "column", "at": 31.1, "bottom": 0.366, "top": 6.3, "thickness": 0.65, "color": "#e2d6c1"},
+    {"type": "column", "at": 34.6, "bottom": 0.36, "top": 6.3, "thickness": 0.65, "color": "#e2d6c1"},
+    {"type": "pilaster", "left": 35.0, "right": 35.8, "bottom": 7.25, "top": 17.7, "color": "#e4d7c4"}
    ],
    "wall_ends": {"left": 0.302, "right": 38.453, "joins_left": 1, "joins_right": 0}
   }

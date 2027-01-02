@@ -26,6 +26,8 @@ def cands(g,L,X,w,T,n=7):
         if len(r)>=n: break
     return [L[k] for k in r]
 FR={f['k']:f for f in json.loads(gzip.decompress(base64.b64decode(json.load(open('/home/user/sf/site/data/fronts.json'))['z'])))}
+LONG='long' in sys.argv; KEYS=next((a[5:] for a in sys.argv if a.startswith('keys=')),'')   # keys=<file>: a list of front numbers
+if LONG: FR={f['k']:f for f in json.load(open(R+'long_fronts.json'))}   # the pieces of long fronts (fr_long.py)
 def geo(gi):
     g=G[gi]; f=FR[str(gi)]; top=f['top'] if f.get('cut') else g['top']-g['g0']; A,E=np.array(g['a']),np.array(g['e']); Ln=g['l']; t=(E-A)/Ln; n=np.array([t[1],-t[0]]); u0=-1.; u1=min(Ln,30)+1; z0=g['g0']-.6; z1=g['g0']+min(top+1.2,43); k=min(54,(590 if z1-z0<22 else 800)/(z1-z0),850/(u1-u0))
     return u0,u1,z0,z1,k,lambda s:(lambda uu,zz:np.dstack([A[0]+t[0]*uu,A[1]+t[1]*uu,zz]))(*np.meshgrid(np.arange(u0,u1,1/s),np.arange(z1,z0,-1/s))),top
@@ -56,7 +58,7 @@ def draw(gi,B):
     if T: cv2.imwrite(C_+f'out/f{gi}.jpg',np.hstack(T) if T[0].shape[1]*len(T)<2000 else np.vstack(T),[1,78])
     json.dump(dict(ph=out,top=round(top,2)),open(C_+f'meta/{gi}.json','w')); return len(out)
 if __name__=='__main__':
-    k,n=int(sys.argv[1]),int(sys.argv[2]); OLD={}; [OLD.__setitem__(a['id'],a) for a in map(json.loads,open(R+'cards2/ans.jsonl'))]; J=[int(k) for k,f in FR.items() if k.isdigit() and k not in('2136','2487','2469') and (k not in OLD or f['top']>23 and not f.get('est'))]; J.sort(key=lambda i:(G[i]['a'][0]//150,G[i]['a'][1])); J=J[len(J)*k//n:len(J)*(k+1)//n]; J=[i for i in J if not os.path.exists(C_+f'meta/{i}.json')]; L=setup(); J=[(i,cands(G[i],*L,n=5)) for i in J]; P.roofs(); t=time.time(); print(len(J),flush=True); c=0
+    k,n=int(sys.argv[1]),int(sys.argv[2]); OLD={}; [OLD.__setitem__(a['id'],a) for a in map(json.loads,open(R+'cards2/ans.jsonl'))]; J=[int(k) for k in json.load(open(KEYS))] if KEYS else [int(k) for k in FR] if LONG else [int(k) for k,f in FR.items() if k.isdigit() and k not in('2136','2487','2469') and (k not in OLD or f['top']>23 and not f.get('est'))]; J.sort(key=lambda i:(G[i]['a'][0]//150,G[i]['a'][1])); J=J[len(J)*k//n:len(J)*(k+1)//n]; J=[i for i in J if not os.path.exists(C_+f'meta/{i}.json')]; L=setup(); J=[(i,cands(G[i],*L,n=5)) for i in J]; P.roofs(); t=time.time(); print(len(J),flush=True); c=0
     for b in range(0,len(J),30):
         B=J[b:b+30]
         with ThreadPoolExecutor(16) as T: list(T.map(D.raw,{q['id'] for _,cs in B for q in cs}))

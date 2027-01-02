@@ -40,7 +40,12 @@
     {"left": 26.1, "right": 28.1, "bottom": 13.56, "top": 15.96, "across": 2},
     {"left": 5.0, "right": 6.5, "bottom": 16.66, "top": 19.06, "across": 2},
     {"left": 20.8, "right": 22.8, "bottom": 16.66, "top": 19.06, "across": 2},
-    {"left": 26.1, "right": 28.1, "bottom": 16.66, "top": 19.06, "across": 2}
+    {"left": 26.1, "right": 28.1, "bottom": 16.66, "top": 19.06, "across": 2},
+    {"left": 35.0, "right": 36.5, "bottom": 5.26, "top": 7.36, "across": 2},
+    {"left": 35.0, "right": 36.5, "bottom": 7.96, "top": 10.26, "across": 2},
+    {"left": 35.0, "right": 36.5, "bottom": 10.66, "top": 13.06, "across": 2},
+    {"left": 35.0, "right": 36.5, "bottom": 13.56, "top": 15.96, "across": 2},
+    {"left": 35.0, "right": 36.5, "bottom": 16.66, "top": 19.06, "across": 2}
    ],
    "bays": [
     {
@@ -74,6 +79,18 @@
      "top": 19.16,
      "depth": 0.6,
      "slant": 0.4,
+     "windows_across": 2,
+     "floors": [[5.26, 7.36], [7.96, 10.26], [10.66, 13.06], [13.56, 15.96], [16.66, 19.06]],
+     "reaches_roof": 1,
+     "wall": ["#d9dcd9", 9]
+    },
+    {
+     "left": 30.9,
+     "right": 33.5,
+     "bottom": 4.56,
+     "top": 19.16,
+     "depth": 0.6,
+     "slant": 0.5,
      "windows_across": 2,
      "floors": [[5.26, 7.36], [7.96, 10.26], [10.66, 13.06], [13.56, 15.96], [16.66, 19.06]],
      "reaches_roof": 1,
@@ -144,6 +161,17 @@
      "bottom": 0.348,
      "top": 4.46,
      "base": [0.232, "#555b60"],
+     "frame_color": "#252e32",
+     "transom_height": 0.9,
+     "goods": "empty"
+    },
+    {
+     "type": "shop",
+     "left": 30.9,
+     "right": 36.5,
+     "bottom": 0.746,
+     "top": 4.46,
+     "base": [0.226, "#555b60"],
      "frame_color": "#252e32",
      "transom_height": 0.9,
      "goods": "empty"
@@ -244,7 +272,20 @@
      "door_kind": "g"
     },
     {"type": "shop", "left": 13.8, "right": 18.7, "bottom": 2.504, "top": 5.3, "base": [0.417, "#515659"], "frame_color": "#8c9693", "goods": "empty"},
-    {"type": "garage", "left": 20.0, "right": 27.1, "bottom": 1.75, "top": 5.7, "color": "#242627", "kind": "roll"}
+    {"type": "garage", "left": 20.0, "right": 27.1, "bottom": 1.75, "top": 5.7, "color": "#242627", "kind": "roll"},
+    {
+     "type": "shop",
+     "left": 32.7,
+     "right": 38.1,
+     "bottom": 3.448,
+     "top": 8.3,
+     "base": [0.567, "#454748"],
+     "frame_color": "#303637",
+     "door": [32.9, 34.0, 0.3, "g"],
+     "transom_height": 1.2,
+     "goods": "bakery"
+    },
+    {"type": "shop", "left": 39.8, "right": 40.9, "bottom": 3.231, "top": 5.3, "base": [0.128, "#505656"], "frame_color": "#8c9693", "goods": "empty"}
    ],
    "features": [
     {"type": "patch", "left": 27.1, "right": 30.0, "bottom": 1.5, "top": 5.7, "color": "#b3976c", "material": 8},
@@ -294,7 +335,11 @@
      "art": "traced:2",
      "stands_out": 0.1,
      "thickness": 0.08
-    }
+    },
+    {"type": "pilaster", "left": 30.7, "right": 32.7, "bottom": 4.2, "top": 8.5, "color": "#777778"},
+    {"type": "pilaster", "left": 38.1, "right": 39.8, "bottom": 3.5, "top": 8.5, "color": "#777778"},
+    {"type": "grooves", "left": 30.7, "right": 32.7, "bottom": 4.2, "top": 8.4, "spacing": 0.9, "kind": "hv"},
+    {"type": "grooves", "left": 38.1, "right": 39.8, "bottom": 3.5, "top": 8.4, "spacing": 0.9, "kind": "hv"}
    ],
    "wall_ends": {"left": 0.598, "right": 44.984, "joins_left": 1, "joins_right": 1},
    "more": {"cut": 9.5}
