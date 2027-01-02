@@ -197,6 +197,7 @@ function buildScene() {
   // streets
   const isR = s => ['Sutter Street', 'Market Street', '1st Street'].includes(s.n);
   const road = new Grow; M.streets.forEach(s => s.w && ribbon([s.P], s.w, .14, 8, road)); scene.add(hid(flat(road, '#7f8485', 1)));
+  App.parks = M.parks.map(k => ({ n: k.n, P: ccw(pairs(k.p)) }));
   M.parks.forEach(k => { const P = ccw(pairs(k.p)), a = []; THREE.ShapeUtils.triangulateShape(P.map(p => new THREE.Vector2(...p)), []).forEach(f => f.forEach(i => a.push(P[i][0], gz(...P[i]) + .4, -P[i][1]))); scene.add(hid(flat(a, '#7fa06a', 2))); });
   const rail = new Grow; M.rails.forEach(r => ribbon([pairs(r)], .35, .24, 8, rail)); scene.add(hid(flat(rail, '#3b4042', 3)));
   { const dash = [], zeb = []; for (let d = 6; d < 1790; d += 9) { const X = [137, 284, 430, 576, 723, 869, 1007, 1145, 1292, 1437, 1593, 1801]; if (X.some(x => Math.abs(x - d) < 14)) continue; ribbon([[routeAt(d), routeAt(d + 3)]], .16, .26, 3, dash); }
