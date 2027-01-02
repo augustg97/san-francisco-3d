@@ -11,7 +11,7 @@ out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); index = {}
 for name, rows in L.items():
     P = [np.array(B[r][16], float).reshape(-1, 2) / 10 for r in rows]; A = np.vstack(P); pad = 30 if name == 'fairmont' else 8
     x0, y0, x1, y1 = A[:, 0].min() - pad, A[:, 1].min() - pad, A[:, 0].max() + pad, A[:, 1].max() + pad
-    if name == 'fairmont': x0 = x0 - 70; y0 = y0 - 25; y1 = y1 + 15
+    if name == 'fairmont': x0 = x0 - 70; y0 = y0 - 55; y1 = y1 + 15
     c0, c1, r0, r1 = int((x0 + 1400) * 4), int((x1 + 1400) * 4), int((1180 - y1) * 4), int((1180 - y0) * 4); x0, y1 = c0 / 4 - 1400, 1180 - r0 / 4
     t = np.array(T[r0:r1, c0:c1]); d = np.array(D[r0:r1, c0:c1]); h = np.where(t > -50, t, d); g = np.array(BG[r0 // 4:r1 // 4 + 1, c0 // 4:c1 // 4 + 1]); base = float(np.nanpercentile(g, 2))
     m = np.zeros(h.shape, np.uint8)
