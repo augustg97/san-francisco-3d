@@ -40,6 +40,22 @@ import pickle; RD=shapely.from_wkb(pickle.load(open('/home/user/sf/raw/street.pk
 ED=RD.boundary; shapely.prepare(ED); _m=[t for t in json.load(open('/home/user/sf/site/data/meta.json'))['streets'] if not t[7]]; _s=np.vstack([np.c_[(p[:-1]+p[1:])/2,np.arctan2(*(p[1:]-p[:-1]).T[::-1])] for t in _m for p in [np.vstack([a+(b-a)*np.linspace(0,1,max(2,int(np.hypot(*(b-a))/8)))[:,None] for a,b in zip(np.array(t[3],float).reshape(-1,2)[:-1]/10,np.array(t[3],float).reshape(-1,2)[1:]/10)])] if len(p)>1]); from scipy.spatial import cKDTree; _k=cKDTree(_s[:,:2])
 def along(p):   # a straight mark that runs with its street
     d=p[-1]-p[0]; l=np.hypot(*d); L=np.hypot(*np.diff(p,axis=0).T).sum(); a=_s[_k.query(p.mean(0))[1],2]; return l>.98*L and abs(np.sin(np.arctan2(d[1],d[0])-a))<.13
+def straight(p):   # a traced line that kinks is cut at the kink; the pieces that run with their street stay, each drawn straight
+    p=np.array(p,float); L=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]
+    if L[-1]<5: return [p]
+    g=np.arange(0,L[-1]+.01,.5); q=np.c_[np.interp(g,L,p[:,0]),np.interp(g,L,p[:,1])]; k=min(6,len(q)//3); A=q[k:-k]-q[:-2*k]; B=q[2*k:]-q[k:-k]; t=np.degrees(np.abs(np.angle((B[:,0]+1j*B[:,1])/(A[:,0]+1j*A[:,1]+1e-9))))
+    if t.max()<8.5: return [p]
+    c=[0]; o=[]
+    for i in np.argsort(-t):
+        if t[i]<8.5: break
+        if all(abs(i+k-x)>=4 for x in c): c.append(int(i+k))
+    c=sorted(c+[len(q)-1])
+    for u,v in zip(c,c[1:]):
+        w=q[u:v+1]
+        if v-u<4: continue
+        m=w.mean(0); d=np.linalg.svd(w-m)[2][0]; x=(w-m)@d; r=np.array([m+d*x.min(),m+d*x.max()])
+        if along(r): o.append(r)
+    return o
 hd=[];buf=[];tot=0;filled=0
 MK=json.load(open('/home/user/sf/raw/st_cross_market.json')); MZ=shapely.union_all([Polygon(o['zone']).buffer(0) for o in MK if 'zone' in o]); XR=MK+[o for o in (json.load(open('/home/user/sf/raw/st_cross.json')) if os.path.exists('/home/user/sf/raw/st_cross.json') else []) if 'zone' not in o or not MZ.intersects(Polygon(o['zone']).buffer(0))]; import pickle; RD=shapely.from_wkb(pickle.load(open('/home/user/sf/raw/street.pkl','rb'))[0]); shapely.prepare(RD)
 for o in XR:
@@ -66,8 +82,7 @@ for f in sorted(glob.glob(R+'*_paint.json')):
             if (e<1.6).sum()<3: continue
         if ins(g): G.append((g,0,s['m']))
     for c,k in((0,'white'),(1,'yel')):
-        for l in d[k]:
-            if len(l['p'])<2: continue
+        for l in [dict(l,p=w) for l in d[k] if len(l['p'])>1 for w in straight(l['p'])]:
             c_=c; q=np.array(l['p'])
             if c==1 and np.hypot(*np.diff(q,axis=0).T).sum()<5.5:   # yellow lines are long; a short one is a lane dash or a stain
                 if not along(q): continue
